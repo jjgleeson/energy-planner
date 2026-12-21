@@ -86,7 +86,6 @@ def php_check(src):
     D.run(sys.executable,src/'tests/test_copy_property_appliances.py')
     D.run(sys.executable,src/'tests/test_export.py')
     D.run(sys.executable,src/'tests/test_import_history.py')
-    D.run(sys.executable,src/'tests/test_retirement.py')
     D.run(sys.executable,src/'tests/test_migration_backup.py')
     D.run(sys.executable,src/'tests/test_v5.py')
     D.run(sys.executable,src/'tests/test_v51.py')

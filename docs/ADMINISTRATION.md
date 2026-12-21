@@ -25,13 +25,13 @@ Configure the domain, TLS and any parent-site access rules before installation. 
 From a trusted checkout or extracted source archive outside the document root:
 
 ```bash
-sudo bash install_update.sh --fresh --dry-run
+sudo bash install.sh --fresh --dry-run
 ```
 
 Read the preflight output and resolve any errors. On a new compatible host only, continue:
 
 ```bash
-sudo bash install_update.sh --fresh
+sudo bash install.sh --fresh
 ```
 
 The installer refuses to overwrite an existing application. Open `https://YOUR-HOST/priv/energyplanner/` using the host you configured. Create the initial account or select Demo. For optional Swedish climate normals, use the `ops/import_smhi_normals.py` utility; consult its help and dataset requirements. It is not necessary to connect a meter to use the planner.
@@ -43,13 +43,13 @@ An existing complete installation backup is restored using the restore procedure
 Use a trusted source package or checkout of the intended release. Do not run `--fresh` on an existing installation. Check the source installer for the exact supported legacy versions; the release must recognize the installed layout and database schema.
 
 ```bash
-sudo bash install_update.sh --dry-run
+sudo bash install.sh --dry-run
 ```
 
 **Read the dry-run output.** Stop if any test fails or the current layout/version differs. Make sure nobody is editing Energy Planner while upgrading.
 
 ```bash
-sudo bash install_update.sh
+sudo bash install.sh
 ```
 
 The installer creates a verified full pre-upgrade ZIP and retains original code, database snapshot and application Apache configuration under `/var/backups/energy-planner/`. It automatically rolls back application changes on an installation failure. Preserve recovery files. After upgrade, sign in and check saved configurations, properties, rooms, notes, dashboards, phase register and permissions. Reload every already-open planner tab after upgrade; existing sessions may require a new login. If the parent site has special access restrictions, check that access still works.
@@ -238,17 +238,6 @@ For the same existing installation, use `--replace` instead of `--confirm-curren
 A full restore also replaces associated logger configuration/history unless `--skip-logger` is selected; do not use full restore to merge histories. After restore, sign in again, verify property/configuration data and pair local meters or issue new remote connector tokens. The local logger remains a separate service.
 
 **Legacy archives:** ZIPs made before this hardening remain verifiable and recoverable offline, but the hardened tool deliberately refuses a full live restore of them. They lack the journal checkpoint and would replace protection code. To recover such a ZIP, use an isolated offline environment and a documented administrator-reviewed migration/reconciliation before deploying current code. Do not run legacy restore tools on a hardened live host. The installer-internal rollback during the first upgrade remains available if that upgrade fails.
-
-## Legacy installation cleanup
-
-The retirement and cleanup scripts are only for previously migrated installations. They are never required for fresh installations. Read the original release's migration guidance and inspect a dry run before applying. Verify the imported register and a new full backup. The scripts intentionally refuse unrecognized layouts, failed checks and mismatched data.
-
-```bash
-sudo python3 retire_phase_register.py
-sudo python3 cleanup_previous_installations.py
-```
-
-Retain the protected rollback/quarantine directories until recovery has been tested. Do not delete the live logger, database or history manually.
 
 ## Verification
 

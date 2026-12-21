@@ -76,13 +76,13 @@ Clone or download the repository on the server, outside the document root:
 ```bash
 git clone https://github.com/jjgleeson/energy-planner.git
 cd energy-planner
-sudo bash install_update.sh --fresh --dry-run
+sudo bash install.sh --fresh --dry-run
 ```
 
 Read the preflight output. If all checks pass and this is a genuinely new installation:
 
 ```bash
-sudo bash install_update.sh --fresh
+sudo bash install.sh --fresh
 ```
 
 The installer deploys only the Energy Planner application to its documented server paths. It does not configure the entire operating system, domain or TLS certificates. For upgrading an existing installation, use the separate upgrade procedure rather than the fresh-install option.
