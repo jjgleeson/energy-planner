@@ -1,0 +1,4098 @@
+{
+  "s_5c5db120cb11": {
+    "en": "Jan",
+    "sv": "jan"
+  },
+  "s_caf71b3f582d": {
+    "en": "Feb",
+    "sv": "feb"
+  },
+  "s_b4b7d3818dbf": {
+    "en": "Mar",
+    "sv": "mar"
+  },
+  "s_617531b4fec3": {
+    "en": "Apr",
+    "sv": "apr"
+  },
+  "s_8c78fe5b9936": {
+    "en": "May",
+    "sv": "maj"
+  },
+  "s_b27fd46ed1b6": {
+    "en": "Jun",
+    "sv": "jun"
+  },
+  "s_c43f56b9807e": {
+    "en": "Jul",
+    "sv": "jul"
+  },
+  "s_41e1d82aa990": {
+    "en": "Aug",
+    "sv": "aug"
+  },
+  "s_451e2b719061": {
+    "en": "Sep",
+    "sv": "sep"
+  },
+  "s_6877e8494c3a": {
+    "en": "Oct",
+    "sv": "okt"
+  },
+  "s_3e630d2964a0": {
+    "en": "Nov",
+    "sv": "nov"
+  },
+  "s_f2a0cfbcf191": {
+    "en": "Dec",
+    "sv": "dec"
+  },
+  "s_db18f17fe532": {
+    "en": "Sun",
+    "sv": "sön"
+  },
+  "s_f40d7f51f69e": {
+    "en": "Mon",
+    "sv": "mån"
+  },
+  "s_d1eb39b09bf5": {
+    "en": "Tue",
+    "sv": "tis"
+  },
+  "s_58339f45df96": {
+    "en": "Wed",
+    "sv": "ons"
+  },
+  "s_7da11212ed34": {
+    "en": "Thu",
+    "sv": "tors"
+  },
+  "s_66dab40cea1d": {
+    "en": "Fri",
+    "sv": "fre"
+  },
+  "s_fdeb71b569e0": {
+    "en": "Sat",
+    "sv": "lör"
+  },
+  "s_873fef760e5d": {
+    "en": "Sunday",
+    "sv": "Söndag"
+  },
+  "s_6a00dfc1dc86": {
+    "en": "Monday",
+    "sv": "Måndag"
+  },
+  "s_7d8af1de1262": {
+    "en": "Tuesday",
+    "sv": "Tisdag"
+  },
+  "s_c0a6cc829cd0": {
+    "en": "Wednesday",
+    "sv": "Onsdag"
+  },
+  "s_fc2662062ffd": {
+    "en": "Thursday",
+    "sv": "Torsdag"
+  },
+  "s_e21f3f372a46": {
+    "en": "Friday",
+    "sv": "Fredag"
+  },
+  "s_dbe35c7363c2": {
+    "en": "Saturday",
+    "sv": "Lördag"
+  },
+  "s_d4b1ea5708dd": {
+    "en": "Monthly overview",
+    "sv": "Månatlig översikt"
+  },
+  "s_55ad26d9d89f": {
+    "en": "Daily overview",
+    "sv": "Daglig översikt"
+  },
+  "s_221ff19c904c": {
+    "en": "Daily schedule",
+    "sv": "Dagligt schema"
+  },
+  "s_36fad7931ef8": {
+    "en": "Monthly consumption",
+    "sv": "Månatlig förbrukning"
+  },
+  "s_b958ce8b871a": {
+    "en": "Temperature",
+    "sv": "Temperatur"
+  },
+  "s_6fccf1550536": {
+    "en": "Appliances",
+    "sv": "Apparater"
+  },
+  "s_077a293d1263": {
+    "en": "Spaces",
+    "sv": "Utrymmen"
+  },
+  "s_b56901697f36": {
+    "en": "Climate",
+    "sv": "Klimat"
+  },
+  "s_ae43692b2a31": {
+    "en": "Properties",
+    "sv": "Fastigheter"
+  },
+  "s_3334fee2c77f": {
+    "en": "Backups",
+    "sv": "Säkerhetskopior"
+  },
+  "s_c205924de0fe": {
+    "en": "Documentation",
+    "sv": "Dokumentation"
+  },
+  "s_1509f561f241": {
+    "en": "Save",
+    "sv": "Spara"
+  },
+  "s_84b113d12d0c": {
+    "en": "Save as new",
+    "sv": "Spara som ny"
+  },
+  "s_a710c2b90913": {
+    "en": "Unsaved changes",
+    "sv": "Osparade ändringar"
+  },
+  "s_a4fe65264ef7": {
+    "en": "Language",
+    "sv": "Språk"
+  },
+  "s_71a202e24721": {
+    "en": "Select language",
+    "sv": "Välj språk"
+  },
+  "s_e70d8eb90500": {
+    "en": "Analysis",
+    "sv": "Analys"
+  },
+  "s_b332c3492d5e": {
+    "en": "Configuration",
+    "sv": "Konfiguration"
+  },
+  "s_e51248773b9a": {
+    "en": "Management",
+    "sv": "Hantering"
+  },
+  "s_ff8059dc6752": {
+    "en": "Actions",
+    "sv": "Åtgärder"
+  },
+  "s_b79cac926e0b": {
+    "en": "Help",
+    "sv": "Hjälp"
+  },
+  "s_408985609360": {
+    "en": "Open documentation in a new tab",
+    "sv": "Öppna dokumentationen i en ny flik"
+  },
+  "s_7bf3d049dddc": {
+    "en": "Application navigation",
+    "sv": "Appnavigering"
+  },
+  "s_1afa67a9d3e7": {
+    "en": "Collapse navigation",
+    "sv": "Fäll ihop navigering"
+  },
+  "s_4a984a4ea6d0": {
+    "en": "Expand navigation",
+    "sv": "Expandera navigering"
+  },
+  "s_2d831f84a294": {
+    "en": "Manage properties",
+    "sv": "Hantera fastigheter"
+  },
+  "s_9cdc6b59cb31": {
+    "en": "Find an appliance or room",
+    "sv": "Sök apparat eller rum"
+  },
+  "s_1f3202cb49e7": {
+    "en": "Hide inactive",
+    "sv": "Dölj inaktiva"
+  },
+  "s_2b205f7069a0": {
+    "en": "Appliances grouped by room",
+    "sv": "Apparater grupperade per rum"
+  },
+  "s_4e1593e77e37": {
+    "en": "Select an appliance, or add one to get started.",
+    "sv": "Välj en apparat eller lägg till en för att börja."
+  },
+  "s_a3e586be3eff": {
+    "en": "Expand all",
+    "sv": "Expandera alla"
+  },
+  "s_25f7b3721119": {
+    "en": "Collapse all",
+    "sv": "Fäll ihop alla"
+  },
+  "s_58f23bf3c13e": {
+    "en": "Unnamed appliance",
+    "sv": "Namnlös apparat"
+  },
+  "s_3b73dd7fd141": {
+    "en": "Unused appliance",
+    "sv": "Oanvänd apparat"
+  },
+  "s_14d33bd014e6": {
+    "en": "Unassigned",
+    "sv": "Ej tilldelad"
+  },
+  "s_e519b0f92eb8": {
+    "en": "No matching appliances.",
+    "sv": "Inga matchande apparater."
+  },
+  "s_8c90043bd7d9": {
+    "en": "No appliances yet.",
+    "sv": "Inga apparater ännu."
+  },
+  "s_33cc5f3aa6b8": {
+    "en": "Device & model",
+    "sv": "Enhet och modell"
+  },
+  "s_2372b651043d": {
+    "en": "Power & temperature",
+    "sv": "Effekt och temperatur"
+  },
+  "s_70acc0aeac5d": {
+    "en": "Operating schedule",
+    "sv": "Driftschema"
+  },
+  "s_4bca520f4e21": {
+    "en": "Thermal characteristics",
+    "sv": "Termiska egenskaper"
+  },
+  "s_b4756d431d84": {
+    "en": "Heat pump efficiency (COP)",
+    "sv": "Värmepumpens verkningsgrad (COP)"
+  },
+  "s_5d52ec933725": {
+    "en": "Model notes",
+    "sv": "Modellanteckningar"
+  },
+  "s_b04efb541ebd": {
+    "en": "Heat pump",
+    "sv": "Värmepump"
+  },
+  "s_e15f88dcd76f": {
+    "en": "Radiator",
+    "sv": "Radiator"
+  },
+  "s_304ac5d288a9": {
+    "en": "Underfloor heating",
+    "sv": "Golvvärme"
+  },
+  "s_8ca1024b239b": {
+    "en": "Wood heat",
+    "sv": "Vedvärme"
+  },
+  "s_ea2b8a878841": {
+    "en": "Background",
+    "sv": "Grundvärme"
+  },
+  "s_cb7cbe0e24f6": {
+    "en": "No background heating",
+    "sv": "Ingen grundvärme"
+  },
+  "s_0ae038cf846d": {
+    "en": "Periods disabled",
+    "sv": "Perioder inaktiverade"
+  },
+  "s_085e851cf227": {
+    "en": "Notes available",
+    "sv": "Anteckningar finns"
+  },
+  "s_efe1cde67784": {
+    "en": "No notes",
+    "sv": "Inga anteckningar"
+  },
+  "s_92340695899b": {
+    "en": "Active",
+    "sv": "Aktiv"
+  },
+  "s_ac7c949f1211": {
+    "en": "Inactive",
+    "sv": "Inaktiv"
+  },
+  "s_b764cdc0eab7": {
+    "en": "Unknown",
+    "sv": "Okänd"
+  },
+  "s_231aedffacea": {
+    "en": "Unused",
+    "sv": "Oanvänd"
+  },
+  "s_6d581c6706fd": {
+    "en": "Non-electric",
+    "sv": "Icke-elektrisk"
+  },
+  "s_dc937b598926": {
+    "en": "None",
+    "sv": "Ingen"
+  },
+  "s_ca7981b46ecf": {
+    "en": "Off",
+    "sv": "Av"
+  },
+  "s_130011756125": {
+    "en": "On",
+    "sv": "På"
+  },
+  "s_92c1cdfdf4cb": {
+    "en": "Enabled",
+    "sv": "Aktiverad"
+  },
+  "s_75081b593d15": {
+    "en": "Disabled",
+    "sv": "Inaktiverad"
+  },
+  "s_fb9cf75606b4": {
+    "en": "enabled",
+    "sv": "aktiverade"
+  },
+  "s_17eb3c0168d0": {
+    "en": "disabled",
+    "sv": "inaktiverade"
+  },
+  "s_920e413c7d41": {
+    "en": "Status",
+    "sv": "Status"
+  },
+  "s_00aa3cd04a8e": {
+    "en": "Calculation method",
+    "sv": "Beräkningsmetod"
+  },
+  "s_1fa66b467327": {
+    "en": "Maximum / selected electrical power",
+    "sv": "Maximal / vald eleffekt"
+  },
+  "s_3047a3ee3580": {
+    "en": "Maximum / selected electrical power (W)",
+    "sv": "Maximal / vald eleffekt (W)"
+  },
+  "s_7fa0a5ef24d0": {
+    "en": "Available power",
+    "sv": "Tillgänglig effekt"
+  },
+  "s_57126fa0dbbb": {
+    "en": "Available power (%)",
+    "sv": "Tillgänglig effekt (%)"
+  },
+  "s_7a71e92509e6": {
+    "en": "Heat-loss adjustment",
+    "sv": "Justering av värmeförlust"
+  },
+  "s_eac6094a2397": {
+    "en": "Heat-loss adjustment (%)",
+    "sv": "Justering av värmeförlust (%)"
+  },
+  "s_e006f98aa8cd": {
+    "en": "Effective heat loss",
+    "sv": "Effektiv värmeförlust"
+  },
+  "s_695d719c9a08": {
+    "en": "Effective heat loss (W/K)",
+    "sv": "Effektiv värmeförlust (W/K)"
+  },
+  "s_92da9eddce30": {
+    "en": "Thermal mass",
+    "sv": "Termisk massa"
+  },
+  "s_0746fd8467e8": {
+    "en": "Thermal mass (kWh/K)",
+    "sv": "Termisk massa (kWh/K)"
+  },
+  "s_13077b3a356e": {
+    "en": "Fixed background temperature",
+    "sv": "Fast grundtemperatur"
+  },
+  "s_bbe96b68aab5": {
+    "en": "Fixed background temperature (°C)",
+    "sv": "Fast grundtemperatur (°C)"
+  },
+  "s_a76b7362e6b1": {
+    "en": "Passive temperature offset",
+    "sv": "Passivt temperaturtillägg"
+  },
+  "s_c658ae2f3d4f": {
+    "en": "Passive temperature offset (°C)",
+    "sv": "Passivt temperaturtillägg (°C)"
+  },
+  "s_4767a93baa8e": {
+    "en": "Adjacent indoor temperature",
+    "sv": "Temperatur i angränsande utrymme"
+  },
+  "s_e07efcd67e1a": {
+    "en": "Adjacent indoor temperature (°C)",
+    "sv": "Temperatur i angränsande utrymme (°C)"
+  },
+  "s_3f2fbe8f4974": {
+    "en": "Outdoor coupling",
+    "sv": "Koppling till utetemperatur"
+  },
+  "s_23f82bc29450": {
+    "en": "Outdoor coupling (0–1)",
+    "sv": "Koppling till utetemperatur (0–1)"
+  },
+  "s_96c23df9dee0": {
+    "en": "COP curve",
+    "sv": "COP-kurva"
+  },
+  "s_463717abd2ae": {
+    "en": "Wood heat is excluded from electricity consumption.",
+    "sv": "Vedvärme ingår inte i elförbrukningen."
+  },
+  "s_1356bd3cdeb7": {
+    "en": "Missing or invalid:",
+    "sv": "Saknas eller är ogiltigt:"
+  },
+  "s_0e18cf561c28": {
+    "en": "Target temperature missed by more than 0.5°C for",
+    "sv": "Börvärdet underskrids med mer än 0,5 °C under"
+  },
+  "s_28391d3bc64e": {
+    "en": "of",
+    "sv": "av"
+  },
+  "s_39a56f7055bf": {
+    "en": "enabled hours (includes warm-up).",
+    "sv": "aktiva timmar (inklusive uppvärmning)."
+  },
+  "s_68fc8c4c3888": {
+    "en": "Activate appliance",
+    "sv": "Aktivera apparat"
+  },
+  "s_9d6949b6fabb": {
+    "en": "Deactivate appliance",
+    "sv": "Inaktivera apparat"
+  },
+  "s_1ae13b3ce373": {
+    "en": "(non-electric)",
+    "sv": "(icke-elektrisk)"
+  },
+  "s_5bf730362d68": {
+    "en": "(inactive)",
+    "sv": "(inaktiv)"
+  },
+  "s_8fe7794d43e7": {
+    "en": "(unknown)",
+    "sv": "(okänd)"
+  },
+  "s_8adc5ef2db28": {
+    "en": "(est.)",
+    "sv": "(uppsk.)"
+  },
+  "s_ceb581bb15b0": {
+    "en": "Periods:",
+    "sv": "Perioder:"
+  },
+  "s_7623886f74a4": {
+    "en": "(+1 day)",
+    "sv": "(+1 dag)"
+  },
+  "s_841926b39d07": {
+    "en": "No months",
+    "sv": "Inga månader"
+  },
+  "s_cf991c5f5b07": {
+    "en": "No days",
+    "sv": "Inga dagar"
+  },
+  "s_3916008f4177": {
+    "en": "Scheduled only",
+    "sv": "Endast schemalagt"
+  },
+  "s_f811377d4b70": {
+    "en": "periods disabled",
+    "sv": "perioder inaktiverade"
+  },
+  "s_58fbd3e9dace": {
+    "en": "Current time:",
+    "sv": "Aktuell tid:"
+  },
+  "s_9cf68c700642": {
+    "en": "— Schedule",
+    "sv": "— Schema"
+  },
+  "s_6e795d4d3cc2": {
+    "en": "Period",
+    "sv": "Period"
+  },
+  "s_b0c924ca67c5": {
+    "en": "Enter a valid background temperature.",
+    "sv": "Ange en giltig grundtemperatur."
+  },
+  "s_d6ee0b94c7a6": {
+    "en": "Periods",
+    "sv": "Perioder"
+  },
+  "s_9b75222af1e5": {
+    "en": ": use distinct 15-minute times, a valid target and at least one weekday.",
+    "sv": ": välj olika tider i 15-minutersintervall, ett giltigt börvärde och minst en veckodag."
+  },
+  "s_6201111b83a0": {
+    "en": "and",
+    "sv": "och"
+  },
+  "s_5d78df185017": {
+    "en": "overlap. Adjust their times or repeat days before saving.",
+    "sv": "överlappar. Ändra tiderna eller veckodagarna innan du sparar."
+  },
+  "s_17cb0afe1091": {
+    "en": "Default target during active months, except during enabled scheduled periods.",
+    "sv": "Standardbörvärde under aktiva månader, utom under aktiverade schemaperioder."
+  },
+  "s_473b7f5832ce": {
+    "en": "Outside enabled scheduled periods, heating is off.",
+    "sv": "Utanför aktiverade schemaperioder är värmen avstängd."
+  },
+  "s_63fba8a4d51d": {
+    "en": "Background target",
+    "sv": "Grundvärmens börvärde"
+  },
+  "s_8743017c4c96": {
+    "en": "scheduled period",
+    "sv": "schemaperiod"
+  },
+  "s_600b7b169106": {
+    "en": "Scheduled periods disabled (",
+    "sv": "Schemaperioder inaktiverade ("
+  },
+  "s_f68c82b146e9": {
+    "en": "stored)",
+    "sv": "sparade)"
+  },
+  "s_6abab139b548": {
+    "en": "All year",
+    "sv": "Hela året"
+  },
+  "s_89ae7be90414": {
+    "en": "No active months",
+    "sv": "Inga aktiva månader"
+  },
+  "s_ef3be5560899": {
+    "en": "active month",
+    "sv": "aktiv månad"
+  },
+  "s_406660f68662": {
+    "en": "overlaps another period",
+    "sv": "överlappar en annan period"
+  },
+  "s_ce624aa7e99d": {
+    "en": "That change overlaps another scheduled period.",
+    "sv": "Ändringen överlappar en annan schemaperiod."
+  },
+  "s_78a8be94c00d": {
+    "en": "Annual consumption (modelled only)",
+    "sv": "Årsförbrukning (endast modellerad)"
+  },
+  "s_0aa505a022af": {
+    "en": "Monthly average",
+    "sv": "Månadsgenomsnitt"
+  },
+  "s_dd235cdc3e99": {
+    "en": "High tariff consumption",
+    "sv": "Förbrukning under högtariff"
+  },
+  "s_edd956b362b9": {
+    "en": "Low tariff consumption",
+    "sv": "Förbrukning under lågtariff"
+  },
+  "s_97022c542d29": {
+    "en": "Incomplete or invalid model parameters.",
+    "sv": "Ofullständiga eller ogiltiga modellparametrar."
+  },
+  "s_35b51c2a78d4": {
+    "en": "No room assigned.",
+    "sv": "Inget rum tilldelat."
+  },
+  "s_12284b1ba954": {
+    "en": "Enter room dimensions to calculate floor area and volume.",
+    "sv": "Ange rummets mått för att beräkna golvyta och volym."
+  },
+  "s_3f4709884eed": {
+    "en": "m² floor area ·",
+    "sv": "m² golvyta ·"
+  },
+  "s_64f01d768f7d": {
+    "en": "m³ volume · Air-only heat capacity:",
+    "sv": "m³ volym · Luftens värmekapacitet:"
+  },
+  "s_a3657cdd580f": {
+    "en": "Ventilation heat loss:",
+    "sv": "Värmeförlust genom ventilation:"
+  },
+  "s_ae78a2fe4da4": {
+    "en": "W/K (effective estimate)",
+    "sv": "W/K (effektiv uppskattning)"
+  },
+  "s_d452043e2bb9": {
+    "en": ". Geometry affects heat-loss and mass estimates only in room-based mode.",
+    "sv": ". Geometrin påverkar uppskattad värmeförlust och termisk massa endast i rumsbaserat läge."
+  },
+  "s_14279c05c041": {
+    "en": "Appliance name",
+    "sv": "Apparatens namn"
+  },
+  "s_1de43ebbb378": {
+    "en": "Schedule notes (descriptive)",
+    "sv": "Schemaanteckningar (beskrivande)"
+  },
+  "s_305bcc183bd0": {
+    "en": "Background temperature method",
+    "sv": "Metod för grundtemperatur"
+  },
+  "s_d4dcc3111cf2": {
+    "en": "Outdoor temperature + offset",
+    "sv": "Utetemperatur + tillägg"
+  },
+  "s_61888ba865f5": {
+    "en": "Fixed indoor temperature",
+    "sv": "Fast inomhustemperatur"
+  },
+  "s_e083c3ec510c": {
+    "en": "Delete appliance:",
+    "sv": "Ta bort apparat:"
+  },
+  "s_e5eaf883f4a8": {
+    "en": "Starter thermal and COP values are illustrative estimates, not measured specifications. Enter actual device and thermal parameters before activating.",
+    "sv": "Startvärden för termiska egenskaper och COP är exempeluppskattningar, inte uppmätta specifikationer. Ange faktiska enhets- och modellparametrar innan aktivering."
+  },
+  "s_4f1857e57c19": {
+    "en": "Reset the current working appliance configuration to empty? Property climate and tariff settings are preserved. Saved configurations are not affected until you save.",
+    "sv": "Återställ den aktuella arbetskonfigurationen till tom? Fastighetens klimat- och tariffinställningar bevaras. Sparade konfigurationer påverkas inte förrän du sparar."
+  },
+  "s_21b54433b9fc": {
+    "en": "Unsupported configuration format or schema.",
+    "sv": "Konfigurationens format eller schema stöds inte."
+  },
+  "s_9314f4d376cf": {
+    "en": "Invalid appliance list.",
+    "sv": "Ogiltig lista över apparater."
+  },
+  "s_e29b4a3f4746": {
+    "en": "Invalid room list.",
+    "sv": "Ogiltig rumslista."
+  },
+  "s_ec11890ff88c": {
+    "en": "Invalid room dimensions or identifier.",
+    "sv": "Ogiltiga rumsmått eller identifierare."
+  },
+  "s_74a8aaef1f89": {
+    "en": "Invalid weather parameters.",
+    "sv": "Ogiltiga väderparametrar."
+  },
+  "s_54a01bd755f9": {
+    "en": "Invalid tariff parameters.",
+    "sv": "Ogiltiga tariffparametrar."
+  },
+  "s_79a2f966565b": {
+    "en": "Invalid display settings.",
+    "sv": "Ogiltiga visningsinställningar."
+  },
+  "s_37690256f708": {
+    "en": "Appliance",
+    "sv": "Apparat"
+  },
+  "s_2006c96bee14": {
+    "en": ": invalid room assignment.",
+    "sv": ": ogiltig rumstilldelning."
+  },
+  "s_fa871e32c32c": {
+    "en": ": invalid device or monthly settings.",
+    "sv": ": ogiltiga enhets- eller månadsinställningar."
+  },
+  "s_b70fd4760424": {
+    "en": ": invalid operating schedule.",
+    "sv": ": ogiltigt driftschema."
+  },
+  "s_93ea31c6e09f": {
+    "en": ": invalid model parameters.",
+    "sv": ": ogiltiga modellparametrar."
+  },
+  "s_bb6fbbfad758": {
+    "en": ": invalid notes.",
+    "sv": ": ogiltiga anteckningar."
+  },
+  "s_01754d296fb6": {
+    "en": "Choose a folder first",
+    "sv": "Välj först en mapp"
+  },
+  "s_09eac20705ec": {
+    "en": "No folder selected.",
+    "sv": "Ingen mapp vald."
+  },
+  "s_5af88c51fd68": {
+    "en": "A backup with this timestamp already exists. Please retry.",
+    "sv": "En säkerhetskopia med denna tidsstämpel finns redan. Försök igen."
+  },
+  "s_4f31cc44b6a9": {
+    "en": "Backup verification failed.",
+    "sv": "Verifiering av säkerhetskopian misslyckades."
+  },
+  "s_23e3505927b1": {
+    "en": "Import requires a browser that supports writable folder access (such as desktop Chrome or Edge in a secure context). No configuration has been changed.",
+    "sv": "Import kräver en webbläsare med stöd för skrivbar mappåtkomst (t.ex. Chrome eller Edge på dator via säker anslutning). Ingen konfiguration har ändrats."
+  },
+  "s_1899772459d8": {
+    "en": "Select a configuration file",
+    "sv": "Välj en konfigurationsfil"
+  },
+  "s_951f9c99bbe4": {
+    "en": "No JSON files found",
+    "sv": "Inga JSON-filer hittades"
+  },
+  "s_a6b3283eb666": {
+    "en": "Folder:",
+    "sv": "Mapp:"
+  },
+  "s_247639b30970": {
+    "en": "No JSON configuration files found in this folder.",
+    "sv": "Inga JSON-konfigurationsfiler hittades i mappen."
+  },
+  "s_cb5d6250697a": {
+    "en": "Could not open folder:",
+    "sv": "Kunde inte öppna mappen:"
+  },
+  "s_0a4857494533": {
+    "en": "Configuration exceeds 2 MB.",
+    "sv": "Konfigurationen överstiger 2 MB."
+  },
+  "s_fabcda04dc0a": {
+    "en": "Configuration imported. Backup saved:",
+    "sv": "Konfiguration importerad. Säkerhetskopia sparad:"
+  },
+  "s_d6f583be69ab": {
+    "en": "Configuration not imported:",
+    "sv": "Konfigurationen importerades inte:"
+  },
+  "s_b937bf35727e": {
+    "en": "Backup saved:",
+    "sv": "Säkerhetskopia sparad:"
+  },
+  "s_1b76fa585b7b": {
+    "en": ". No configuration was replaced.",
+    "sv": ". Ingen konfiguration ersattes."
+  },
+  "s_63639e3d6999": {
+    "en": "Enter latitude, longitude using decimal points.",
+    "sv": "Ange latitud och longitud med decimalpunkt."
+  },
+  "s_3e7d54b72aa0": {
+    "en": "Coordinates out of range.",
+    "sv": "Koordinaterna ligger utanför giltigt intervall."
+  },
+  "s_f499416d94e0": {
+    "en": "Manual coordinates (postcode not used)",
+    "sv": "Manuella koordinater (postnummer används inte)"
+  },
+  "s_ef30e69f4b57": {
+    "en": "Enter a five-digit Swedish postcode.",
+    "sv": "Ange ett femsiffrigt svenskt postnummer."
+  },
+  "s_4f9429e603a5": {
+    "en": "Vega (approximate position for 136 47)",
+    "sv": "Vega (ungefärlig position för 136 47)"
+  },
+  "s_f128973c9325": {
+    "en": "Nominatim has no result for the postcode",
+    "sv": "Nominatim saknar resultat för postnumret"
+  },
+  "s_5aa0accac5c3": {
+    "en": "Postcode not found",
+    "sv": "Postnumret hittades inte"
+  },
+  "s_1b137e924b07": {
+    "en": "Open-Meteo has no result for the postcode",
+    "sv": "Open-Meteo saknar resultat för postnumret"
+  },
+  "s_783d857f011b": {
+    "en": "(approximate location)",
+    "sv": "(ungefärlig plats)"
+  },
+  "s_fd620ac8a8df": {
+    "en": "Vega (approximate fallback for 136 49)",
+    "sv": "Vega (ungefärlig reservposition för 136 49)"
+  },
+  "s_b41eadeeed8e": {
+    "en": "Postcode lookup failed (",
+    "sv": "Sökning efter postnummer misslyckades ("
+  },
+  "s_ab2b1731343a": {
+    "en": "). Enter latitude and longitude in the fallback field.",
+    "sv": "). Ange latitud och longitud i reservfältet."
+  },
+  "s_772ae5d55f89": {
+    "en": "Temperature series missing",
+    "sv": "Temperaturserie saknas"
+  },
+  "s_9ccfe93c61ed": {
+    "en": "History:",
+    "sv": "Historik:"
+  },
+  "s_fb65068e4873": {
+    "en": "Forecast:",
+    "sv": "Prognos:"
+  },
+  "s_685f8b565525": {
+    "en": "No temperatures returned",
+    "sv": "Inga temperaturer returnerades"
+  },
+  "s_d28244bb6176": {
+    "en": "no prices",
+    "sv": "inga priser"
+  },
+  "s_30dafed048c2": {
+    "en": "Prices missing",
+    "sv": "Priser saknas"
+  },
+  "s_71ce635ff756": {
+    "en": "Unknown municipality",
+    "sv": "Okänd kommun"
+  },
+  "s_43d9273e8905": {
+    "en": "Municipality missing",
+    "sv": "Kommun saknas"
+  },
+  "s_1a57860f7ddf": {
+    "en": "Municipality cannot be verified",
+    "sv": "Kommunen kan inte verifieras"
+  },
+  "s_fe18013d93d2": {
+    "en": "Now",
+    "sv": "Nu"
+  },
+  "s_9aac1455b8cf": {
+    "en": "Outdoor",
+    "sv": "Utomhus"
+  },
+  "s_74f8092562bd": {
+    "en": "Spot",
+    "sv": "Spotpris"
+  },
+  "s_4b9b899cbe52": {
+    "en": "Electricity cost",
+    "sv": "Elkostnad"
+  },
+  "s_fd1f32a1cfbd": {
+    "en": "Heating",
+    "sv": "Värme"
+  },
+  "s_a4c44b7ec8dc": {
+    "en": "Electricity cost",
+    "sv": "Elkostnad"
+  },
+  "s_7f9777254fc1": {
+    "en": "High tariff",
+    "sv": "Högtariff"
+  },
+  "s_b99644f16e44": {
+    "en": "Low tariff",
+    "sv": "Lågtariff"
+  },
+  "s_efbcf6de9ba9": {
+    "en": "Daily total",
+    "sv": "Dygnstotal"
+  },
+  "s_a068d0cfd54f": {
+    "en": "Partial day total",
+    "sv": "Delsumma för dygn"
+  },
+  "s_97877dc6ab5f": {
+    "en": "/24 hours)",
+    "sv": "/24 timmar)"
+  },
+  "s_f1de69868836": {
+    "en": "Daily total unavailable",
+    "sv": "Dygnstotal saknas"
+  },
+  "s_0226d0e3356e": {
+    "en": "Click an appliance in the legend to hide or show it. Hourly stacks, background daily cost and electricity use, and hover totals reflect the shown appliances; the hourly table retains all modelled appliances. Daily labels are rounded to whole units. * Partial day (missing hours); – unavailable. The model and saved status are unchanged. Non-electricity is excluded.",
+    "sv": "Klicka på en apparat i teckenförklaringen för att dölja eller visa den. Timstaplar, dygnets elkostnad och elförbrukning i bakgrunden samt hovringstotaler avser visade apparater; timtabellen behåller alla modellerade apparater. Dygnsetiketter avrundas till heltal. * Ofullständigt dygn (timmar saknas); – ej tillgängligt. Modellen och sparad status ändras inte. Övrig el ingår inte."
+  },
+  "s_81b717c00c09": {
+    "en": "Electricity cost unavailable: check temperature, spot prices and monetary tariff settings. Available temperature and electricity-price lines remain visible. Daily electricity use is shown when available. * Partial day; – unavailable.",
+    "sv": "Elkostnad saknas: kontrollera temperatur, spotpriser och tariffbelopp. Tillgängliga temperatur- och elprislinjer visas fortfarande. Dygnets elförbrukning för uppvärmning visas när den är tillgänglig. * Ofullständigt dygn; – ej tillgängligt."
+  },
+  "s_663ea1bfffe5": {
+    "en": "to",
+    "sv": "till"
+  },
+  "s_af9b75c42333": {
+    "en": "Fetching temperature and electricity prices …",
+    "sv": "Hämtar temperatur och elpriser …"
+  },
+  "s_2f6a3cf77bef": {
+    "en": "Choose a Swedish electricity price area.",
+    "sv": "Välj ett svenskt elområde."
+  },
+  "s_072679a093cd": {
+    "en": "Municipality:",
+    "sv": "Kommun:"
+  },
+  "s_0bf9c7cbc7a7": {
+    "en": "Municipality not verified — check your network invoice",
+    "sv": "Kommunen är inte verifierad – kontrollera elnätsfakturan"
+  },
+  "s_c7100654d6d3": {
+    "en": "Enter both network tariff rates, supplier markup and energy tax to calculate total cost.",
+    "sv": "Ange båda elnätstarifferna, elhandlarens påslag och energiskatt för att beräkna totalkostnaden."
+  },
+  "s_44bd0a9d177a": {
+    "en": "Temperature:",
+    "sv": "Temperatur:"
+  },
+  "s_d54638f03168": {
+    "en": "Temperature: No dates matched the API response",
+    "sv": "Temperatur: Inga datum matchade API-svaret"
+  },
+  "s_94e613e05eaa": {
+    "en": "Prices missing for:",
+    "sv": "Priser saknas för:"
+  },
+  "s_b38b78d6a191": {
+    "en": "(future prices may not be published yet)",
+    "sv": "(kommande priser kanske ännu inte publicerats)"
+  },
+  "s_3a5ecca188c0": {
+    "en": "Updated",
+    "sv": "Uppdaterad"
+  },
+  "s_6c301a82db19": {
+    "en": "All available sources retrieved.",
+    "sv": "Alla tillgängliga källor har hämtats."
+  },
+  "s_617062906764": {
+    "en": "Error:",
+    "sv": "Fel:"
+  },
+  "s_8be60c162e8a": {
+    "en": "Manual support is deducted after VAT across the displayed period, per consumed kWh.",
+    "sv": "Manuellt elstöd dras av efter moms under den visade perioden, per förbrukad kWh."
+  },
+  "s_7f96c9216e84": {
+    "en": "No preliminary estimate for this month; the estimate covers October–December 2026.",
+    "sv": "Ingen preliminär uppskattning för denna månad; uppskattningen gäller oktober–december 2026."
+  },
+  "s_2c4e850c8710": {
+    "en": "Fetching monthly spot prices for preliminary support …",
+    "sv": "Hämtar månadens spotpriser för preliminärt elstöd …"
+  },
+  "s_3c3c25b473c9": {
+    "en": "Preliminary support unavailable: incomplete hourly prices.",
+    "sv": "Preliminärt elstöd saknas: ofullständiga timpriser."
+  },
+  "s_84d2d2b92e5e": {
+    "en": "Preliminary support",
+    "sv": "Preliminärt elstöd"
+  },
+  "s_37c32f12d1bb": {
+    "en": ", month-to-date average",
+    "sv": ", månadsgenomsnitt hittills"
+  },
+  "s_aa45c721aee6": {
+    "en": "öre/kWh excl. VAT, if the average holds; 90% of the excess, assuming consumption within the proposed 5,000 kWh/month cap).",
+    "sv": "öre/kWh exkl. moms, om genomsnittet består; 90 % av överskjutande belopp, förutsatt förbrukning inom det föreslagna taket på 5 000 kWh/månad)."
+  },
+  "s_75e5a6df8561": {
+    "en": "VAT (25%)",
+    "sv": "Moms (25 %)"
+  },
+  "s_ba829a98b799": {
+    "en": "Included",
+    "sv": "Ingår"
+  },
+  "s_bef1fd9e5cae": {
+    "en": "Excluded",
+    "sv": "Ingår inte"
+  },
+  "s_69ba7e8f363f": {
+    "en": "Automatic — pending location lookup",
+    "sv": "Automatisk – inväntar platssökning"
+  },
+  "s_81cb65552357": {
+    "en": "(automatic estimate)",
+    "sv": "(automatisk uppskattning)"
+  },
+  "s_dc12bec5d71f": {
+    "en": "Not specified",
+    "sv": "Ej angivet"
+  },
+  "s_dd1841d29502": {
+    "en": "Not configured",
+    "sv": "Ej konfigurerat"
+  },
+  "s_f49f0dc6e0ed": {
+    "en": "No data loaded.",
+    "sv": "Inga data inlästa."
+  },
+  "s_c080c98ff544": {
+    "en": "Excluded incomplete active appliances:",
+    "sv": "Ofullständiga aktiva apparater som uteslutits:"
+  },
+  "s_44ce3aaeb926": {
+    "en": "active modelled appliances:",
+    "sv": "aktiva modellerade apparater:"
+  },
+  "s_160665080835": {
+    "en": "No valid active electric appliances in the configuration.",
+    "sv": "Inga giltiga aktiva elektriska apparater i konfigurationen."
+  },
+  "s_bfae63a99b7e": {
+    "en": "Set location and electricity price area in Properties, then Update.",
+    "sv": "Ange plats och elområde under Fastigheter och välj sedan Uppdatera."
+  },
+  "s_124f61e73e9d": {
+    "en": "Settings changed. Select Update to refresh.",
+    "sv": "Inställningarna har ändrats. Välj Uppdatera för att hämta nya data."
+  },
+  "s_4792d15d63eb": {
+    "en": "Date range reset. Select Update.",
+    "sv": "Datumintervallet har återställts. Välj Uppdatera."
+  },
+  "s_e46f59f77a04": {
+    "en": "Open Daily overview from Energy Planner.",
+    "sv": "Öppna Daglig översikt från Energiplanerare."
+  },
+  "s_de5782d15c0b": {
+    "en": "Save changed property climate, location and tariff settings? They will apply to all configurations for this property.",
+    "sv": "Spara ändrade klimat-, plats- och tariffinställningar? De gäller alla konfigurationer för fastigheten."
+  },
+  "s_40040cb181f7": {
+    "en": "Property",
+    "sv": "Fastighet"
+  },
+  "s_b66c51eb9e1d": {
+    "en": "The server did not return a valid response. Check your session and server configuration.",
+    "sv": "Servern returnerade inte ett giltigt svar. Kontrollera sessionen och serverkonfigurationen."
+  },
+  "s_e4f36ce45f20": {
+    "en": "Request failed (",
+    "sv": "Begäran misslyckades ("
+  },
+  "s_4add4d772635": {
+    "en": "Choose a property",
+    "sv": "Välj en fastighet"
+  },
+  "s_4004b3e881bf": {
+    "en": "Choose a configuration",
+    "sv": "Välj en konfiguration"
+  },
+  "s_2b214ddf3326": {
+    "en": "revision",
+    "sv": "version"
+  },
+  "s_bf45020f5e79": {
+    "en": "Choose a backup",
+    "sv": "Välj en säkerhetskopia"
+  },
+  "s_7dede7adfc7a": {
+    "en": "No backups",
+    "sv": "Inga säkerhetskopior"
+  },
+  "s_18eabc394d95": {
+    "en": "Unsaved configuration",
+    "sv": "Osparad konfiguration"
+  },
+  "s_c799015f12e3": {
+    "en": "room(s)",
+    "sv": "rum"
+  },
+  "s_d3013bcfbe10": {
+    "en": "Select a property to manage rooms.",
+    "sv": "Välj en fastighet för att hantera rum."
+  },
+  "s_0a3af2569fbc": {
+    "en": "Saved to account",
+    "sv": "Sparad på kontot"
+  },
+  "s_22b3467c1ba9": {
+    "en": "Not saved",
+    "sv": "Inte sparad"
+  },
+  "s_d1796e6e9329": {
+    "en": "Discard unsaved changes in the current working configuration?",
+    "sv": "Kassera osparade ändringar i den aktuella arbetskonfigurationen?"
+  },
+  "s_5c2c786091c3": {
+    "en": "Working settings changed while loading. Retry when ready.",
+    "sv": "Arbetsinställningarna ändrades under inläsning. Försök igen när du är klar."
+  },
+  "s_3ddfa3e7443e": {
+    "en": "Shared property settings are not resolved. Choose another saved configuration or retry.",
+    "sv": "Gemensamma fastighetsinställningar är inte lösta. Välj en annan sparad konfiguration eller försök igen."
+  },
+  "s_f98e9c56cf97": {
+    "en": "Configuration loaded.",
+    "sv": "Konfiguration inläst."
+  },
+  "s_ba3bbbe10d8b": {
+    "en": "Loading…",
+    "sv": "Läser in …"
+  },
+  "s_81aadfaa722b": {
+    "en": "Choose a saved configuration to resolve conflicting property settings.",
+    "sv": "Välj en sparad konfiguration för att lösa motstridiga fastighetsinställningar."
+  },
+  "s_6d791bdd0513": {
+    "en": "Shared property settings saved. All configurations use these settings.",
+    "sv": "Gemensamma fastighetsinställningar sparade. Alla konfigurationer använder dessa inställningar."
+  },
+  "s_b341e4a5b1a1": {
+    "en": "Save and switch",
+    "sv": "Spara och byt"
+  },
+  "s_6bd88b0b87fc": {
+    "en": "Save as new and switch",
+    "sv": "Spara som ny och byt"
+  },
+  "s_dfa46dd1e71c": {
+    "en": "Name for the new configuration",
+    "sv": "Namn på den nya konfigurationen"
+  },
+  "s_061684d79d29": {
+    "en": "Choose a property before saving.",
+    "sv": "Välj en fastighet innan du sparar."
+  },
+  "s_dbb22e080e6a": {
+    "en": "Settings changed while saving. Review your changes before switching.",
+    "sv": "Inställningarna ändrades under sparning. Granska ändringarna innan du byter."
+  },
+  "s_e16d998ad74e": {
+    "en": "Switch cancelled. Current settings preserved.",
+    "sv": "Byte avbrutet. Aktuella inställningar bevarade."
+  },
+  "s_61bb6c7da491": {
+    "en": "Saved. Previous revision backed up.",
+    "sv": "Sparat. Föregående version har säkerhetskopierats."
+  },
+  "s_622befaeb9e4": {
+    "en": "New configuration saved.",
+    "sv": "Ny konfiguration sparad."
+  },
+  "s_3d1eb71153ad": {
+    "en": "New configuration name",
+    "sv": "Nytt konfigurationsnamn"
+  },
+  "s_a865921625fd": {
+    "en": "Configuration renamed.",
+    "sv": "Konfigurationen har bytt namn."
+  },
+  "s_a5cd13333d36": {
+    "en": "Delete saved configuration “",
+    "sv": "Ta bort sparad konfiguration ”"
+  },
+  "s_068bc2785a2f": {
+    "en": "”? A recoverable backup will be kept. The current working settings will remain on screen.",
+    "sv": "”? En återställningsbar säkerhetskopia behålls. De aktuella arbetsinställningarna finns kvar på skärmen."
+  },
+  "s_3e1a21e3f987": {
+    "en": "Saved configuration deleted. Current settings remain unsaved.",
+    "sv": "Sparad konfiguration borttagen. Aktuella inställningar är fortfarande osparade."
+  },
+  "s_1e381f46de89": {
+    "en": "Blank working configuration. Add appliances, then save as new.",
+    "sv": "Tom arbetskonfiguration. Lägg till apparater och spara sedan som ny."
+  },
+  "s_1b73cab732d9": {
+    "en": "Name of the new property",
+    "sv": "Namn på den nya fastigheten"
+  },
+  "s_d74ecbe3155b": {
+    "en": "Property created. Save property settings or add appliances.",
+    "sv": "Fastighet skapad. Spara fastighetsinställningar eller lägg till apparater."
+  },
+  "s_564ed5ea31a6": {
+    "en": "New property name",
+    "sv": "Nytt fastighetsnamn"
+  },
+  "s_5eb9072a854b": {
+    "en": "Property renamed.",
+    "sv": "Fastigheten har bytt namn."
+  },
+  "s_f31442b8e3e0": {
+    "en": "Name for the restored copy",
+    "sv": "Namn på den återställda kopian"
+  },
+  "s_8e95fd0c9ff7": {
+    "en": "Backup restored as a new configuration.",
+    "sv": "Säkerhetskopian har återställts som en ny konfiguration."
+  },
+  "s_c067dfe5f20e": {
+    "en": "Property:",
+    "sv": "Fastighet:"
+  },
+  "s_c6b368b45c47": {
+    "en": "No rooms yet. Add a room to get started.",
+    "sv": "Inga rum ännu. Lägg till ett rum för att börja."
+  },
+  "s_364ab8d6cbda": {
+    "en": "(imported draft)",
+    "sv": "(importerat utkast)"
+  },
+  "s_1e3ba63e568f": {
+    "en": "Doors:",
+    "sv": "Dörrar:"
+  },
+  "s_e18a15cfec14": {
+    "en": "assigned appliances.",
+    "sv": "tilldelade apparater."
+  },
+  "s_464c4ffd019e": {
+    "en": "Edit",
+    "sv": "Redigera"
+  },
+  "s_c3812fc4acb8": {
+    "en": "Remove",
+    "sv": "Ta bort"
+  },
+  "s_28a28177b963": {
+    "en": "Edit room",
+    "sv": "Redigera rum"
+  },
+  "s_4dd17622731c": {
+    "en": "Add room",
+    "sv": "Lägg till rum"
+  },
+  "s_5d99deb77c77": {
+    "en": "Manage spaces",
+    "sv": "Hantera utrymmen"
+  },
+  "s_c52bb13a875c": {
+    "en": "Enter a room name.",
+    "sv": "Ange ett rumsnamn."
+  },
+  "s_003fe4db9c6c": {
+    "en": "Room saved to property.",
+    "sv": "Rummet har sparats för fastigheten."
+  },
+  "s_5b7e3a54b292": {
+    "en": "Remove “",
+    "sv": "Ta bort ”"
+  },
+  "s_fc79c7b47da5": {
+    "en": "”? Appliances are kept; this room assignment will be cleared when affected configurations are loaded. Room-based appliances without a space cannot be calculated.",
+    "sv": "”? Apparaterna behålls; rumstilldelningen rensas när berörda konfigurationer läses in. Rumsbaserade apparater utan utrymme kan inte beräknas."
+  },
+  "s_c94f9d80cf68": {
+    "en": "Room removed. Appliances were not deleted.",
+    "sv": "Rummet har tagits bort. Enheterna har inte tagits bort."
+  },
+  "s_286458e44f9a": {
+    "en": "Saved configurations available. Your working changes were preserved.",
+    "sv": "Sparade konfigurationer finns. Dina arbetsändringar har bevarats."
+  },
+  "s_864e402070e9": {
+    "en": "No saved configurations. Add appliances or import a v46 JSON configuration, then Save as new.",
+    "sv": "Inga sparade konfigurationer. Lägg till apparater eller importera en v46 JSON-konfiguration och välj sedan Spara som ny."
+  },
+  "s_0a4387d25c62": {
+    "en": "Postcode",
+    "sv": "Postnummer"
+  },
+  "s_00901979561b": {
+    "en": "Latitude, longitude (optional)",
+    "sv": "Latitud, longitud (valfritt)"
+  },
+  "s_233e8c663d39": {
+    "en": "Electricity price area",
+    "sv": "Elområde"
+  },
+  "s_43b9693d2d37": {
+    "en": "High tariff (öre/kWh, excl. VAT)",
+    "sv": "Högtariff (öre/kWh, exkl. moms)"
+  },
+  "s_70f6d779fe1b": {
+    "en": "Low tariff (öre/kWh, excl. VAT)",
+    "sv": "Lågtariff (öre/kWh, exkl. moms)"
+  },
+  "s_16246691d707": {
+    "en": "Supplier markup (öre/kWh, excl. VAT)",
+    "sv": "Elhandlarens påslag (öre/kWh, exkl. moms)"
+  },
+  "s_18e582088197": {
+    "en": "Energy tax (öre/kWh, excl. VAT)",
+    "sv": "Energiskatt (öre/kWh, exkl. moms)"
+  },
+  "s_8ff5c1e3668d": {
+    "en": "Add VAT (25%) to charts and calculations",
+    "sv": "Lägg till moms (25 %) i diagram och beräkningar"
+  },
+  "s_a792ad449c68": {
+    "en": "Use manual energy tax",
+    "sv": "Använd manuell energiskatt"
+  },
+  "s_ebc1d747ed3f": {
+    "en": "Shared by all appliance configurations for the current property.",
+    "sv": "Gemensamt för alla värmekonfigurationer för den aktuella fastigheten."
+  },
+  "s_5dfec80d3c9b": {
+    "en": "Choose price area",
+    "sv": "Välj elområde"
+  },
+  "s_15b61974b270": {
+    "en": "Location",
+    "sv": "Plats"
+  },
+  "s_7f115c7afb54": {
+    "en": "Use postcode or manual coordinates for the weather API.",
+    "sv": "Använd postnummer eller manuella koordinater för väder-API:t."
+  },
+  "s_68ec2d373228": {
+    "en": "Enter network charges, supplier markup and energy tax for this property. Leave unknown rates blank; total cost is unavailable until all required rates are entered.",
+    "sv": "Ange nätavgifter, elhandelspåslag och energiskatt för fastigheten. Lämna okända priser tomma; totalkostnad visas först när alla nödvändiga värden angetts."
+  },
+  "s_02b797ad6e18": {
+    "en": "Save property settings",
+    "sv": "Spara fastighetsinställningar"
+  },
+  "s_6828bef4e3c9": {
+    "en": "Electricity rates and taxes",
+    "sv": "Elpriser och skatter"
+  },
+  "s_d2aa1cf2a260": {
+    "en": "Edit location",
+    "sv": "Redigera plats"
+  },
+  "s_82d206297583": {
+    "en": "Edit tariffs and rates",
+    "sv": "Redigera tariffer och priser"
+  },
+  "s_c1e37adb85c9": {
+    "en": "Edit climate",
+    "sv": "Redigera klimat"
+  },
+  "s_0216c8b21636": {
+    "en": "Resolve legacy settings by selecting a saved configuration.",
+    "sv": "Lös äldre inställningar genom att välja en sparad konfiguration."
+  },
+  "s_58624c0d5007": {
+    "en": "Property settings not saved",
+    "sv": "Fastighetsinställningar inte sparade"
+  },
+  "s_e3f40b1e1d56": {
+    "en": "Shared property settings saved",
+    "sv": "Gemensamma fastighetsinställningar sparade"
+  },
+  "s_466a18f9b3af": {
+    "en": "Estimated annual electricity",
+    "sv": "Beräknad årlig el"
+  },
+  "s_2b18b3359781": {
+    "en": "modelled appliances",
+    "sv": "modellerade apparater"
+  },
+  "s_c6bc1b871369": {
+    "en": "of modelled annual use",
+    "sv": "av modellerad årsförbrukning"
+  },
+  "s_393f01fefca1": {
+    "en": "% of modelled annual use",
+    "sv": "% av modellerad årsförbrukning"
+  },
+  "s_6f69b8a77c07": {
+    "en": "High tariff %",
+    "sv": "Högtariff %"
+  },
+  "s_c9b3c38247f7": {
+    "en": "Total",
+    "sv": "Totalt"
+  },
+  "s_08b9beb9b006": {
+    "en": "Outdoor °C",
+    "sv": "Utomhus °C"
+  },
+  "s_c8f6690f3136": {
+    "en": "Constant-temperature scenarios; hourly figures are averages, not peak power.",
+    "sv": "Scenarier med konstant temperatur; timvärden är genomsnitt, inte toppeffekt."
+  },
+  "s_d27486e36770": {
+    "en": "Estimates describe electricity for modelled appliances only, not whole-property consumption or heat delivered. Non-electric, inactive and incomplete appliances are excluded. Results are not metered values or guarantees of indoor comfort.",
+    "sv": "Uppskattningarna avser endast el till modellerade apparater, inte hela fastighetens förbrukning eller levererad värme. Icke-elektriska, inaktiva och ofullständiga apparater utesluts. Resultaten är inte mätvärden eller garantier för inomhuskomfort."
+  },
+  "s_771a145f1329": {
+    "en": "Active but not modelled:",
+    "sv": "Aktiva men inte modellerade:"
+  },
+  "s_2c5e81714652": {
+    "en": "Annual",
+    "sv": "År"
+  },
+  "s_03272d3fbde2": {
+    "en": "Monthly consumption",
+    "sv": "Månadsförbrukning"
+  },
+  "s_4ee7ae2a2b71": {
+    "en": "All figures in kWh unless otherwise stated.",
+    "sv": "Alla värden i kWh om inget annat anges."
+  },
+  "s_e04bbc8f7efa": {
+    "en": "Annual totals and percentages are calculated from unrounded simulated results. Displayed monthly figures may not add exactly to the displayed totals.",
+    "sv": "Årstotaler och andelar beräknas från oavrundade simulerade resultat. Visade månadsvärden kan därför avvika något från visade totaler."
+  },
+  "s_31941c5c05ff": {
+    "en": "Modelled daily and hourly consumption by outdoor temperature",
+    "sv": "Modellerad dygns- och timförbrukning vid olika utetemperaturer"
+  },
+  "s_12f5c3d404ef": {
+    "en": "Constant outdoor temperature; average of the final seven days of a 28-day simulation.",
+    "sv": "Konstant utetemperatur; medelvärde av de sista sju dagarna i en 28-dagarssimulering."
+  },
+  "s_69d99b1d6b91": {
+    "en": "Hourly consumption is the daily total divided by 24, not peak electrical demand. Active months are ignored for these scenarios. Weather variation is disabled; COP below −15°C is held at the −15°C value. Capacity-limited consumption does not guarantee that the target is reached.",
+    "sv": "Timförbrukningen är dygnstotalen delad med 24, inte maximal eleffekt. Aktiva månader ignoreras i dessa scenarier. Vädervariation är avstängd; COP under −15 °C hålls vid värdet för −15 °C. Effektbegränsad förbrukning garanterar inte att börvärdet nås."
+  },
+  "s_7fbd25b8d032": {
+    "en": "Weekly heating targets for",
+    "sv": "Veckans börvärden för"
+  },
+  "s_3834764a1008": {
+    "en": "Operating schedules",
+    "sv": "Driftscheman"
+  },
+  "s_a57e1b5fe816": {
+    "en": "Active appliances only · background and scheduled targets, Monday–Sunday.",
+    "sv": "Endast aktiva apparater · grundvärme och schemalagda börvärden, måndag–söndag."
+  },
+  "s_7b27ca8cdc75": {
+    "en": "Background:",
+    "sv": "Grundvärme:"
+  },
+  "s_c693ad41a5ba": {
+    "en": "Scheduled periods:",
+    "sv": "Schemaperioder:"
+  },
+  "s_1adb02b60da5": {
+    "en": "Schedule incomplete or not modelled.",
+    "sv": "Schemat är ofullständigt eller inte modellerat."
+  },
+  "s_b9ab9364ec29": {
+    "en": "No active appliances.",
+    "sv": "Inga aktiva apparater."
+  },
+  "s_8049c6b6deb9": {
+    "en": "Colours indicate enabled heating targets, not continuous power draw. Overnight periods repeat on their starting day. Targets are modelled in 15-minute steps.",
+    "sv": "Färgerna visar aktiverade börvärden, inte kontinuerligt effektuttag. Perioder över midnatt upprepas på startdagen. Börvärden modelleras i steg om 15 minuter."
+  },
+  "s_ea7d2b4feda7": {
+    "en": "Appliance register",
+    "sv": "Apparatregister"
+  },
+  "s_461d71860ff2": {
+    "en": "Current model inputs for active appliances only.",
+    "sv": "Aktuella modellvärden för endast aktiva apparater."
+  },
+  "s_9c3e7967f49c": {
+    "en": "Room / space",
+    "sv": "Rum / utrymme"
+  },
+  "s_52a0f9b65b27": {
+    "en": "Method",
+    "sv": "Metod"
+  },
+  "s_09bd3ffd7d87": {
+    "en": "Selected electrical power",
+    "sv": "Vald eleffekt"
+  },
+  "s_66decb6b85d5": {
+    "en": "Background method",
+    "sv": "Metod för grundtemperatur"
+  },
+  "s_d20bea416f5e": {
+    "en": "Passive offset",
+    "sv": "Passivt tillägg"
+  },
+  "s_8d4261c1e50a": {
+    "en": "Modelled annual electricity",
+    "sv": "Modellerad årlig elförbrukning"
+  },
+  "s_24bc2b88e5e5": {
+    "en": "Not modelled",
+    "sv": "Inte modellerad"
+  },
+  "s_d06ca8784183": {
+    "en": "Background heating",
+    "sv": "Grundvärme"
+  },
+  "s_0ae2cde4964b": {
+    "en": "Active months",
+    "sv": "Aktiva månader"
+  },
+  "s_18e2134d5cca": {
+    "en": "No appliances defined.",
+    "sv": "Inga apparater definierade."
+  },
+  "s_687862ae7973": {
+    "en": "Property, climate and tariffs",
+    "sv": "Fastighet, klimat och tariffer"
+  },
+  "s_b9e47a7c6bac": {
+    "en": "Shared inputs for the working configuration.",
+    "sv": "Gemensamma värden för arbetskonfigurationen."
+  },
+  "s_911ea89c43d9": {
+    "en": "Room",
+    "sv": "Rum"
+  },
+  "s_04448b784115": {
+    "en": "Length m",
+    "sv": "Längd m"
+  },
+  "s_5bb89007f416": {
+    "en": "Width m",
+    "sv": "Bredd m"
+  },
+  "s_82bfe28aa223": {
+    "en": "Height m",
+    "sv": "Höjd m"
+  },
+  "s_7989480e41e3": {
+    "en": "Doors",
+    "sv": "Dörrar"
+  },
+  "s_fced03939d25": {
+    "en": "ACH",
+    "sv": "Luftomsättningar/h"
+  },
+  "s_1e05d842212a": {
+    "en": "Area m²",
+    "sv": "Yta m²"
+  },
+  "s_1b900ff20dfe": {
+    "en": "Volume m³",
+    "sv": "Volym m³"
+  },
+  "s_caf85b0888d7": {
+    "en": "Appliances",
+    "sv": "Apparater"
+  },
+  "s_c1e6e27391cf": {
+    "en": "No rooms with assigned appliances.",
+    "sv": "Inga utrymmen med tilldelade apparater."
+  },
+  "s_dd066ec1bf1d": {
+    "en": "Parameter",
+    "sv": "Parameter"
+  },
+  "s_d84427ff5eb0": {
+    "en": "Monthly mean °C",
+    "sv": "Månadsmedel °C"
+  },
+  "s_8edb6aee605e": {
+    "en": "Within-day variation ±°C",
+    "sv": "Variation inom dygnet ±°C"
+  },
+  "s_075771236f77": {
+    "en": "Model calendar year",
+    "sv": "Modellens kalenderår"
+  },
+  "s_f5af9663964f": {
+    "en": "Start / end",
+    "sv": "Start / slut"
+  },
+  "s_e08c0aa8f558": {
+    "en": "Days",
+    "sv": "Dagar"
+  },
+  "s_09ca7551b3e9": {
+    "en": "Months",
+    "sv": "Månader"
+  },
+  "s_ae751d98f3c9": {
+    "en": "Low tariff exceptions",
+    "sv": "Undantag för lågtariff"
+  },
+  "s_e3564948135a": {
+    "en": "All other periods use the low tariff. The simulation uses 15-minute intervals and approximates daylight-saving transition days as 24 hours. Model inputs are user-configurable and forecasts should be compared against measured consumption.",
+    "sv": "Alla andra perioder använder lågtariff. Simuleringen använder 15-minutersintervall och approximerar dygn vid sommartidsomställning till 24 timmar. Modellvärden kan ändras av användaren och prognoser bör jämföras med uppmätt förbrukning."
+  },
+  "s_8d1a8e74388b": {
+    "en": "The report could not be generated. Your configuration has not been changed.",
+    "sv": "Rapporten kunde inte skapas. Din konfiguration har inte ändrats."
+  },
+  "s_71fe31ccd37c": {
+    "en": "Back to sign in",
+    "sv": "Tillbaka till inloggning"
+  },
+  "s_5ac265f396a2": {
+    "en": "Confirm password",
+    "sv": "Bekräfta lösenord"
+  },
+  "s_798ca2ce18bf": {
+    "en": "Create account",
+    "sv": "Skapa konto"
+  },
+  "s_f2488fd4ef4a": {
+    "en": "Email address",
+    "sv": "E-postadress"
+  },
+  "s_6ccad07a5d5a": {
+    "en": "For password recovery, contact the administrator. Email recovery is not available.",
+    "sv": "Kontakta administratören för återställning av lösenord. Återställning via e-post är inte tillgänglig."
+  },
+  "s_fa4b30f652f7": {
+    "en": "Energy Planner v{version}",
+    "sv": "Energiplanerare v{version}"
+  },
+  "s_f0481f23ead4": {
+    "en": "Manage appliance schedules and saved configurations for your properties.",
+    "sv": "Hantera apparatscheman och sparade konfigurationer för dina fastigheter."
+  },
+  "s_77698b5b8774": {
+    "en": "New to Energy Planner?",
+    "sv": "Ny på Energiplanerare?"
+  },
+  "s_e7cf3ef4f17c": {
+    "en": "Password",
+    "sv": "Lösenord"
+  },
+  "s_bfd402b2f6f3": {
+    "en": "Sign in",
+    "sv": "Logga in"
+  },
+  "s_48f0d3d397d4": {
+    "en": "Sign out",
+    "sv": "Logga ut"
+  },
+  "s_abc50e334be4": {
+    "en": "Signed in as",
+    "sv": "Inloggad som"
+  },
+  "s_b643ecc7df3b": {
+    "en": "+ Add appliance",
+    "sv": "+ Lägg till apparat"
+  },
+  "s_7ec8e88fe635": {
+    "en": "+ Add period",
+    "sv": "+ Lägg till period"
+  },
+  "s_5de370afc299": {
+    "en": "+ Add room",
+    "sv": "+ Lägg till rum"
+  },
+  "s_b166aaf4f3ac": {
+    "en": "1. Background heating",
+    "sv": "1. Grundvärme"
+  },
+  "s_b3fb7c5f96d4": {
+    "en": "2. Scheduled periods",
+    "sv": "2. Schemaperioder"
+  },
+  "s_1ada8b1417e5": {
+    "en": "3. Active months",
+    "sv": "3. Aktiva månader"
+  },
+  "s_49ddf7c4d218": {
+    "en": "Add property",
+    "sv": "Lägg till fastighet"
+  },
+  "s_215b0da8ab8e": {
+    "en": "Air changes per hour (optional)",
+    "sv": "Luftomsättningar per timme (valfritt)"
+  },
+  "s_c5e2c219d28f": {
+    "en": "All months",
+    "sv": "Alla månader"
+  },
+  "s_71f9016cbca1": {
+    "en": "Alternate target (boost or setback)",
+    "sv": "Alternativt börvärde (höjning eller sänkning)"
+  },
+  "s_b59c6749fcfa": {
+    "en": "Annual electricity consumption share of shown appliances",
+    "sv": "Årlig elförbrukningsandel för visade apparater"
+  },
+  "s_d859bafafaeb": {
+    "en": "Annual electricity share",
+    "sv": "Årsandel av el"
+  },
+  "s_419a46cebee7": {
+    "en": "Applies to the entire appliance, including background heating.",
+    "sv": "Gäller hela apparaten, inklusive grundvärme."
+  },
+  "s_56368ded1e64": {
+    "en": "Average enabled hours/day",
+    "sv": "Genomsnittliga aktiva timmar/dygn"
+  },
+  "s_e81d2861ab56": {
+    "en": "Back up and import",
+    "sv": "Säkerhetskopiera och importera"
+  },
+  "s_a68d8d78df09": {
+    "en": "Background target (°C)",
+    "sv": "Grundvärmens börvärde (°C)"
+  },
+  "s_19766ed6ccb2": {
+    "en": "Cancel",
+    "sv": "Avbryt"
+  },
+  "s_6fa271453f8a": {
+    "en": "Cancel edit",
+    "sv": "Avbryt redigering"
+  },
+  "s_f238b2061799": {
+    "en": "Ceiling height (m)",
+    "sv": "Takhöjd (m)"
+  },
+  "s_3db741003e46": {
+    "en": "Choose folder",
+    "sv": "Välj mapp"
+  },
+  "s_5c5fef1db3f9": {
+    "en": "Choose the folder containing the configuration file and grant permission to write the backup.",
+    "sv": "Välj mappen med konfigurationsfilen och ge tillstånd att skriva säkerhetskopian."
+  },
+  "s_83b12c2216ef": {
+    "en": "Clear",
+    "sv": "Rensa"
+  },
+  "s_24cb28be3c37": {
+    "en": "Combined week",
+    "sv": "Hela veckan"
+  },
+  "s_4387a9b8c588": {
+    "en": "Configuration backups",
+    "sv": "Konfigurationskopior"
+  },
+  "s_f1c216ddf2b8": {
+    "en": "Configuration file",
+    "sv": "Konfigurationsfil"
+  },
+  "s_5345cdc1c05f": {
+    "en": "Configuration summary",
+    "sv": "Konfigurationssammanfattning"
+  },
+  "s_0ccb05a2ab93": {
+    "en": "Connecting to your account…",
+    "sv": "Ansluter till ditt konto …"
+  },
+  "s_5e67893b3a36": {
+    "en": "Continuously enabled",
+    "sv": "Kontinuerligt aktiverad"
+  },
+  "s_189f05ab168c": {
+    "en": "Daily operating schedule",
+    "sv": "Dagligt driftschema"
+  },
+  "s_109e37c6b819": {
+    "en": "Dark / light",
+    "sv": "Mörkt / ljust"
+  },
+  "s_bc1d125e3804": {
+    "en": "Day of the week",
+    "sv": "Veckodag"
+  },
+  "s_2806a538cf8c": {
+    "en": "Day-to-day temperature variation ±°C",
+    "sv": "Temperaturvariation mellan dygn ±°C"
+  },
+  "s_e2d0a54968ea": {
+    "en": "Delete",
+    "sv": "Ta bort"
+  },
+  "s_86cf366a184e": {
+    "en": "Delete backup",
+    "sv": "Ta bort säkerhetskopia"
+  },
+  "s_631dc5e002b6": {
+    "en": "Delete backup?",
+    "sv": "Ta bort säkerhetskopian?"
+  },
+  "s_22d3d5a42739": {
+    "en": "Delete appliance",
+    "sv": "Ta bort apparat"
+  },
+  "s_4b7d4e340a31": {
+    "en": "Delete loaded configuration",
+    "sv": "Ta bort inläst konfiguration"
+  },
+  "s_2c900860e86c": {
+    "en": "Discard and switch",
+    "sv": "Kassera och byt"
+  },
+  "s_11a6767d5674": {
+    "en": "Done",
+    "sv": "Klar"
+  },
+  "s_8f48c9efa9d7": {
+    "en": "Drag to add a period",
+    "sv": "Dra för att lägga till en period"
+  },
+  "s_02cdaabfca80": {
+    "en": "Duplicate",
+    "sv": "Duplicera"
+  },
+  "s_3037229aedad": {
+    "en": "During these periods, the scheduled target overrides the background target. Outside them, background heating applies if enabled. An earlier end time means the period continues into the next day.",
+    "sv": "Under dessa perioder ersätter det schemalagda börvärdet grundvärmens börvärde. Utanför dem gäller grundvärmen om den är aktiverad. En tidigare sluttid innebär att perioden fortsätter in på nästa dygn."
+  },
+  "s_559b3708d9b1": {
+    "en": "Edit schedule",
+    "sv": "Redigera schema"
+  },
+  "s_4f51183c173c": {
+    "en": "Electricity · kWh/month",
+    "sv": "El · kWh/månad"
+  },
+  "s_5f9af39675e9": {
+    "en": "Enable continuous heating",
+    "sv": "Aktivera kontinuerlig värme"
+  },
+  "s_baa0990a79bc": {
+    "en": "Enable scheduled periods",
+    "sv": "Aktivera schemaperioder"
+  },
+  "s_9605743e188d": {
+    "en": "Enabled on some days only",
+    "sv": "Aktiverad endast vissa dagar"
+  },
+  "s_71e87235b200": {
+    "en": "End (HH:MM)",
+    "sv": "Slut (TT:MM)"
+  },
+  "s_5a6c29a3b10c": {
+    "en": "Every active electric appliance is calculated from temperature, heat loss, schedule and available power. Changes are held in this browser until you save the configuration to your account. Add appliances and enter verified or estimated equipment parameters before activating them.",
+    "sv": "Varje aktiv elektrisk apparat beräknas utifrån temperatur, värmeförlust, schema och tillgänglig effekt. Ändringar finns kvar i webbläsaren tills du sparar konfigurationen på ditt konto. Lägg till apparater och ange verifierade eller uppskattade enhetsparametrar innan du aktiverar dem."
+  },
+  "s_c4e42b974c33": {
+    "en": "Every day",
+    "sv": "Varje dag"
+  },
+  "s_0657bced852f": {
+    "en": "Export configuration",
+    "sv": "Exportera konfiguration"
+  },
+  "s_1632e026d657": {
+    "en": "Appliance parameters",
+    "sv": "Apparatens parametrar"
+  },
+  "s_5c0e149e3dac": {
+    "en": "Energy Planner",
+    "sv": "Energiplanerare"
+  },
+  "s_8fe283bd2215": {
+    "en": "High tariff (% of annual kWh)",
+    "sv": "Högtariff (% av årlig kWh)"
+  },
+  "s_7c98e7afabf5": {
+    "en": "High tariff days",
+    "sv": "Högtariffens dagar"
+  },
+  "s_ec8a3d017bbe": {
+    "en": "High tariff ends",
+    "sv": "Högtariff slutar"
+  },
+  "s_1526772b319d": {
+    "en": "High tariff months",
+    "sv": "Högtariffens månader"
+  },
+  "s_d476c8885deb": {
+    "en": "High tariff starts",
+    "sv": "Högtariff börjar"
+  },
+  "s_8a507f40b80f": {
+    "en": "Import configuration",
+    "sv": "Importera konfiguration"
+  },
+  "s_434f6c33bac6": {
+    "en": "Interactive schedule editor · current planner settings",
+    "sv": "Interaktiv schemaredigerare · aktuella inställningar"
+  },
+  "s_93a7a83c61e4": {
+    "en": "Length (m)",
+    "sv": "Längd (m)"
+  },
+  "s_620830095309": {
+    "en": "Live operating schedule",
+    "sv": "Aktuellt driftschema"
+  },
+  "s_de14a12d500a": {
+    "en": "Loading properties…",
+    "sv": "Läser in fastigheter …"
+  },
+  "s_08e925c1350f": {
+    "en": "Manage the weekly heating schedule. Changes take effect only when you save.",
+    "sv": "Hantera veckans värmeschema. Ändringar träder i kraft först när du sparar."
+  },
+  "s_6549746ff854": {
+    "en": "Manual / not modelled",
+    "sv": "Manuell / inte modellerad"
+  },
+  "s_0b1c15e542ed": {
+    "en": "Modelled monthly consumption by appliance",
+    "sv": "Modellerad månadsförbrukning per apparat"
+  },
+  "s_280255c3714b": {
+    "en": "Modelled monthly electricity consumption by appliance, in kWh",
+    "sv": "Modellerad månatlig elförbrukning per apparat, i kWh"
+  },
+  "s_36a61364ff40": {
+    "en": "Monthly mean temperature (°C)",
+    "sv": "Månadsmedeltemperatur (°C)"
+  },
+  "s_9668c23348be": {
+    "en": "New blank configuration",
+    "sv": "Ny tom konfiguration"
+  },
+  "s_76c5bc911661": {
+    "en": "No modelled electricity consumption.",
+    "sv": "Ingen modellerad förbrukning av el."
+  },
+  "s_87e728ca65bb": {
+    "en": "No scheduled periods. Add a period to set a different temperature for selected days and times.",
+    "sv": "Inga schemaperioder. Lägg till en period för att ange en annan temperatur under valda dagar och tider."
+  },
+  "s_fb08e7c48439": {
+    "en": "Number of doors",
+    "sv": "Antal dörrar"
+  },
+  "s_b10c7466c0ea": {
+    "en": "Previous versions (selected property)",
+    "sv": "Tidigare versioner (vald fastighet)"
+  },
+  "s_34e90c96d2c2": {
+    "en": "Print report",
+    "sv": "Skriv ut rapport"
+  },
+  "s_51bf9a9532f7": {
+    "en": "Properties and configuration backups",
+    "sv": "Fastigheter och konfigurationskopior"
+  },
+  "s_f4632b5ae78b": {
+    "en": "Rename loaded configuration",
+    "sv": "Byt namn på inläst konfiguration"
+  },
+  "s_acd6d9dda649": {
+    "en": "Rename selected property",
+    "sv": "Byt namn på vald fastighet"
+  },
+  "s_4542d49a5205": {
+    "en": "Reset defaults",
+    "sv": "Återställ standardvärden"
+  },
+  "s_c90ad8c46274": {
+    "en": "Room name",
+    "sv": "Rumsnamn"
+  },
+  "s_7378aa2e484f": {
+    "en": "Rooms belong to your property.",
+    "sv": "Rummen tillhör din fastighet."
+  },
+  "s_3ee2628b9eb9": {
+    "en": "Save room",
+    "sv": "Spara rum"
+  },
+  "s_d194b337edad": {
+    "en": "Saved configuration",
+    "sv": "Sparad konfiguration"
+  },
+  "s_24240fb276d1": {
+    "en": "Saved configurations",
+    "sv": "Sparade konfigurationer"
+  },
+  "s_71376811a909": {
+    "en": "Scheduled heating",
+    "sv": "Schemalagd värme"
+  },
+  "s_5502504a55e6": {
+    "en": "Share of modelled annual electricity consumption (shown appliances)",
+    "sv": "Andel av modellerad årlig elförbrukning (visade apparater)"
+  },
+  "s_367111f01947": {
+    "en": "Shared outdoor temperature parameters",
+    "sv": "Gemensamma utetemperaturparametrar"
+  },
+  "s_b0d238013376": {
+    "en": "Shared tariff parameters",
+    "sv": "Gemensamma tariffparametrar"
+  },
+  "s_a2ca84b1dbe1": {
+    "en": "Slide end time",
+    "sv": "Dra sluttid"
+  },
+  "s_65c56fd97578": {
+    "en": "Slide start time",
+    "sv": "Dra starttid"
+  },
+  "s_35b6d9fec2f1": {
+    "en": "SMHI climate normals",
+    "sv": "SMHI:s klimatnormaler"
+  },
+  "s_c18fc386d416": {
+    "en": "Start (HH:MM)",
+    "sv": "Start (TT:MM)"
+  },
+  "s_2d7a97fba320": {
+    "en": "Edit the outdoor temperature values for the property. These are climate estimates, not measured temperatures at the property. Local monthly normals:",
+    "sv": "Anpassa utetemperaturvärdena för fastigheten. De är klimatvärden, inte uppmätta temperaturer för fastigheten. Lokala månadsnormaler:"
+  },
+  "s_761778770f94": {
+    "en": "Target (°C)",
+    "sv": "Börvärde (°C)"
+  },
+  "s_26e83d2b0b0c": {
+    "en": "The selected configuration will replace all current settings only after the backup has been saved successfully.",
+    "sv": "Den valda konfigurationen ersätter alla aktuella inställningar först när säkerhetskopian har sparats."
+  },
+  "s_3d2a835c4ca7": {
+    "en": "This is permanent. The current saved configuration will not be affected.",
+    "sv": "Detta är permanent. Den aktuella sparade konfigurationen påverkas inte."
+  },
+  "s_02660e394a7c": {
+    "en": "Total estimated consumption (shown appliances)",
+    "sv": "Total beräknad förbrukning (visade apparater)"
+  },
+  "s_530d579a8221": {
+    "en": "Total kWh",
+    "sv": "Totalt kWh"
+  },
+  "s_1857c5f5288d": {
+    "en": "Total kWh/day",
+    "sv": "Totalt kWh/dygn"
+  },
+  "s_a0da9a1b0898": {
+    "en": "Total kWh/hour",
+    "sv": "Totalt kWh/timme"
+  },
+  "s_6f4b602bb529": {
+    "en": "Weekdays",
+    "sv": "Vardagar"
+  },
+  "s_25014bff5f1f": {
+    "en": "Weekend",
+    "sv": "Helg"
+  },
+  "s_38cec0e57e1a": {
+    "en": "Width (m)",
+    "sv": "Bredd (m)"
+  },
+  "s_083d3b04d638": {
+    "en": "Within-day temperature variation (±°C)",
+    "sv": "Temperaturvariation inom dygnet (±°C)"
+  },
+  "s_03e05db1de8d": {
+    "en": "Your current configuration has unsaved changes. Save them before switching to the selected configuration?",
+    "sv": "Din aktuella konfiguration har osparade ändringar. Vill du spara dem innan du byter till den valda konfigurationen?"
+  },
+  "s_8c5dfcf55f23": {
+    "en": "a backup of the existing config will be saved in the same folder as the import file.",
+    "sv": "En säkerhetskopia av befintlig konfiguration sparas i samma mapp som importfilen."
+  },
+  "s_6c991dfaa847": {
+    "en": "e.g. Living room",
+    "sv": "t.ex. Vardagsrum"
+  },
+  "s_706375152a58": {
+    "en": "kWh per 24 hours at constant outdoor temperature, averaged over the final seven days of a 28-day simulation. Total kWh/hour is the unrounded daily total divided by 24 (average hourly consumption, not peak demand). Uses current equipment, schedules, COP, thermal parameters and all active appliances, independently of calendar-month activation switches. Weather variability is intentionally ignored. COP below −15°C is held at the −15°C value, as in the monthly model. Capacity-limited consumption does not guarantee the target temperature. Unknown and inactive appliances are excluded from totals.",
+    "sv": "kWh per 24 timmar vid konstant utetemperatur, medelvärde av de sista sju dagarna i en 28-dagarssimulering. Totalt kWh/timme är den oavrundade dygnstotalen delad med 24 (genomsnittlig timförbrukning, inte toppeffekt). Använder aktuella enheter, scheman, COP, termiska parametrar och alla aktiva apparater, oberoende av aktivering per kalendermånad. Vädervariation ignoreras avsiktligt. COP under −15 °C hålls vid värdet för −15 °C, som i månadsmodellen. Effektbegränsad förbrukning garanterar inte att börvärdet nås. Okända och inaktiva apparater ingår inte i totalerna."
+  },
+  "s_76311f7c095d": {
+    "en": "(modelled historical temperatures and forecasts), OpenStreetMap Nominatim / Zippopotam.us / Open-Meteo (postcode lookup),",
+    "sv": "(modellerade historiska temperaturer och prognoser), OpenStreetMap Nominatim / Zippopotam.us / Open-Meteo (postnummersökning),"
+  },
+  "s_8fbe6d4ed0e4": {
+    "en": "Average electricity price (published hours):",
+    "sv": "Genomsnittligt elpris (publicerade timmar):"
+  },
+  "s_94906efc32c6": {
+    "en": "Choose zone",
+    "sv": "Välj elområde"
+  },
+  "s_6694a013a7e8": {
+    "en": "Combined hourly outdoor temperature, electricity prices, and electricity cost with daily totals and high tariff periods. Detailed hourly data follows in the table.",
+    "sv": "Kombinerad utetemperatur per timme, elpriser och elkostnad med dygnstotaler och högtariffperioder. Detaljerade timvärden följer i tabellen."
+  },
+  "s_f6bcbf0d7612": {
+    "en": "Daily cost (SEK) and modelled use (kWh) — shown appliances",
+    "sv": "Elkostnad (kr) och modellerad elförbrukning (kWh) per dygn – visade apparater"
+  },
+  "s_6e8875aa99fd": {
+    "en": "Electricity price (öre/kWh)",
+    "sv": "Elpris (öre/kWh)"
+  },
+  "s_d8c3a3f14230": {
+    "en": "Electricity price after support (öre/kWh, right)",
+    "sv": "Elpris efter elstöd (öre/kWh, höger)"
+  },
+  "s_81a18c57aed3": {
+    "en": "Electricity support (öre/kWh, after VAT)",
+    "sv": "Elstöd (öre/kWh, efter moms)"
+  },
+  "s_a1a8785e2398": {
+    "en": "Energy tax (öre/kWh)",
+    "sv": "Energiskatt (öre/kWh)"
+  },
+  "s_fed35a1c32ee": {
+    "en": "Energy tax (öre/kWh, excl. VAT)",
+    "sv": "Energiskatt (öre/kWh, exkl. moms)"
+  },
+  "s_f210f94fed34": {
+    "en": "Energy tax is configured in Properties.",
+    "sv": "Energiskatten anges under Fastigheter."
+  },
+  "s_946fd49a382c": {
+    "en": "Estimated electricity cost (SEK/hour)",
+    "sv": "Beräknad elkostnad (kr/timme)"
+  },
+  "s_e017c4acffc1": {
+    "en": "Estimated electricity cost (SEK/hour, far right)",
+    "sv": "Beräknad elkostnad (kr/timme, längst till höger)"
+  },
+  "s_0cbbf50c085a": {
+    "en": "Fallback: latitude, longitude (optional)",
+    "sv": "Reserv: latitud, longitud (valfritt)"
+  },
+  "s_a23efe9422a0": {
+    "en": "From the current Energy Planner configuration",
+    "sv": "Från aktuell konfiguration i Energiplanerare"
+  },
+  "s_14647fe8b563": {
+    "en": "Heating kWh",
+    "sv": "Värme kWh"
+  },
+  "s_53a5e7b894b7": {
+    "en": "High tariff periods",
+    "sv": "Högtariffperioder"
+  },
+  "s_2fbf6daa4a25": {
+    "en": "Hourly outdoor temperature, spot prices and estimated electricity costs. Uses the currently loaded appliance configuration and shared property settings. Edit location and tariffs using the links above.",
+    "sv": "Utetemperatur per timme, spotpriser och beräknade elkostnader. Använder den inlästa värmekonfigurationen och gemensamma fastighetsinställningar. Ändra plats och tariffer med länkarna ovan."
+  },
+  "s_f05d3a5d973c": {
+    "en": "Hourly temperature, electricity prices and electricity cost",
+    "sv": "Timtemperatur, elpriser och elkostnad"
+  },
+  "s_7195f5ff2e18": {
+    "en": "Hourly values",
+    "sv": "Timvärden"
+  },
+  "s_93f06216bb22": {
+    "en": "Include VAT (25%) on electricity cost",
+    "sv": "Inkludera moms (25 %) i elkostnaden"
+  },
+  "s_0603deca4fcb": {
+    "en": "Last 7 days",
+    "sv": "Senaste 7 dagarna"
+  },
+  "s_bd20469e7681": {
+    "en": "Last 7 days + today + tomorrow",
+    "sv": "Senaste 7 dagarna + idag + imorgon"
+  },
+  "s_bbdffe25dc7d": {
+    "en": "Location:",
+    "sv": "Plats:"
+  },
+  "s_0ffdfcc443fe": {
+    "en": "Markup (öre/kWh)",
+    "sv": "Påslag (öre/kWh)"
+  },
+  "s_31484fba1580": {
+    "en": "Network tariff (öre/kWh)",
+    "sv": "Elnätstariff (öre/kWh)"
+  },
+  "s_fa2aaa4f9fbe": {
+    "en": "Outdoor temperature (°C, left)",
+    "sv": "Utetemperatur (°C, vänster)"
+  },
+  "s_65e9b24c3f31": {
+    "en": "Preliminary electricity support is estimated on refresh. Manual support is deducted after VAT.",
+    "sv": "Preliminärt elstöd uppskattas vid uppdatering. Manuellt stöd dras av efter moms."
+  },
+  "s_292438b1840b": {
+    "en": "Price area",
+    "sv": "Elområde"
+  },
+  "s_12f5ad267e8d": {
+    "en": "Price hours:",
+    "sv": "Pristimmar:"
+  },
+  "s_f74d0ef810ea": {
+    "en": "Reset date range",
+    "sv": "Återställ datumintervall"
+  },
+  "s_e9883388b795": {
+    "en": "Set location and rates in Properties, then Update.",
+    "sv": "Ange plats och priser under Fastigheter och välj sedan Uppdatera."
+  },
+  "s_949b2bad4e06": {
+    "en": "Sources:",
+    "sv": "Källor:"
+  },
+  "s_707a49f7dba4": {
+    "en": "Spot (öre/kWh)",
+    "sv": "Spotpris (öre/kWh)"
+  },
+  "s_b979051ea911": {
+    "en": "Support (öre/kWh)",
+    "sv": "Elstöd (öre/kWh)"
+  },
+  "s_4ad5c92e6b23": {
+    "en": "Temperature range:",
+    "sv": "Temperaturintervall:"
+  },
+  "s_53857ecdd47c": {
+    "en": "Temperature °C",
+    "sv": "Temperatur °C"
+  },
+  "s_33b93476cf59": {
+    "en": "Time",
+    "sv": "Tid"
+  },
+  "s_845078472a59": {
+    "en": "Today + tomorrow",
+    "sv": "Idag + imorgon"
+  },
+  "s_c1c1009d3f37": {
+    "en": "Update",
+    "sv": "Uppdatera"
+  },
+  "s_1c1d9c3742d7": {
+    "en": "Uses all valid active electric appliances, their scheduled targets, active months, power limits, thermal mass, heat loss, passive gains and temperature-dependent COP. No duplicate heat model is configured here.",
+    "sv": "Använder alla giltiga aktiva elektriska apparater, deras schemalagda börvärden, aktiva månader, effektgränser, termiska massa, värmeförlust, passiva tillskott och temperaturberoende COP. Ingen separat värmemodell konfigureras här."
+  },
+  "s_2ed679b9ab38": {
+    "en": "Uses the loaded configuration.",
+    "sv": "Använder den inlästa konfigurationen."
+  },
+  "s_1dcef4e698c9": {
+    "en": "Resolve shared property settings",
+    "sv": "Lös gemensamma fastighetsinställningar"
+  },
+  "s_268cf7d38b9b": {
+    "en": "Saved configurations for this property contain different climate, location or tariff settings. Choose the configuration whose settings should be shared by all configurations for this property. No existing configuration records are deleted.",
+    "sv": "Sparade konfigurationer för fastigheten innehåller olika klimat-, plats- eller tariffinställningar. Välj den konfiguration vars inställningar ska vara gemensamma för alla fastighetens konfigurationer. Inga befintliga konfigurationer tas bort."
+  },
+  "s_a158a7a1ef2f": {
+    "en": "Selected property settings",
+    "sv": "Valda fastighetsinställningar"
+  },
+  "s_a6acb2729761": {
+    "en": "Use settings from",
+    "sv": "Använd inställningar från"
+  },
+  "s_b51bf7306bfe": {
+    "en": "Use these settings",
+    "sv": "Använd dessa inställningar"
+  },
+  "s_4b0d2d4172a4": {
+    "en": "Modelled annual consumption by appliance",
+    "sv": "Modellerad årsförbrukning per apparat"
+  },
+  "s_c681cf27ad57": {
+    "en": "Annual consumption share",
+    "sv": "Andel av årsförbrukning"
+  },
+  "s_27701c85087b": {
+    "en": "Modelled annual electricity by appliance",
+    "sv": "Modellerad årlig elförbrukning per apparat"
+  },
+  "s_0f21648a25d8": {
+    "en": "COP (−15 to +15°C, steps of 5°C):",
+    "sv": "COP (−15 till +15 °C, steg om 5 °C):"
+  },
+  "s_7d9eb7acb13e": {
+    "en": "Close",
+    "sv": "Stäng"
+  },
+  "s_c5084c17c525": {
+    "en": "Cold-weather reference",
+    "sv": "Referens vid kallt väder"
+  },
+  "s_cacee35ac52c": {
+    "en": "Current working configuration · A4 landscape",
+    "sv": "Aktuell arbetskonfiguration · A4 liggande"
+  },
+  "s_487eb124788f": {
+    "en": "Modelled electricity consumption report",
+    "sv": "Rapport över modellerad elkonsumtion"
+  },
+  "s_e7f47ca79472": {
+    "en": "High tariff calendar",
+    "sv": "Högtariffkalender"
+  },
+  "s_665d6ffb27b8": {
+    "en": "Model notes:",
+    "sv": "Modellanteckningar:"
+  },
+  "s_affa76ce9511": {
+    "en": "Monthly electricity",
+    "sv": "Månatlig el"
+  },
+  "s_87f31f2aff1e": {
+    "en": "No modelled consumption.",
+    "sv": "Ingen modellerad förbrukning."
+  },
+  "s_16a85b691f79": {
+    "en": "Outdoor temperature model",
+    "sv": "Utetemperaturmodell"
+  },
+  "s_bf7850226454": {
+    "en": "Print / Save PDF",
+    "sv": "Skriv ut / Spara PDF"
+  },
+  "s_9a9f26a27c34": {
+    "en": "Printable electricity consumption report",
+    "sv": "Utskrivbar rapport över elförbrukning"
+  },
+  "s_b6262b243a5c": {
+    "en": "Schedule notes:",
+    "sv": "Schemaanteckningar:"
+  },
+  "s_aea591d6cd53": {
+    "en": "Scheduled target",
+    "sv": "Schemalagt börvärde"
+  },
+  "s_aa2bcc2c6304": {
+    "en": "Total modelled monthly electricity consumption",
+    "sv": "Total modellerad månatlig elförbrukning"
+  },
+  "s_d0a1d1136708": {
+    "en": "kWh · total",
+    "sv": "kWh · totalt"
+  },
+  "s_abe78de35bdc": {
+    "en": "Room geometry is used in room-based mode only. Manual thermal values are retained.",
+    "sv": "Rumsgeometri används endast i rumsbaserat läge. Manuella termiska värden behålls."
+  },
+  "s_827ec8d9f99d": {
+    "en": "Generated",
+    "sv": "Genererad"
+  },
+  "s_4c805c1ef351": {
+    "en": "Model calendar year:",
+    "sv": "Modellens kalenderår:"
+  },
+  "s_fee90c27da6a": {
+    "en": "Day-to-day variation:",
+    "sv": "Variation mellan dygn:"
+  },
+  "s_7122cf7a22b4": {
+    "en": "°C. Synthetic daily and within-day variation is not an hourly forecast.",
+    "sv": "°C. Syntetisk variation mellan och inom dygn är inte en timprognos."
+  },
+  "s_b774599a9cd1": {
+    "en": "Estimated",
+    "sv": "Uppskattad"
+  },
+  "s_54b97d2f5dd0": {
+    "en": "Energy Planner v{version}",
+    "sv": "Energiplanerare v{version}"
+  },
+  "s_c4df5041873b": {
+    "en": "· v{version}",
+    "sv": "· v{version}"
+  },
+  "s_d3be4956b11c": {
+    "en": "Property energy management and analysis",
+    "sv": "Energihantering och analys för fastigheter"
+  },
+  "s_3c9db3d27a95": {
+    "en": "Energy Planner · Property energy management and analysis · v{version}",
+    "sv": "Energiplanerare · Energihantering och analys för fastigheter · v{version}"
+  },
+  "s_58504bbb95a5": {
+    "en": "Energy Planner · v{version} · Generated from the current working configuration · Modelled estimates only.",
+    "sv": "Energiplanerare · v{version} · Skapad från aktuell arbetskonfiguration · Endast modellerade uppskattningar."
+  },
+  "s_da9efc8aabf6": {
+    "en": "Up to 10 configuration backups per property, newest first. Saving, renaming or deleting a saved configuration creates a backup. The oldest backup is removed when the limit is exceeded. Restoring creates a separate configuration; deleting a backup is permanent.",
+    "sv": "Upp till 10 konfigurationskopior per fastighet, nyaste först. När en sparad konfiguration sparas, byter namn eller tas bort skapas en säkerhetskopia. Den äldsta kopian tas bort när gränsen överskrids. Återställning skapar en separat konfiguration; borttagning av en säkerhetskopia är permanent."
+  },
+  "s_019f6e98f17e": {
+    "en": "Rooms are shared by configurations for this property. Room changes are saved immediately. Assign appliances in Device & model, then save the configuration.",
+    "sv": "Rum delas mellan fastighetens konfigurationer. Rumsändringar sparas direkt. Tilldela enheter under Enhet och modell och spara sedan konfigurationen."
+  },
+  "s_940eeed3e91f": {
+    "en": "2.40 m is an editable starting height. Enter measured dimensions if known; leave unknown values blank. Air changes per hour are optional; room-based mode uses the property default if blank.",
+    "sv": "2,40 m är en ändringsbar starthöjd. Ange uppmätta mått om de är kända; lämna okända värden tomma. Luftomsättningar är valfria; rumsbaserat läge använder fastighetens standardvärde om fältet lämnas tomt."
+  },
+  "s_d98bab372c7b": {
+    "en": "Click a legend item to hide or show it in both charts and exclude or include it in the displayed totals. Grey table rows retain their values but are excluded. This does not change model calculations or appliance status.",
+    "sv": "Klicka på en post i teckenförklaringen för att dölja eller visa den i båda diagrammen och utesluta eller inkludera den i visade totaler. Grå tabellrader behåller sina värden men utesluts. Beräkningar och apparatstatus ändras inte."
+  },
+  "s_3d6d19fabcd6": {
+    "en": "Drag empty space to add; drag a block to move it; slide its handles to resize; click to edit temperature and repeat days. Select individual day to edit schedules.",
+    "sv": "Dra på tom yta för att lägga till; dra ett block för att flytta det; dra handtagen för att ändra längd; klicka för att redigera temperatur och veckodagar. Välj en enskild dag för att redigera scheman."
+  },
+  "s_49310cfa6f3b": {
+    "en": "In the single-day view, period labels show mean modelled kWh for the displayed weekday across this appliance’s active months, and its share of that appliance’s mean daily consumption. Labels are shortened to fit inside each bar; hover over a bar for full details. A dash indicates no modelled consumption data or an undefined percentage. Timeline shows enabled heating targets, not continuous electricity draw. Background heating is independent of alternate-target periods. An overnight period repeats on its starting weekday. Combined week shows seven daily lanes; select a weekday to edit.",
+    "sv": "I endagsvyn visar periodetiketterna modellerad genomsnittlig kWh för den visade veckodagen under apparatens aktiva månader samt andelen av dess genomsnittliga dygnsförbrukning. Etiketterna förkortas för att rymmas i stapeln; håll muspekaren över en stapel för detaljer. Ett streck betyder att modellerade förbrukningsdata saknas eller att andelen är odefinierad. Tidslinjen visar aktiverade börvärden, inte kontinuerligt effektuttag. Grundvärme är oberoende av perioder med alternativa börvärden. En period över midnatt upprepas på startdagen. Hela veckan visar sju dygnsrader; välj en veckodag för att redigera."
+  },
+  "s_22aa8077d6cf": {
+    "en": "kWh throughout. High tariff share is calculated from simulated 15-minute electricity consumption using the editable shared tariff parameters and 2027 calendar. Appliances with zero consumption have no high tariff percentage. Calendar uses local clock time; daylight-saving transition days are approximated as 24 hours. Inactive, unknown and unused appliances are excluded from totals. Forecasts are provisional; the model excludes unknown heating and does not explicitly simulate heat from non-electric appliances, defrost or room-to-room heat exchange.",
+    "sv": "Alla värden i kWh. Högtariffandelen beräknas från simulerad elförbrukning i 15-minutersintervall med ändringsbara gemensamma tariffparametrar och 2027 års kalender. Apparater med noll förbrukning saknar högtariffandel. Kalendern använder lokal tid; dygn vid sommartidsomställning approximeras till 24 timmar. Inaktiva, okända och oanvända apparater utesluts från totalerna. Prognoserna är preliminära; modellen utesluter okänd uppvärmning och simulerar inte uttryckligen värme från icke-elektriska enheter, avfrostning eller värmeutbyte mellan rum."
+  },
+  "s_28f84b0b0685": {
+    "en": ". Synthetic day-to-day and within-day variations model colder and warmer periods; they are not an hourly weather forecast.",
+    "sv": ". Syntetiska temperaturvariationer mellan och inom dygn modellerar kallare och varmare perioder; de är inte en timvis väderprognos."
+  },
+  "s_a0ae0cc72d32": {
+    "en": "High tariff is disabled in the starter configuration. Adjust these settings to match your electricity network tariff. All periods outside the selected high tariff periods use the low tariff. Identical start and end times mean no high tariff period. Overnight windows apply to each selected calendar day. Holiday exceptions are editable; calendar is 2027. Simulation uses 15-minute intervals.",
+    "sv": "Högtariff är inaktiverad i startkonfigurationen. Anpassa inställningarna till din elnätstariff. Alla perioder utanför valda högtariffperioder använder lågtariff. Samma start- och sluttid innebär ingen högtariffperiod. Intervall över midnatt gäller varje vald kalenderdag. Undantagsdagar kan redigeras; kalendern är 2027. Simuleringen använder 15-minutersintervall."
+  },
+  "s_0414c78f6a93": {
+    "en": "Low tariff exceptions (MM-DD, comma separated;",
+    "sv": "Undantag för lågtariff (MM-DD, kommaseparerade;"
+  },
+  "s_8fdf218218c9": {
+    "en": "calendar)",
+    "sv": "kalender)"
+  },
+  "s_4a4a6d8a275d": {
+    "en": "mean temperature °C",
+    "sv": "medeltemperatur °C"
+  },
+  "s_2273ba764f6c": {
+    "en": "within-day variation ±°C",
+    "sv": "variation inom dygnet ±°C"
+  },
+  "s_73f3c416d0d2": {
+    "en": "exceptions apply",
+    "sv": "undantag gäller"
+  },
+  "s_27c7fb2d5e5c": {
+    "en": "m · Doors:",
+    "sv": "m · Dörrar:"
+  },
+  "s_07fa8d47b749": {
+    "en": "/ 10 backups",
+    "sv": "/ 10 säkerhetskopior"
+  },
+  "s_47053fbdf3f4": {
+    "en": "No configuration backups for this property.",
+    "sv": "Inga konfigurationskopior för denna fastighet."
+  },
+  "s_2e516d68f42f": {
+    "en": "Revision",
+    "sv": "Version"
+  },
+  "s_2a9d3689e435": {
+    "en": "Load as new configuration",
+    "sv": "Läs in som ny konfiguration"
+  },
+  "s_02bd7fef387f": {
+    "en": "Delete backup of",
+    "sv": "Ta bort säkerhetskopia av"
+  },
+  "s_a63e01f0e48f": {
+    "en": ", revision",
+    "sv": ", version"
+  },
+  "s_88c14ae95d22": {
+    "en": "Backup loaded as a new configuration.",
+    "sv": "Säkerhetskopian har lästs in som ny konfiguration."
+  },
+  "s_c17a2fe9da17": {
+    "en": "Permanently delete “",
+    "sv": "Ta bort permanent ”"
+  },
+  "s_72de87b55520": {
+    "en": "” (revision",
+    "sv": "” (version"
+  },
+  "s_32fc95540d11": {
+    "en": "Backup deleted.",
+    "sv": "Säkerhetskopian har tagits bort."
+  },
+  "s_c8ea85a971d2": {
+    "en": "Save language preference failed. Try again.",
+    "sv": "Språkinställningen kunde inte sparas. Försök igen."
+  },
+  "s_decffa17f6ef": {
+    "en": "Session expired. Reload and try again.",
+    "sv": "Sessionen har upphört. Ladda om och försök igen."
+  },
+  "s_8fa290b70be9": {
+    "en": "Too many attempts. Try again in 15 minutes.",
+    "sv": "För många försök. Försök igen om 15 minuter."
+  },
+  "s_7e7c426cd4bd": {
+    "en": "Check the email and password.",
+    "sv": "Kontrollera e-postadress och lösenord."
+  },
+  "s_5f098a1ae0f2": {
+    "en": "Registration is currently closed.",
+    "sv": "Registrering är för närvarande stängd."
+  },
+  "s_c1a358da1eef": {
+    "en": "Too many registration attempts. Try again later.",
+    "sv": "För många registreringsförsök. Försök igen senare."
+  },
+  "s_f22c3829c2dd": {
+    "en": "Use a password of at least 12 characters (maximum 72 bytes).",
+    "sv": "Använd ett lösenord med minst 12 tecken (högst 72 byte)."
+  },
+  "s_6c6e178ad2a8": {
+    "en": "Passwords do not match.",
+    "sv": "Lösenorden stämmer inte överens."
+  },
+  "s_54d2c75d5c6e": {
+    "en": "Account could not be created. Try signing in.",
+    "sv": "Kontot kunde inte skapas. Försök logga in."
+  },
+  "s_6f8e6becc59d": {
+    "en": "Incorrect email or password.",
+    "sv": "Fel e-postadress eller lösenord."
+  },
+  "s_60497418e1ae": {
+    "en": "Service unavailable. Contact the administrator.",
+    "sv": "Tjänsten är inte tillgänglig. Kontakta administratören."
+  },
+  "s_8116ccdeda30": {
+    "en": "Service unavailable.",
+    "sv": "Tjänsten är inte tillgänglig."
+  },
+  "s_83a197226bcc": {
+    "en": "HTTPS is required.",
+    "sv": "HTTPS krävs."
+  },
+  "s_0c3091b90dd6": {
+    "en": "Enter a name of 1–160 bytes.",
+    "sv": "Ange ett namn på 1–160 byte."
+  },
+  "s_4a4c5394eb0d": {
+    "en": "Invalid identifier.",
+    "sv": "Ogiltig identifierare."
+  },
+  "s_740990ed012b": {
+    "en": "Unsupported configuration schema.",
+    "sv": "Konfigurationsschemat stöds inte."
+  },
+  "s_8a7bc44ed62e": {
+    "en": "Duplicate room identifier.",
+    "sv": "Duplicerad rumsidentifierare."
+  },
+  "s_f43c48c23de1": {
+    "en": "Invalid appliance room assignment.",
+    "sv": "Ogiltig rumstilldelning för apparat."
+  },
+  "s_e7413bcb3385": {
+    "en": "Property not found.",
+    "sv": "Fastigheten hittades inte."
+  },
+  "s_587d1acf5947": {
+    "en": "Configuration not found.",
+    "sv": "Konfigurationen hittades inte."
+  },
+  "s_f4c0becf871b": {
+    "en": "Invalid room identifier.",
+    "sv": "Ogiltig rumsidentifierare."
+  },
+  "s_db5a8c4dc2a7": {
+    "en": "Invalid room.",
+    "sv": "Ogiltigt rum."
+  },
+  "s_1a93bf0c1d80": {
+    "en": "Invalid room dimensions, door count or ventilation rate.",
+    "sv": "Ogiltiga rumsmått, antal dörrar eller luftomsättning."
+  },
+  "s_57f1f7403a40": {
+    "en": "A property can contain at most 200 rooms.",
+    "sv": "En fastighet får innehålla högst 200 rum."
+  },
+  "s_6cab4fa12ed8": {
+    "en": "Invalid property climate.",
+    "sv": "Ogiltigt fastighetsklimat."
+  },
+  "s_5b1a28651438": {
+    "en": "Invalid property tariff.",
+    "sv": "Ogiltig fastighetstariff."
+  },
+  "s_b007c9f3f387": {
+    "en": "Invalid property energy rates.",
+    "sv": "Ogiltiga energipriser för fastigheten."
+  },
+  "s_75df17658a72": {
+    "en": "Invalid location.",
+    "sv": "Ogiltig plats."
+  },
+  "s_2486425cef24": {
+    "en": "Invalid electricity price area.",
+    "sv": "Ogiltigt elområde."
+  },
+  "s_47a9106c8fd8": {
+    "en": "Invalid rate:",
+    "sv": "Ogiltigt pris:"
+  },
+  "s_1328756d10cd": {
+    "en": "Invalid energy setting.",
+    "sv": "Ogiltig energiinställning."
+  },
+  "s_10f34c40567b": {
+    "en": "Property settings changed in another session. Reload before saving.",
+    "sv": "Fastighetsinställningarna ändrades i en annan session. Ladda om innan du sparar."
+  },
+  "s_4614dbfcb71b": {
+    "en": "Resolve conflicting legacy property settings first.",
+    "sv": "Lös först motstridiga äldre fastighetsinställningar."
+  },
+  "s_5525eb152624": {
+    "en": "Property revision required. Reload the dashboard.",
+    "sv": "Fastighetsversion krävs. Ladda om översikten."
+  },
+  "s_e30c2ec3ce01": {
+    "en": "Sign in again.",
+    "sv": "Logga in igen."
+  },
+  "s_109774531da4": {
+    "en": "POST required.",
+    "sv": "POST krävs."
+  },
+  "s_485394a7ec8c": {
+    "en": "Session expired. Reload and sign in again.",
+    "sv": "Sessionen har upphört. Ladda om och logga in igen."
+  },
+  "s_362dd92d72bd": {
+    "en": "JSON required.",
+    "sv": "JSON krävs."
+  },
+  "s_70fddef4dd5b": {
+    "en": "Invalid JSON.",
+    "sv": "Ogiltig JSON."
+  },
+  "s_af92524e4c08": {
+    "en": "Invalid request.",
+    "sv": "Ogiltig begäran."
+  },
+  "s_e74bf8d1fa8d": {
+    "en": "Invalid property settings.",
+    "sv": "Ogiltiga fastighetsinställningar."
+  },
+  "s_0b8050429911": {
+    "en": "Conflict has already been resolved. Reload.",
+    "sv": "Konflikten är redan löst. Ladda om."
+  },
+  "s_0c4eb2255b49": {
+    "en": "This room was deleted. Create a new room instead.",
+    "sv": "Rummet har tagits bort. Skapa ett nytt rum i stället."
+  },
+  "s_b98102ae13c1": {
+    "en": "Room not found.",
+    "sv": "Rummet hittades inte."
+  },
+  "s_0d07aedc0957": {
+    "en": "This configuration changed in another session. Reload it or save your changes as a new configuration.",
+    "sv": "Konfigurationen ändrades i en annan session. Läs in den på nytt eller spara dina ändringar som en ny konfiguration."
+  },
+  "s_813a5dd4816c": {
+    "en": "Backup not found.",
+    "sv": "Säkerhetskopian hittades inte."
+  },
+  "s_6fe9679f6dfe": {
+    "en": "Unknown action.",
+    "sv": "Okänd åtgärd."
+  },
+  "s_86b11863add1": {
+    "en": "That name already exists. Choose a different name.",
+    "sv": "Namnet finns redan. Välj ett annat namn."
+  },
+  "s_8da62a87eb99": {
+    "en": "Database operation failed. Existing data was not intentionally replaced.",
+    "sv": "Databasåtgärden misslyckades. Befintliga data har inte avsiktligt ersatts."
+  },
+  "s_26dd4cfe77ff": {
+    "en": "Invalid language.",
+    "sv": "Ogiltigt språk."
+  },
+  "s_8f09b2a13022": {
+    "en": "invalid device or monthly settings.",
+    "sv": "ogiltiga enhets- eller månadsinställningar."
+  },
+  "s_03cffa582f0b": {
+    "en": "invalid schedule.",
+    "sv": "ogiltigt schema."
+  },
+  "s_f5969183da8f": {
+    "en": "invalid period.",
+    "sv": "ogiltig period."
+  },
+  "s_cc2895d3bf29": {
+    "en": "invalid background mode.",
+    "sv": "ogiltig metod för grundtemperatur."
+  },
+  "s_0d4b952138b0": {
+    "en": "invalid notes.",
+    "sv": "ogiltiga anteckningar."
+  },
+  "s_f1234d75178d": {
+    "en": "invalid",
+    "sv": "ogiltigt"
+  },
+  "s_7f3fec4f182f": {
+    "en": "Appliance #",
+    "sv": "Apparat #"
+  },
+  "s_157dca92e425": {
+    "en": "save",
+    "sv": "sparad"
+  },
+  "s_9e84869d369b": {
+    "en": "rename",
+    "sv": "namnändring"
+  },
+  "s_6197595503f0": {
+    "en": "delete",
+    "sv": "borttagning"
+  },
+  "s_b23a6a8439c0": {
+    "en": "unknown",
+    "sv": "okänt"
+  },
+  "s_6ea5248f336f": {
+    "en": "SEK/hour",
+    "sv": "kr/timme"
+  },
+  "s_e991463c1731": {
+    "en": "SEK/h",
+    "sv": "kr/timme"
+  },
+  "s_41bc91bead55": {
+    "en": "SEK",
+    "sv": "kr"
+  },
+  "s_d9ee23c786f2": {
+    "en": "(2027 calendar)",
+    "sv": "(2027 års kalender)"
+  },
+  "s_0f87811aca15": {
+    "en": "· Background:",
+    "sv": "· Grundvärme:"
+  },
+  "s_67e84fb88574": {
+    "en": "· Scheduled periods:",
+    "sv": "· Schemaperioder:"
+  },
+  "s_4e1aa201052a": {
+    "en": "· Periods:",
+    "sv": "· Perioder:"
+  },
+  "s_199d3bcccf0f": {
+    "en": "· periods disabled",
+    "sv": "· perioder inaktiverade"
+  },
+  "s_a4eb8efa6262": {
+    "en": "· exceptions apply",
+    "sv": "· undantag gäller"
+  },
+  "s_9895c299aac9": {
+    "en": "· Manual support is deducted after VAT across the displayed period, per consumed kWh.",
+    "sv": "· Manuellt elstöd dras av efter moms under den visade perioden, per förbrukad kWh."
+  },
+  "s_8b2ad655953e": {
+    "en": "% available",
+    "sv": "% tillgängligt"
+  },
+  "s_9505996b6662": {
+    "en": "period(s)",
+    "sv": "period(er)"
+  },
+  "s_ec390b2efa60": {
+    "en": "temperature points",
+    "sv": "temperaturpunkter"
+  },
+  "s_5f370e4f527a": {
+    "en": "(revision",
+    "sv": "(version"
+  },
+  "s_997641e904a1": {
+    "en": "Active months:",
+    "sv": "Aktiva månader:"
+  },
+  "s_fa454cc91cf7": {
+    "en": "COP at",
+    "sv": "COP vid"
+  },
+  "s_5bbf2aabfcd8": {
+    "en": "COP at outdoor temperature (linear interpolation; provisional, not verified).",
+    "sv": "COP vid utetemperatur (linjär interpolering; preliminärt, ej verifierat)."
+  },
+  "s_2f21246ce071": {
+    "en": "Tariff allocation unknown for",
+    "sv": "Tarifffördelning okänd för"
+  },
+  "s_646bb3bbfb1a": {
+    "en": "end time slider",
+    "sv": "reglage för sluttid"
+  },
+  "s_613743cc67d2": {
+    "en": "start time slider",
+    "sv": "reglage för starttid"
+  },
+  "s_21a3d2858ccd": {
+    "en": "· Ventilation heat loss:",
+    "sv": "· Värmeförlust genom ventilation:"
+  },
+  "s_45c4d3399a7d": {
+    "en": "· overlaps another period",
+    "sv": "· överlappar en annan period"
+  },
+  "s_570344062803": {
+    "en": "SEK (",
+    "sv": "kr ("
+  },
+  "s_4f75cd8af871": {
+    "en": "Spot price (öre/kWh, right; selected VAT mode)",
+    "sv": "Spotpris (öre/kWh, höger; valt momsläge)"
+  },
+  "s_c85febc50805": {
+    "en": "and elprisetjustnu.se (spot prices). Hourly prices are averaged from quarter-hour prices where necessary. High/low tariff times, months, weekdays and exclusions come from the loaded configuration and are applied to the actual calendar dates. Tariff amounts, supplier markup, energy tax and location must be supplied if not saved. VAT is optional; manual support is deducted after VAT. Fixed and demand charges are excluded. Electricity costs are modelled, not meter readings. A 14-day synthetic climate warm-up establishes initial room temperatures; missing hourly weather uses synthetic climate only to carry thermal state, and the missing hour's consumption/cost is not reported. The model uses 24 civil-hour bins per day (DST days are approximated). Negative spot prices are possible. Tomorrow's prices are shown only when published. Historical temperatures are modelled, not necessarily station observations. Energy tax is the saved property rate for all dates. Preliminary 2026 support is not independently verified for billing. Check your supplier and network invoices. External data sources may fail or require commercial-use permission.",
+    "sv": "och elprisetjustnu.se (spotpriser). Timpriser beräknas som medelvärden av kvartspriser där det behövs. Hög-/lågtariffens tider, månader, veckodagar och undantag hämtas från den inlästa konfigurationen och tillämpas på de faktiska kalenderdatumen. Tariffbelopp, elhandelspåslag, energiskatt och plats måste anges om de inte är sparade. Moms är valfritt; manuellt elstöd dras av efter moms. Fasta avgifter och effektavgifter ingår inte. Elkostnader är modellerade, inte mätarvärden. En 14 dagar lång syntetisk klimatuppvärmning fastställer initial rumstemperatur; vid saknad timtemperatur används syntetiskt klimat endast för att föra det termiska tillståndet vidare, och den saknade timmens förbrukning/kostnad rapporteras inte. Modellen använder 24 timmar per dygn (dygn med sommartidsomställning approximeras). Negativa spotpriser är möjliga. Morgondagens priser visas först när de publicerats. Historiska temperaturer är modellerade, inte nödvändigtvis stationsobservationer. Energiskatten är fastighetens sparade skattesats för alla datum. Preliminärt elstöd 2026 är inte oberoende verifierat för fakturering. Kontrollera dina elhandels- och elnätsfakturor. Externa datakällor kan fallera eller kräva tillstånd för kommersiell användning."
+  },
+  "s_704887848141": {
+    "en": "room(s) ·",
+    "sv": "rum ·"
+  },
+  "s_534b9e6d8871": {
+    "en": ":00 | Outdoor",
+    "sv": ":00 | Utomhus"
+  },
+  "s_ba1f302f7ad3": {
+    "en": "°C | Spot",
+    "sv": "°C | Spotpris"
+  },
+  "s_736d7148bd0a": {
+    "en": "öre/kWh | Electricity cost",
+    "sv": "öre/kWh | Elkostnad"
+  },
+  "s_90cad48e38d5": {
+    "en": "öre/kWh | Heating",
+    "sv": "öre/kWh | Värme"
+  },
+  "s_9d365678aa61": {
+    "en": "kWh | Electricity cost",
+    "sv": "kWh | Elkostnad"
+  },
+  "s_be9d84bd8287": {
+    "en": "| Daily total unavailable",
+    "sv": "| Dygnstotal saknas"
+  },
+  "s_6e1081606461": {
+    "en": "SEK/hour |",
+    "sv": "kr/timme |"
+  },
+  "s_7cc06ea52b8b": {
+    "en": "scheduled periods",
+    "sv": "schemaperioder"
+  },
+  "s_088e637731de": {
+    "en": "active months",
+    "sv": "aktiva månader"
+  },
+  "s_5152790e278e": {
+    "en": "calendar",
+    "sv": "kalender"
+  },
+  "s_f93267aa11e8": {
+    "en": "Remember me",
+    "sv": "Kom ihåg mig"
+  },
+  "s_dd4d98d64e10": {
+    "en": "Fetch climate data",
+    "sv": "Hämta klimatdata"
+  },
+  "s_3a37f323da69": {
+    "en": "Monthly means only. Review and save the property settings after fetching.",
+    "sv": "Endast månadsmedeltemperaturer. Granska och spara fastighetsinställningarna efter hämtning."
+  },
+  "s_cb5ea39f5a0a": {
+    "en": "Fetching climate normals…",
+    "sv": "Hämtar klimatnormaler…"
+  },
+  "s_d22a6175c97a": {
+    "en": "Climate lookup failed. Existing values are unchanged.",
+    "sv": "Klimathämtningen misslyckades. Befintliga värden är oförändrade."
+  },
+  "s_5da6edd52d7f": {
+    "en": "Property or climate settings changed during lookup. Fetch again.",
+    "sv": "Fastigheten eller klimatinställningarna ändrades under hämtningen. Hämta igen."
+  },
+  "s_f142eaa643d5": {
+    "en": "Replace the twelve monthly temperatures with the retrieved values?",
+    "sv": "Ersätt de tolv månadsmedeltemperaturerna med de hämtade värdena?"
+  },
+  "s_ccc7cc7cb7d7": {
+    "en": "Enter a valid five-digit Swedish postcode.",
+    "sv": "Ange ett giltigt svenskt postnummer med fem siffror."
+  },
+  "s_10bc3b1f3399": {
+    "en": "SMHI station data is not installed. Contact the administrator.",
+    "sv": "SMHI:s stationsdata har inte installerats. Kontakta administratören."
+  },
+  "s_6c73cdc3e54f": {
+    "en": "Postcode lookup failed.",
+    "sv": "Postnummersökningen misslyckades."
+  },
+  "s_e15b68067ff8": {
+    "en": "No complete SMHI station within 100 km.",
+    "sv": "Ingen komplett SMHI-station inom 100 km."
+  },
+  "s_7c031c844940": {
+    "en": "Reference station",
+    "sv": "Referensstation"
+  },
+  "s_fc5a7dba1e75": {
+    "en": "New accounts start with Swedish national climate normals (World Bank / ERA5, 1991–2020), not local measurements.",
+    "sv": "Nya konton börjar med svenska nationella klimatnormaler (Världsbanken / ERA5, 1991–2020), inte lokala mätvärden."
+  },
+  "s_c72fb6e00d75": {
+    "en": "Tariffs, electricity rates and taxes",
+    "sv": "Tariffer, elpriser och skatter"
+  },
+  "s_f7a0cde83221": {
+    "en": "Appliances",
+    "sv": "Apparater"
+  },
+  "s_ab1240000001": {
+    "en": "Comment",
+    "sv": "Kommentar"
+  },
+  "s_ab1240000002": {
+    "en": "invalid period comment.",
+    "sv": "ogiltig periodkommentar."
+  },
+  "s_1b6950c90fab": {
+    "en": "Energy Planner",
+    "sv": "Energiplanerare"
+  },
+  "s_5697d03daef4": {
+    "en": "Features",
+    "sv": "Funktioner"
+  },
+  "s_831d0f72d242": {
+    "en": "Getting started",
+    "sv": "Kom igång"
+  },
+  "s_9b88ecbdf317": {
+    "en": "Property energy management and analysis",
+    "sv": "Energihantering och analys för fastigheter"
+  },
+  "s_735b97a717fb": {
+    "en": "Understand your electricity use.",
+    "sv": "Förstå din elförbrukning."
+  },
+  "s_d4cb35bb3fe3": {
+    "en": "Plan with insight.",
+    "sv": "Planera med insikt."
+  },
+  "s_188ed5db21ba": {
+    "en": "What does it cost to heat your home? How do weather, temperature and daily habits affect consumption? Build a model of your property and see how your choices influence electricity use and cost.",
+    "sv": "Vad kostar det att värma ditt hem? Hur påverkas förbrukningen av väder, temperatur och dina vanor? Skapa en modell av din fastighet och se hur dina val påverkar elförbrukningen och kostnaden."
+  },
+  "s_0bb8041c93e1": {
+    "en": "Explore the features ↓",
+    "sv": "Utforska funktionerna ↓"
+  },
+  "s_c1f619a870a6": {
+    "en": "Illustration of a home energy system",
+    "sv": "Illustration av ett hems energisystem"
+  },
+  "s_587c46ce546a": {
+    "en": "From assumptions to insight",
+    "sv": "Från antaganden till överblick"
+  },
+  "s_3a61f818c95c": {
+    "en": "See what drives your electricity use",
+    "sv": "Se vad som driver din elförbrukning"
+  },
+  "s_958a33e7a7c8": {
+    "en": "Calculate, compare and plan – starting with your own property.",
+    "sv": "Beräkna, jämför och planera – med din egen fastighet som utgångspunkt."
+  },
+  "s_28f735be2cfe": {
+    "en": "Year-round consumption",
+    "sv": "Förbrukning året runt"
+  },
+  "s_e3c14e4982d0": {
+    "en": "Explore modelled electricity use month by month. Results are not meter readings.",
+    "sv": "Utforska modellerad elförbrukning månad för månad. Resultaten är inte mätvärden."
+  },
+  "s_dd71c38bf08f": {
+    "en": "Plan your heating",
+    "sv": "Planera uppvärmningen"
+  },
+  "s_f9830efce130": {
+    "en": "Adjust temperatures and schedules for heat pumps, radiators and underfloor heating in different spaces.",
+    "sv": "Anpassa temperaturer och scheman för värmepumpar, radiatorer och golvvärme i olika utrymmen."
+  },
+  "s_7fc24e1c1795": {
+    "en": "Understand electricity costs",
+    "sv": "Förstå dina elkostnader"
+  },
+  "s_ad1576c49867": {
+    "en": "Explore estimated hourly costs, electricity prices and high- and low-tariff network charges.",
+    "sv": "Utforska beräknade timkostnader, elpriser och nätavgifter vid hög- och lågtariff."
+  },
+  "s_d5e67a1a3300": {
+    "en": "Charts are illustrative examples, not actual measured data.",
+    "sv": "Diagrammen visar illustrativa exempel, inte faktiska mätvärden."
+  },
+  "s_7e2de41a153e": {
+    "en": "Your property. Your model.",
+    "sv": "Din fastighet. Din modell."
+  },
+  "s_a284812aabb3": {
+    "en": "Make more informed decisions about your home.",
+    "sv": "Ett bättre beslutsunderlag för ditt hem."
+  },
+  "s_e5dc3ccb0fe1": {
+    "en": "Bring together your property’s spaces, heat sources, appliances and electricity rates. Explore how changes to settings can affect your estimated energy demand.",
+    "sv": "Samla fastighetens utrymmen, värmekällor, apparater och elprisuppgifter på ett ställe. Utforska hur ändrade inställningar kan påverka ditt beräknade energibehov."
+  },
+  "s_81d271e7b50a": {
+    "en": "Describe your property and its spaces.",
+    "sv": "Beskriv din fastighet och dina utrymmen."
+  },
+  "s_cd5dcad34934": {
+    "en": "Add heat sources, appliances and schedules.",
+    "sv": "Lägg till värmekällor, apparater och scheman."
+  },
+  "s_335f7f475a7f": {
+    "en": "Follow estimated consumption and cost.",
+    "sv": "Följ beräknad förbrukning och kostnad."
+  },
+  "s_bbc776cce747": {
+    "en": "Energy Planner · Property energy management and analysis",
+    "sv": "Energiplanerare · Energihantering och analys för fastigheter"
+  },
+  "s_7ec5fdef3e1b": {
+    "en": "Illustration of a home with a heat pump and different heating systems",
+    "sv": "Illustration av ett hus med värmepump och olika uppvärmningslösningar"
+  },
+  "s_2148dd47159a": {
+    "en": "Illustrative annual consumption",
+    "sv": "Illustrativ årsförbrukning"
+  },
+  "s_39cca87b81b2": {
+    "en": "Illustrative heating schedule",
+    "sv": "Illustrativt värmeschema"
+  },
+  "s_c54e7186fe19": {
+    "en": "Illustrative hourly cost",
+    "sv": "Illustrativ timkostnad"
+  },
+  "s_d6996fff760b": {
+    "en": "Illustrative monthly consumption",
+    "sv": "Illustrativ månadsförbrukning"
+  },
+  "s_bb42dd688ace": {
+    "en": "Invalid room dimensions, door or window count, or ventilation rate.",
+    "sv": "Ogiltiga rumsmått, antal dörrar eller fönster eller luftomsättning."
+  },
+  "s_fb19a348ef17": {
+    "en": "Number of windows",
+    "sv": "Antal fönster"
+  },
+  "s_fdba7503e209": {
+    "en": "Windows:",
+    "sv": "Fönster:"
+  },
+  "s_d598026a9cbc": {
+    "en": "Windows",
+    "sv": "Fönster"
+  },
+  "s_2b5c3d26721a": {
+    "en": "Contact",
+    "sv": "Kontakt"
+  },
+  "s_55dd04322cd5": {
+    "en": "Modelled estimates — not actual measured electricity consumption. Calculated consumption, costs and statistics use the configured appliances, operating schedules, climate and thermal models.",
+    "sv": "Modellerade uppskattningar – inte faktiskt uppmätt elförbrukning. Beräknad förbrukning, kostnader och statistik utgår från angivna apparater, driftscheman, klimatdata och termiska modeller."
+  },
+  "s_70d81eaacf97": {
+    "en": "Modelled estimates, not measured electricity consumption.",
+    "sv": "Modellerade uppskattningar, inte uppmätt elförbrukning."
+  },
+  "s_32b686e6bea8": {
+    "en": "Insulation standard",
+    "sv": "Isoleringsstandard"
+  },
+  "s_5913479b05e1": {
+    "en": "Building construction",
+    "sv": "Byggnadskonstruktion"
+  },
+  "s_efe6dfce96d3": {
+    "en": "Outdoor exposure",
+    "sv": "Exponering mot utomhus"
+  },
+  "s_a1972f241fb3": {
+    "en": "Ventilation",
+    "sv": "Ventilation"
+  },
+  "s_f7c077cdb3ca": {
+    "en": "Inherit from property",
+    "sv": "Ärv från fastighet"
+  },
+  "s_d7254231c81f": {
+    "en": "Poor",
+    "sv": "Dålig"
+  },
+  "s_c21a81961d97": {
+    "en": "Normal",
+    "sv": "Normal"
+  },
+  "s_5ccec24e45c2": {
+    "en": "Good",
+    "sv": "God"
+  },
+  "s_835ad0848760": {
+    "en": "Very good",
+    "sv": "Mycket god"
+  },
+  "s_3b06345b390c": {
+    "en": "Light",
+    "sv": "Lätt"
+  },
+  "s_d5fca72a9c01": {
+    "en": "Medium",
+    "sv": "Medeltung"
+  },
+  "s_2618b7b558e4": {
+    "en": "Heavy",
+    "sv": "Tung"
+  },
+  "s_e746270dd596": {
+    "en": "Low",
+    "sv": "Låg"
+  },
+  "s_7a7959064c02": {
+    "en": "High",
+    "sv": "Hög"
+  },
+  "s_d2cd01f2b3f0": {
+    "en": "Natural",
+    "sv": "Självdrag"
+  },
+  "s_56b39feac449": {
+    "en": "Mechanical without heat recovery",
+    "sv": "Mekanisk utan värmeåtervinning"
+  },
+  "s_f34d301e760b": {
+    "en": "FTX (heat recovery)",
+    "sv": "FTX (värmeåtervinning)"
+  },
+  "s_f3c51f60440b": {
+    "en": "Manually entered values",
+    "sv": "Manuellt angivna värden"
+  },
+  "s_952f34e930f1": {
+    "en": "Calculate from assigned space",
+    "sv": "Beräkna från tilldelat utrymme"
+  },
+  "s_bfa8e4d8ca0c": {
+    "en": "Thermal calculation method",
+    "sv": "Termisk beräkningsmetod"
+  },
+  "s_201539de720a": {
+    "en": "Combined space",
+    "sv": "Kombinerat utrymme"
+  },
+  "s_6fc77afcd986": {
+    "en": "Individual room",
+    "sv": "Enskilt rum"
+  },
+  "s_ac5016f28c7e": {
+    "en": "Space type",
+    "sv": "Typ av utrymme"
+  },
+  "s_63bfd9ddb2a6": {
+    "en": "Included rooms",
+    "sv": "Ingående utrymmen"
+  },
+  "s_df11841394a3": {
+    "en": "Property thermal defaults (estimates)",
+    "sv": "Fastighetens termiska standardvärden (uppskattningar)"
+  },
+  "s_f4d2d429aa2a": {
+    "en": "Estimated thermal properties",
+    "sv": "Uppskattade termiska egenskaper"
+  },
+  "s_79c0fe5f8e9c": {
+    "en": "Room-based model requires a valid assigned space, complete dimensions and air-heating appliance. No estimate available.",
+    "sv": "Rumsbaserad modell kräver ett giltigt tilldelat utrymme, fullständiga mått och en apparat för luftuppvärmning. Uppskattning saknas."
+  },
+  "s_5b2324ec74af": {
+    "en": "Overlapping active heating zones: independent models may double-count heat demand:",
+    "sv": "Överlappande aktiva värmezoner: oberoende modeller kan dubbelräkna värmebehov:"
+  },
+  "s_079257bc5708": {
+    "en": "Illustrative estimates, not measured or certified building values. Window and door counts are informational.",
+    "sv": "Schablonuppskattningar, inte uppmätta eller certifierade byggnadsvärden. Antal fönster och dörrar är informativa."
+  },
+  "s_338e7358bf0e": {
+    "en": "Select at least two individual rooms.",
+    "sv": "Välj minst två enskilda rum."
+  },
+  "s_7b061dc3ae66": {
+    "en": "Combined spaces must contain distinct existing individual rooms.",
+    "sv": "Kombinerade utrymmen måste bestå av olika befintliga enskilda rum."
+  },
+  "s_b3b7fab5f144": {
+    "en": "Combined geometry is calculated from included rooms.",
+    "sv": "Kombinerad geometri beräknas från ingående rum."
+  },
+  "s_228d934afe80": {
+    "en": "Manual values are retained when switching modes. Room-based mode is for heat pumps and resistance air heating only.",
+    "sv": "Manuella värden behålls vid byte av metod. Rumsbaserat läge gäller endast värmepumpar och direktverkande luftuppvärmning."
+  },
+  "s_fadff811d7fc": {
+    "en": "Remove this room from combined spaces before deleting or converting it.",
+    "sv": "Ta bort rummet från kombinerade utrymmen innan det raderas eller omvandlas."
+  },
+  "s_b7049cdd59b0": {
+    "en": "Invalid thermal room settings.",
+    "sv": "Ogiltiga termiska rumsinställningar."
+  },
+  "s_0d4540be40f5": {
+    "en": "Invalid thermal room settings.",
+    "sv": "Ogiltiga termiska rumsinställningar."
+  },
+  "s_0a6475bfdca1": {
+    "en": "Combined spaces must contain distinct existing individual rooms.",
+    "sv": "Kombinerade utrymmen måste bestå av olika befintliga enskilda rum."
+  },
+  "s_bd9424de5b83": {
+    "en": "Remove this room from combined spaces before deleting or converting it.",
+    "sv": "Ta bort rummet från kombinerade utrymmen innan det raderas eller omvandlas."
+  },
+  "s_4e6d31131e0f": {
+    "en": "HomeWizard Live Monitor",
+    "sv": "HomeWizard Live Monitor"
+  },
+  "s_bc950e2d2357": {
+    "en": "Appliance & phase register",
+    "sv": "Apparat- och fasregister"
+  },
+  "s_a88108966d70": {
+    "en": "Measured electricity",
+    "sv": "Uppmätt el"
+  },
+  "s_8a7525b1492f": {
+    "en": "Notes",
+    "sv": "Anteckningar"
+  },
+  "s_f218d39c5ac7": {
+    "en": "Demo: sample data only. Changes are temporary and discarded on sign-out or after two hours.",
+    "sv": "Demo: endast exempeldata. Ändringar är tillfälliga och raderas vid utloggning eller efter två timmar."
+  },
+  "s_b40ad920f817": {
+    "en": "Too many demo sessions. Try again later.",
+    "sv": "För många demosessioner. Försök igen senare."
+  },
+  "s_b40ad920f818": {
+    "en": "Demo is busy. Please try again later.",
+    "sv": "Demonstrationen är upptagen. Försök igen senare."
+  },
+  "s_b40ad920f819": {
+    "en": "Demo is temporarily unavailable.",
+    "sv": "Demonstrationen är tillfälligt otillgänglig."
+  },
+  "s_6935119c6e81": {
+    "en": "Compare scenarios",
+    "sv": "Jämför scenarier"
+  },
+  "s_afecd299ec67": {
+    "en": "Model validation",
+    "sv": "Modellvalidering"
+  },
+  "s_c2f6b115d863": {
+    "en": "Try Demo",
+    "sv": "Prova demo"
+  },
+  "s_0a87ef76a796": {
+    "en": "Illustrative phase measurements",
+    "sv": "Illustrativa fasmätningar"
+  },
+  "s_a3dc211d81c4": {
+    "en": "Measure electricity by phase",
+    "sv": "Mät elförbrukning per fas"
+  },
+  "s_cb11ff478ad2": {
+    "en": "Connect a compatible local HomeWizard logger, compare L1, L2 and L3, and export registered readings. The public demo uses simulated readings.",
+    "sv": "Anslut en kompatibel lokal HomeWizard-logger, jämför L1, L2 och L3 och exportera registrerade mätvärden. Demon visar simulerade värden."
+  },
+  "s_85909b4a2f15": {
+    "en": "Property data and rates",
+    "sv": "Fastighetsuppgifter och priser"
+  },
+  "s_12ffd78e41e8": {
+    "en": "General",
+    "sv": "Allmänt"
+  },
+  "s_a7374ba57356": {
+    "en": "Energy model",
+    "sv": "Energimodell"
+  },
+  "s_45751ebd6a95": {
+    "en": "Model type",
+    "sv": "Modelltyp"
+  },
+  "s_a0ce49be8f44": {
+    "en": "Thermal model",
+    "sv": "Värmemodell"
+  },
+  "s_c2b99a008f46": {
+    "en": "No energy model",
+    "sv": "Ingen energimodell"
+  },
+  "s_d8b28bd93bbf": {
+    "en": "Registered appliance only. It is included in the phase register but not in modelled consumption.",
+    "sv": "Registrerad apparat utan energimodell. Den ingår i fasregistret men inte i modellerad förbrukning."
+  },
+  "s_967a2e153b8e": {
+    "en": "Appliance categories",
+    "sv": "Apparatkategorier"
+  },
+  "s_ea0fdfe28643": {
+    "en": "Category or assignment limit reached.",
+    "sv": "Gränsen för kategorier eller tilldelningar har nåtts."
+  },
+  "s_ad4d7b15c1e3": {
+    "en": "Invalid category.",
+    "sv": "Ogiltig kategori."
+  },
+  "s_359c3bccd7cd": {
+    "en": "Category name must be at most 100 bytes.",
+    "sv": "Kategorinamnet får vara högst 100 byte."
+  },
+  "s_205310739073": {
+    "en": "Categories changed. Reload and retry.",
+    "sv": "Kategorierna har ändrats. Uppdatera och försök igen."
+  },
+  "s_66fc239a3cda": {
+    "en": "Category not found.",
+    "sv": "Kategorin hittades inte."
+  },
+  "s_007b90a0fc50": {
+    "en": "A category with this name already exists.",
+    "sv": "En kategori med detta namn finns redan."
+  },
+  "s_828b1d7b5cf9": {
+    "en": "Invalid category order.",
+    "sv": "Ogiltig kategoriordning."
+  },
+  "s_178555e29058": {
+    "en": "Confirm removing this category from all assigned appliances.",
+    "sv": "Bekräfta att kategorin tas bort från alla tilldelade apparater."
+  },
+  "s_532ce76e62cd": {
+    "en": "Invalid category change.",
+    "sv": "Ogiltig kategoriändring."
+  },
+  "s_6efdaf00ff26": {
+    "en": "Selected category no longer exists. Reload categories.",
+    "sv": "Vald kategori finns inte längre. Uppdatera kategorierna."
+  },
+  "s_0bcf7f0c5ee7": {
+    "en": "Appliance category changed in another session. Reload and retry.",
+    "sv": "Apparatens kategori har ändrats i en annan session. Uppdatera och försök igen."
+  },
+  "s_81dfb43b447c": {
+    "en": "Phase changed in another session. Reload and retry.",
+    "sv": "Fasen har ändrats i en annan session. Uppdatera och försök igen."
+  },
+  "s_e18980af53a6": {
+    "en": "Add the appliance in Appliances and save the configuration first.",
+    "sv": "Lägg till apparaten under Apparater och spara konfigurationen först."
+  },
+  "s_77861839d01b": {
+    "en": "Invalid energy model.",
+    "sv": "Ogiltig energimodell."
+  },
+  "s_cfce761befa8": {
+    "en": "Request failed",
+    "sv": "Begäran misslyckades"
+  },
+  "s_e4e664f16eb1": {
+    "en": "Appliance model fields and rooms are shared across this property. Status and schedules belong only to the selected configuration.",
+    "sv": "Apparaternas modellfält och utrymmen delas inom fastigheten. Status och driftscheman gäller endast den valda konfigurationen."
+  },
+  "s_d4be4f8971d5": {
+    "en": "Conflicting appliance lists. Select the authoritative configuration before saving.",
+    "sv": "Motstridiga apparatlistor. Välj vilken konfiguration som ska styra fastighetens apparatlista innan du sparar."
+  },
+  "s_0d8a06077d20": {
+    "en": "Property appliances changed in another session. Reload before saving.",
+    "sv": "Fastighetens apparater har ändrats i en annan session. Läs in konfigurationen på nytt innan du sparar."
+  },
+  "s_7a0632568fda": {
+    "en": "Appliance revision required. Reload the dashboard.",
+    "sv": "Apparatversion saknas. Läs in sidan på nytt."
+  },
+  "s_57cb4db48e25": {
+    "en": "Configuration changed. Reload before saving.",
+    "sv": "Konfigurationen har ändrats. Läs in på nytt innan du sparar."
+  },
+  "s_0124072a2d45": {
+    "en": "Confirm applying calibration to every configuration in the property.",
+    "sv": "Bekräfta att kalibreringen ska tillämpas på alla fastighetens konfigurationer."
+  },
+  "s_8e0eed284a5a": {
+    "en": "shared_appliances",
+    "sv": "Gemensamma apparatändringar"
+  },
+  "s_71b800dc674c": {
+    "en": "shared_appliances_migration",
+    "sv": "Migrering av gemensamma apparater"
+  },
+  "s_5310c0040001": {
+    "en": "Property settings",
+    "sv": "Fastighetsinställningar"
+  },
+  "s_54a000000001": {
+    "en": "14-day model warm-up",
+    "sv": "14 dagars uppvärmning av modellen"
+  },
+  "s_54a000000002": {
+    "en": "hours with historical weather",
+    "sv": "timmar med historiskt väder"
+  },
+  "s_54a000000003": {
+    "en": "hours using climate normals (missing weather)",
+    "sv": "timmar med klimatnormaler (väderdata saknas)"
+  },
+  "s_88fa4ac895dc": {
+    "en": "Reload the dashboard before applying calibration.",
+    "sv": "Läs in instrumentpanelen på nytt innan kalibrering tillämpas."
+  },
+  "s_aae916f29ca3": {
+    "en": "Invalid calibration selection.",
+    "sv": "Ogiltigt val för kalibrering."
+  },
+  "s_36397212c35c": {
+    "en": "Duplicate calibration appliance.",
+    "sv": "Duplicerad kalibreringsapparat."
+  },
+  "s_eff6fe188244": {
+    "en": "Selected appliance is not eligible for calibration.",
+    "sv": "Vald apparat kan inte kalibreras."
+  },
+  "s_d7b37c9bf2e6": {
+    "en": "Selected appliance is no longer available.",
+    "sv": "Vald apparat är inte längre tillgänglig."
+  },
+  "s_55a000000001": {
+    "en": "Status (this configuration)",
+    "sv": "Status (denna konfiguration)"
+  },
+  "s_f86334141620": {
+    "en": "Only completed calendar months can be saved.",
+    "sv": "Endast avslutade kalendermånader kan sparas."
+  },
+  "s_a65000000001": {
+    "en": "Show total",
+    "sv": "Visa total"
+  },
+  "s_a65000000002": {
+    "en": "Show inactive",
+    "sv": "Visa inaktiva"
+  },
+  "s_a65000000003": {
+    "en": "Sort by",
+    "sv": "Sortera efter"
+  },
+  "s_a65000000004": {
+    "en": "Appliance order",
+    "sv": "Apparatordning"
+  },
+  "s_a65000000005": {
+    "en": "Ascending",
+    "sv": "Stigande"
+  },
+  "s_a65000000006": {
+    "en": "Descending",
+    "sv": "Fallande"
+  },
+  "s_a65000000007": {
+    "en": "Total modelled consumption (shown appliances)",
+    "sv": "Total modellerad förbrukning (visade apparater)"
+  },
+  "s_a65000000008": {
+    "en": "Includes all modelled appliances, even if individual chart lines are hidden.",
+    "sv": "Omfattar alla modellerade apparater, även om enskilda diagramlinjer är dolda."
+  },
+  "s_a67000000001": {
+    "en": "Schedule date",
+    "sv": "Datum för schema"
+  },
+  "s_a67000000002": {
+    "en": "Go to schedule",
+    "sv": "Visa schema"
+  },
+  "s_a67000000003": {
+    "en": "Selected date",
+    "sv": "Valt datum"
+  },
+  "s_a67000000004": {
+    "en": "Today’s weekday is selected by default. Choose another weekday or Combined week, or explicitly choose a calendar date in Daily overview.",
+    "sv": "Dagens veckodag väljs som standard. Välj en annan veckodag eller Hela veckan, eller välj ett datum i Daglig översikt."
+  },
+  "s_c51000000001": {
+    "en": "Menu",
+    "sv": "Meny"
+  },
+  "s_c51000000002": {
+    "en": "Search spaces",
+    "sv": "Sök utrymmen"
+  },
+  "s_c51000000003": {
+    "en": "Space",
+    "sv": "Utrymme"
+  },
+  "s_c51000000004": {
+    "en": "Area",
+    "sv": "Yta"
+  },
+  "s_c51000000005": {
+    "en": "Volume",
+    "sv": "Volym"
+  },
+  "s_c51000000006": {
+    "en": "Physical spaces",
+    "sv": "Fysiska utrymmen"
+  },
+  "s_c51000000007": {
+    "en": "Combined spaces",
+    "sv": "Kombinerade utrymmen"
+  },
+  "s_c51000000008": {
+    "en": "Ungrouped spaces",
+    "sv": "Ej grupperade utrymmen"
+  },
+  "s_c51000000009": {
+    "en": "Location group (optional)",
+    "sv": "Platsgrupp (valfritt)"
+  },
+  "s_c51000000010": {
+    "en": "Dimensions",
+    "sv": "Dimensioner"
+  },
+  "s_c51000000011": {
+    "en": "Doors and windows",
+    "sv": "Dörrar och fönster"
+  },
+  "s_c51000000012": {
+    "en": "No matching spaces.",
+    "sv": "Inga matchande utrymmen."
+  },
+  "s_c51000000013": {
+    "en": "No directly assigned appliances.",
+    "sv": "Inga direkt tilldelade apparater."
+  },
+  "s_c51000000014": {
+    "en": "Discard unsaved room changes and open the appliance?",
+    "sv": "Kasta osparade rumsändringar och öppna apparaten?"
+  },
+  "s_c51000000015": {
+    "en": "Appliance not found in the current configuration.",
+    "sv": "Apparaten saknas i aktuell konfiguration."
+  },
+  "s_c51000000016": {
+    "en": "Invalid location group.",
+    "sv": "Ogiltig platsgrupp."
+  },
+  "s_c51000000017": {
+    "en": "Room groups are for display only.",
+    "sv": "Platsgrupper påverkar endast visningen."
+  },
+  "s_c51000000018": {
+    "en": "Sort direction",
+    "sv": "Sorteringsriktning"
+  },
+  "s_c51000000019": {
+    "en": "Directly assigned appliances",
+    "sv": "Direkt tilldelade apparater"
+  },
+  "s_c51000000020": {
+    "en": "Remove space",
+    "sv": "Ta bort utrymme"
+  },
+  "s_c51000000021": {
+    "en": "No saved spaces.",
+    "sv": "Inga sparade utrymmen."
+  },
+  "s_c51100000001": {
+    "en": "Distribution board and phases",
+    "sv": "Elcentral och faser"
+  },
+  "s_c51100000002": {
+    "en": "Saved property appliance inventory, independently of configuration status.",
+    "sv": "Fastighetens sparade apparatregister, oberoende av konfigurationens apparatstatus."
+  },
+  "s_c51100000003": {
+    "en": "Phase summary",
+    "sv": "Fassammanfattning"
+  },
+  "s_c51100000004": {
+    "en": "Phase",
+    "sv": "Fas"
+  },
+  "s_c51100000005": {
+    "en": "Group number",
+    "sv": "Gruppnummer"
+  },
+  "s_c51100000006": {
+    "en": "Rated power (W)",
+    "sv": "Märkeffekt (W)"
+  },
+  "s_c51100000007": {
+    "en": "Assigned appliances",
+    "sv": "Tilldelade apparater"
+  },
+  "s_c51100000008": {
+    "en": "Configured rated power per phase (W)",
+    "sv": "Angiven märkeffekt per fas (W)"
+  },
+  "s_c51100000009": {
+    "en": "Configured maximum electrical power is summed, assuming equal distribution between assigned phases (not verified load distribution). * Partial sum; — means no known power. This is not measured simultaneous load.",
+    "sv": "Angiven maximal eleffekt summeras med antagandet att effekten fördelas lika mellan tilldelade faser (inte verifierad lastfördelning). * Ofullständig summa; — betyder att känd effekt saknas. Detta är inte uppmätt samtidig belastning."
+  },
+  "s_c51100000010": {
+    "en": "Appliance and phase register",
+    "sv": "Apparat- och fasregister"
+  },
+  "s_c51100000011": {
+    "en": "No saved appliances.",
+    "sv": "Inga sparade apparater."
+  },
+  "s_c51100000012": {
+    "en": "The saved electrical register is unavailable. Phase, group and phase totals cannot be reported. The modelled report is still available.",
+    "sv": "Det sparade elregistret är inte tillgängligt. Fas, gruppnummer och fassummor kan inte redovisas. Den modellerade rapporten är fortfarande tillgänglig."
+  },
+  "s_c51100000013": {
+    "en": "No saved property selected.",
+    "sv": "Ingen sparad fastighet vald."
+  },
+  "s_c51100000014": {
+    "en": "3 phases",
+    "sv": "3 faser"
+  },
+  "s_c51100000015": {
+    "en": "The electrical register contains saved property data; unsaved appliance changes are not reflected here.",
+    "sv": "Elregistret innehåller sparade fastighetsuppgifter; osparade apparatändringar visas inte här."
+  },
+  "s_c51100000016": {
+    "en": "Appliances with unassigned phase",
+    "sv": "Apparater med okänd fas"
+  },
+  "s_c51100000017": {
+    "en": "The property or configuration changed while the report was being prepared. Open the report again.",
+    "sv": "Fastigheten eller konfigurationen ändrades medan rapporten förbereddes. Öppna rapporten igen."
+  },
+  "s_c51100000018": {
+    "en": "Only active modelled appliances are listed below the chart.",
+    "sv": "Endast aktiva modellerade apparater listas under diagrammet."
+  },
+  "s_c51100000019": {
+    "en": "Rated power is the configured maximum/selected electrical power, not a separately verified nameplate value.",
+    "sv": "Märkeffekt är angiven maximal/vald eleffekt, inte ett separat verifierat märkskyltvärde."
+  },
+  "s_a72000000001": {
+    "en": "Resize appliance list",
+    "sv": "Ändra apparatlistans bredd"
+  },
+  "s_a72000000002": {
+    "en": "Drag or use arrow keys to resize; double-click to reset",
+    "sv": "Dra eller använd piltangenterna för att ändra bredden; dubbelklicka för att återställa"
+  },
+  "s_a72000000003": {
+    "en": "Category",
+    "sv": "Kategori"
+  },
+  "s_a72000000004": {
+    "en": "All categories",
+    "sv": "Alla kategorier"
+  },
+  "s_a74000000001": {
+    "en": "Invalid category emoji.",
+    "sv": "Ogiltig kategoriemoji."
+  },
+  "s_a68000000001": {
+    "en": "Retry data retrieval",
+    "sv": "Försök hämta data igen"
+  },
+  "s_a68000000002": {
+    "en": "Set location and price area in Properties. Data is retrieved automatically.",
+    "sv": "Ange plats och elområde under Fastigheter. Data hämtas automatiskt."
+  },
+  "s_a68000000003": {
+    "en": "Today’s weekday is selected by default. Choose another weekday or Combined week independently of the chart period.",
+    "sv": "Dagens veckodag är vald som standard. Välj en annan veckodag eller Hela veckan oberoende av diagrammets period."
+  },
+  "s_a68000000004": {
+    "en": "Retrieving weather and electricity prices…",
+    "sv": "Hämtar väder och elpriser…"
+  },
+  "s_a69000000001": {
+    "en": "Modelled annual consumption (shown appliances)",
+    "sv": "Modellerad årsförbrukning (visade apparater)"
+  },
+  "s_a69000000002": {
+    "en": "Monthly average (shown appliances)",
+    "sv": "Månadsgenomsnitt (visade apparater)"
+  },
+  "s_a69000000003": {
+    "en": "High tariff (shown appliances)",
+    "sv": "Högtariff (visade apparater)"
+  },
+  "s_a69000000004": {
+    "en": "Low tariff (shown appliances)",
+    "sv": "Lågtariff (visade apparater)"
+  },
+  "s_38b36ac08ded": {
+    "en": "Fixed power",
+    "sv": "Fast effekt"
+  },
+  "s_8b9f0254b025": {
+    "en": "Consumption per cycle",
+    "sv": "Förbrukning per cykel"
+  },
+  "s_5e25fb3c36ca": {
+    "en": "Operating power (W)",
+    "sv": "Drifteffekt (W)"
+  },
+  "s_ea78c97e8ae3": {
+    "en": "Consumption per cycle (kWh)",
+    "sv": "Förbrukning per cykel (kWh)"
+  },
+  "s_22a0cb763255": {
+    "en": "Cycle duration (minutes)",
+    "sv": "Cykellängd (minuter)"
+  },
+  "s_631022b1fe43": {
+    "en": "Average power while operating. Schedule continuous operation or periods with individual power values.",
+    "sv": "Genomsnittlig effekt under drift. Schemalägg kontinuerlig drift eller perioder med individuella effektvärden."
+  },
+  "s_3c73ee467eb9": {
+    "en": "Energy is distributed evenly over the cycle duration. Add one start for each desired cycle and select weekdays.",
+    "sv": "Energin fördelas jämnt över cykelns längd. Lägg till en start för varje önskad cykel och välj veckodagar."
+  },
+  "s_106cd567ab63": {
+    "en": "Continuous operation",
+    "sv": "Kontinuerlig drift"
+  },
+  "s_2c1b3b930c82": {
+    "en": "Scheduled periods",
+    "sv": "Schemalagda perioder"
+  },
+  "s_e95f3f2a182a": {
+    "en": "Cycle starts",
+    "sv": "Cykelstarter"
+  },
+  "s_6f832636e302": {
+    "en": "Add period",
+    "sv": "Lägg till period"
+  },
+  "s_765dcc761d35": {
+    "en": "Add cycle",
+    "sv": "Lägg till cykel"
+  },
+  "s_ffc3db177823": {
+    "en": "Start time",
+    "sv": "Starttid"
+  },
+  "s_122b11133ed7": {
+    "en": "End time",
+    "sv": "Sluttid"
+  },
+  "s_c3119ee6bbb1": {
+    "en": "Power (W)",
+    "sv": "Effekt (W)"
+  },
+  "s_7296efafcc05": {
+    "en": "Invalid or overlapping electrical schedule. Check times, weekdays, power and cycle duration.",
+    "sv": "Ogiltigt eller överlappande elschema. Kontrollera tider, veckodagar, effekt och cykellängd."
+  },
+  "s_2e92dc60b4fa": {
+    "en": "Complete energy model and schedule inputs",
+    "sv": "Fyll i energimodell och schemauppgifter"
+  },
+  "s_241909966b75": {
+    "en": "No scheduled operation",
+    "sv": "Ingen schemalagd drift"
+  },
+  "s_941b6c6108ca": {
+    "en": "Active time per week (h)",
+    "sv": "Aktiv tid per vecka (h)"
+  },
+  "s_ae022cbe2f5c": {
+    "en": "Modeled electrical consumption",
+    "sv": "Modellerad elförbrukning"
+  },
+  "s_9c030a7c40f9": {
+    "en": "Schedules use local time. Each cycle start represents one complete cycle.",
+    "sv": "Scheman använder lokal tid. Varje cykelstart motsvarar en hel cykel."
+  },
+  "s_7cd887a5c025": {
+    "en": "Periods override continuous power; choose 0 W for an off period.",
+    "sv": "Perioder åsidosätter kontinuerlig effekt; välj 0 W för en avstängd period."
+  },
+  "s_d7ec1408d8df": {
+    "en": "Cycle consumption is an average estimate, not the instantaneous power profile.",
+    "sv": "Cykelförbrukningen är en genomsnittlig uppskattning, inte den momentana effektprofilen."
+  },
+  "s_bc4808cea968": {
+    "en": "Cycle duration",
+    "sv": "Cykellängd"
+  },
+  "s_fe879ced879c": {
+    "en": "Fixed/cycle estimates are included in totals; weather calibration adjusts heating models only.",
+    "sv": "Fast effekt/cykelmodeller ingår i totalsummor; väderkalibrering justerar endast värmemodeller."
+  },
+  "s_9e6096ee3881": {
+    "en": "Invalid electrical model inputs.",
+    "sv": "Ogiltiga indata för elmodell."
+  },
+  "s_58badf6d56c5": {
+    "en": "Invalid electrical schedule.",
+    "sv": "Ogiltigt elschema."
+  },
+  "s_78ec9e967b5a": {
+    "en": "S – Natural ventilation",
+    "sv": "S – Självdrag"
+  },
+  "s_4ea8cc0247e6": {
+    "en": "F – Mechanical extract",
+    "sv": "F – Mekanisk frånluft"
+  },
+  "s_85dbca873f29": {
+    "en": "FT – Mechanical supply and extract",
+    "sv": "FT – Mekanisk till- och frånluft"
+  },
+  "s_bda499fcde46": {
+    "en": "FX/FVP – Exhaust-air heat recovery / heat pump",
+    "sv": "FX/FVP – Frånluftsvärmeåtervinning / värmepump"
+  },
+  "s_ae7255be5c64": {
+    "en": "FTX – Supply/extract with heat recovery",
+    "sv": "FTX – Till- och frånluft med värmeåtervinning"
+  },
+  "s_16d67d2d740d": {
+    "en": "Hybrid ventilation",
+    "sv": "Hybridventilation"
+  },
+  "s_d587a364383f": {
+    "en": "Mixed systems",
+    "sv": "Blandade system"
+  },
+  "s_059add8ef674": {
+    "en": "Unknown ventilation",
+    "sv": "Okänd ventilation"
+  },
+  "s_6f18a9be3069": {
+    "en": "Mechanical (unspecified / legacy)",
+    "sv": "Mekanisk (ospecificerad / äldre val)"
+  },
+  "s_788886dad863": {
+    "en": "Insulation: Poor = limited or older insulation; Normal = typical; Good = improved; Very good = high-performance.",
+    "sv": "Isolering: Dålig = begränsad eller äldre isolering; Normal = typisk; Bra = förbättrad; Mycket bra = hög isoleringsstandard."
+  },
+  "s_0eacb3d48f19": {
+    "en": "Construction: Light = lightweight timber; Medium = mixed construction; Heavy = masonry or concrete with high thermal mass.",
+    "sv": "Konstruktion: Lätt = lätt träkonstruktion; Medel = blandad konstruktion; Tung = murverk eller betong med hög värmetröghet."
+  },
+  "s_30c234444cc9": {
+    "en": "Exposure: Low = sheltered or mostly internal; Normal = typical exposure; High = particularly exposed.",
+    "sv": "Exponering: Låg = skyddat eller huvudsakligen invändigt; Normal = typisk exponering; Hög = särskilt utsatt."
+  },
+  "s_d35cb55495de": {
+    "en": "Air changes per hour are inherited by spaces unless overridden. Heat recovery efficiency applies only to FTX; no automatic recovery credit is assumed for other systems. Recirculating air heating is not a ventilation system.",
+    "sv": "Luftomsättningar per timme ärvs av utrymmen om inget annat anges. Värmeåtervinningens verkningsgrad gäller endast FTX; ingen automatisk återvinning antas för andra system. Cirkulerande luftvärme är inte ett ventilationssystem."
+  },
+  "s_573efc7c89fd": {
+    "en": "Default air changes per hour (ACH)",
+    "sv": "Luftomsättningar per timme (standard)"
+  },
+  "s_a6bcc4279e72": {
+    "en": "FTX heat recovery efficiency (%)",
+    "sv": "Verkningsgrad för FTX-värmeåtervinning (%)"
+  },
+  "s_8a28268a66ff": {
+    "en": "Appliance model details",
+    "sv": "Apparatens modelluppgifter"
+  },
+  "s_584b6b55e179": {
+    "en": "Configuration review",
+    "sv": "Konfigurationskontroll"
+  },
+  "s_70ad8669a0f0": {
+    "en": "Manufacturer, model number, specification or documentation URL",
+    "sv": "Tillverkare, modellnummer, specifikation eller dokumentationslänk"
+  },
+  "s_a52000000001": {
+    "en": "Configuration review has not started. If this message remains, the review scripts could not initialize. Reload the page; if this persists, check the installed version and update files.",
+    "sv": "Konfigurationskontrollen har inte startat. Om meddelandet kvarstår kunde kontrollens skript inte startas. Ladda om sidan; om problemet kvarstår, kontrollera installerad version och uppdateringsfiler."
+  },
+  "s_a52000000002": {
+    "en": "Reload page",
+    "sv": "Ladda om sidan"
+  },
+  "s_a52200000001": {
+    "en": "Selected property",
+    "sv": "Vald fastighet"
+  },
+  "s_a52300000001": {
+    "en": "No modelled consumption among shown appliances.",
+    "sv": "Ingen modellerad förbrukning bland visade apparater."
+  },
+  "s_a52300000002": {
+    "en": "Excluded from the displayed totals",
+    "sv": "Utesluten från visade totaler"
+  },
+  "s_a52400000001": {
+    "en": "Space register",
+    "sv": "Utrymmesregister"
+  },
+  "s_a52400000002": {
+    "en": "Review findings",
+    "sv": "Granskningsresultat"
+  },
+  "s_a52400000003": {
+    "en": "Live measurements",
+    "sv": "Realtidsmätningar"
+  },
+  "s_a52400000004": {
+    "en": "Registered appliances",
+    "sv": "Registrerade apparater"
+  },
+  "s_a52500000001": {
+    "en": "Review summary",
+    "sv": "Granskningssammanfattning"
+  },
+  "s_a52500000002": {
+    "en": "Review details",
+    "sv": "Granskningsdetaljer"
+  },
+  "s_426726293eac": {
+    "en": "Understand, plan and",
+    "sv": "Förstå, planera och"
+  },
+  "s_c8727bdf064e": {
+    "en": "monitor your energy use.",
+    "sv": "följ din energianvändning."
+  },
+  "s_3921b7ce6277": {
+    "en": "Build a model of your property with simplified or advanced energy modelling, compare operating scenarios, analyse electricity costs and monitor actual consumption with HomeWizard integration.",
+    "sv": "Modellera din fastighet med förenklad eller avancerad energimodellering, jämför driftscenarier, analysera elkostnader och följ faktisk förbrukning med HomeWizard-integrering."
+  },
+  "s_9f2e90c3a7c2": {
+    "en": "Modelled consumption and costs are estimates. Connected meters provide measured data.",
+    "sv": "Modellerad förbrukning och kostnad är uppskattningar. Anslutna mätare ger mätdata."
+  },
+  "s_72a63a133910": {
+    "en": "Illustration of a home with heating, household appliances and electricity monitoring",
+    "sv": "Illustration av ett hem med uppvärmning, hushållsapparater och elmätning"
+  },
+  "s_d9722710cc33": {
+    "en": "Plan, monitor and understand your electricity use",
+    "sv": "Planera, följ och förstå din elanvändning"
+  },
+  "s_a96323eaee29": {
+    "en": "Example of the monthly consumption view",
+    "sv": "Exempel på månadsöversikten"
+  },
+  "s_913087ab839d": {
+    "en": "Example of appliance configuration",
+    "sv": "Exempel på apparatkonfiguration"
+  },
+  "s_d5865a73a1e5": {
+    "en": "HomeWizard phase chart rendered with simulated demo readings",
+    "sv": "HomeWizard-fasdiagram med simulerade demovärden"
+  },
+  "s_a137cb6dff1b": {
+    "en": "Example of property configuration",
+    "sv": "Exempel på fastighetskonfiguration"
+  },
+  "s_a20b595bc214": {
+    "en": "Energy modelling and costs",
+    "sv": "Energimodellering och kostnader"
+  },
+  "s_5a63c5059f59": {
+    "en": "Estimate hourly, monthly and annual electricity consumption and costs using appliance characteristics, weather and tariffs. Validate against measured consumption.",
+    "sv": "Uppskatta elförbrukning och elkostnader per timme, månad och år utifrån apparater, väder och tariffer. Validera mot uppmätt förbrukning."
+  },
+  "s_9853638d4583": {
+    "en": "Planning and scenarios",
+    "sv": "Planering och scenarier"
+  },
+  "s_2beed9535741": {
+    "en": "Configure operating schedules, temperatures and appliance settings. Compare alternative saved configurations.",
+    "sv": "Ange driftscheman, temperaturer och apparatinställningar. Jämför alternativa sparade konfigurationer."
+  },
+  "s_6ccbe7ee208c": {
+    "en": "Live electricity monitoring",
+    "sv": "Elmätning i realtid"
+  },
+  "s_19c7e4bfa6f4": {
+    "en": "Connect a compatible HomeWizard meter setup, analyse power and current across all three phases and export measurements.",
+    "sv": "Anslut en kompatibel HomeWizard-mätarlösning, analysera effekt och ström för alla tre faser och exportera mätvärden."
+  },
+  "s_a922e78331b4": {
+    "en": "Property and appliance management",
+    "sv": "Fastighets- och apparathantering"
+  },
+  "s_56e0805c0530": {
+    "en": "Maintain multiple properties, spaces, appliances, electrical phases and groups. Review configuration quality and generate reports.",
+    "sv": "Hantera flera fastigheter, utrymmen, apparater, elfaser och grupper. Granska konfigurationen och skapa rapporter."
+  },
+  "s_2b5628fb8c8c": {
+    "en": "Example application views and simulated readings.",
+    "sv": "Exempelvyer från appen och simulerade mätvärden."
+  },
+  "s_acbbb44855f4": {
+    "en": "Get started with your property",
+    "sv": "Kom igång med din fastighet"
+  },
+  "s_0741838a1f66": {
+    "en": "Add your own property or try the demo first. No meter is required for modelling and planning.",
+    "sv": "Lägg till din egen fastighet eller prova demon först. Ingen mätare behövs för modellering och planering."
+  },
+  "s_3e8d6498102a": {
+    "en": "Describe your properties and spaces.",
+    "sv": "Beskriv dina fastigheter och utrymmen."
+  },
+  "s_9f3adc1bf0d6": {
+    "en": "Add appliances, schedules and electricity rates.",
+    "sv": "Lägg till apparater, driftscheman och elprisuppgifter."
+  },
+  "s_2cbce8bd96c0": {
+    "en": "Compare estimates and validate against measured consumption. Optionally connect HomeWizard for live monitoring.",
+    "sv": "Jämför uppskattningar och validera mot uppmätt förbrukning. Anslut vid behov HomeWizard för mätning i realtid."
+  },
+  "s_ed6fa2718fc7": {
+    "en": "Access your properties, configurations and electricity analysis.",
+    "sv": "Öppna dina fastigheter, konfigurationer och elanalyser."
+  },
+  "s_47d1074714b2": {
+    "en": "Enlarge image",
+    "sv": "Förstora bild"
+  },
+  "s_1b9e1aa13577": {
+    "en": "Close image preview",
+    "sv": "Stäng bildförhandsvisning"
+  },
+  "s_13c6227aeedb": {
+    "en": "Open full-size image",
+    "sv": "Öppna bilden i full storlek"
+  },
+  "s_5a3000000001": {
+    "en": "Standby power (W)",
+    "sv": "Standbyeffekt (W)"
+  },
+  "s_5a3000000002": {
+    "en": "Optional. Power while idle, all year including outside active months. Inactive appliances consume zero. Enter 0 if disconnected or standby is already included.",
+    "sv": "Valfritt. Effekt i vila, året runt även utanför aktiva månader. Inaktiva apparater förbrukar noll. Ange 0 om strömmen är bruten eller standby redan ingår."
+  },
+  "s_a53200000001": {
+    "en": "My profile",
+    "sv": "Min profil"
+  },
+  "s_a53200000002": {
+    "en": "Privacy",
+    "sv": "Integritet"
+  }
+}

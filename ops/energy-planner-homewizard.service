@@ -1,0 +1,24 @@
+[Unit]
+Description=Energy Planner read-only HomeWizard live bridge
+After=homewizard-logger.service
+[Service]
+Type=simple
+User=homewizard-logger
+Group=homewizard-logger
+SupplementaryGroups=www-data
+UMask=0027
+ExecStart=/usr/bin/python3 /usr/local/share/energy-planner/ops/hw_bridge.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateNetwork=true
+ReadWritePaths=/var/lib/energy-planner-hw
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+[Install]
+WantedBy=multi-user.target

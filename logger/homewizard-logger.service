@@ -1,0 +1,28 @@
+[Unit]
+Description=HomeWizard P1 phase measurement logger
+Wants=network-online.target
+After=network-online.target time-sync.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=homewizard-logger
+Group=homewizard-logger
+ExecStart=/usr/bin/python3 /opt/homewizard-logger/logger.py run
+Restart=always
+RestartSec=5s
+TimeoutStopSec=30s
+StateDirectory=homewizard-logger
+StateDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+const {create}=require('../public/phase-autosave.js');
+const tick=()=>new Promise(r=>setImmediate(r));
+(async()=>{
+ const requests=[],events=[];
+ const save=create(x=>new Promise((resolve,reject)=>requests.push({x,resolve,reject})),e=>events.push(e));
+ save.change('p1/c1','a','Unknown','L1',{property_id:1,configuration_id:1});
+ save.change('p1/c1','a','Unknown','L2',{property_id:1,configuration_id:1});
+ save.change('p1/c1','a','Unknown','L3',{property_id:1,configuration_id:1});
+ save.change('p1/c1','b','L1','L2',{property_id:1,configuration_id:1});
+ assert.equal(requests.length,2);assert.equal(save.count('p1/c1'),2);
+ requests[0].resolve({id:'a',phase:'L1'});await tick();
+ assert.equal(requests[2].x.phase,'L3');assert.equal(requests[2].x.expected_phase,'L1');
+ assert.equal(requests[2].x.context.property_id,1);
+ requests[1].resolve({id:'b',phase:'L2'});requests[2].resolve({id:'a',phase:'L3'});await tick();
+ assert.equal(save.count('p1/c1'),0);
+ assert.ok(events.some(e=>e.id==='a'&&e.status==='saved'&&e.phase==='L3'));
+ save.change('p2/c2','a','L2','L1',{property_id:2,configuration_id:2});
+ requests[3].reject(Error('Conflict'));await tick();
+ assert.equal(save.count('p2/c2'),0);assert.equal(events.at(-1).status,'error');assert.equal(events.at(-1).phase,'L2');
+ assert.equal(requests.length,4);
+ console.log('PASS independent autosave, rapid changes coalesced, captured property scope and explicit failure.');
+})().catch(e=>{console.error(e);process.exit(1);});

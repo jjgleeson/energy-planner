@@ -1,0 +1,10 @@
+/* Compact contextual documentation, not an input or a disclosure control. */
+a.ep-context-help,a.ws-help{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-width:24px;min-height:24px;padding:1px 5px;border:1px solid var(--line,#aab8bf);border-radius:5px;color:var(--ink,#315d68);background:var(--panel,transparent);font:600 13px/1.1 system-ui,sans-serif;text-decoration:none;vertical-align:middle;white-space:nowrap}
+a.ep-context-help:hover,a.ws-help:hover{text-decoration:underline;border-color:currentColor}
+a.ep-context-help:focus-visible,a.ws-help:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ep-help-caption{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.ep-help-text{min-width:0}
+.ep-help-heading>.ep-context-help{margin-inline-start:6px}
+.ep-fold-title.ep-help-heading{display:flex;align-items:center;gap:6px}
+.ep-fold-title.ep-help-heading>.ep-section-toggle{flex:1;min-width:0;width:auto}
+@media print{a.ep-context-help,a.ws-help{display:none!important}}

@@ -1,0 +1,21 @@
+/* The same 10 × 12 px disclosure triangle in both the planner and daily iframe. */
+:root{--ep-disclosure-width:10px;--ep-disclosure-height:12px}
+details>summary:not(.ws-actions>summary):not(#sections>details>summary){list-style:none}
+details>summary:not(.ws-actions>summary):not(#sections>details>summary)::-webkit-details-marker{display:none}
+details>summary:not(.ws-actions>summary):not(#sections>details>summary)::marker{content:''}
+details>summary:not(.ws-actions>summary):not(#sections>details>summary)::before,
+.ep-section-toggle::before,.ws-fold-chevron::before,.space-chevron::before,.ep-category-chevron::before{
+ content:"";display:inline-block;flex:none;width:var(--ep-disclosure-width);height:var(--ep-disclosure-height);background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:-1px;transform-origin:center
+}
+details>summary:not(.ws-actions>summary):not(#sections>details>summary)::before{margin-right:9px}
+details[open]>summary:not(.ws-actions>summary):not(#sections>details>summary)::before,
+.ep-section-toggle[aria-expanded=true]::before,[aria-expanded=true] .ws-fold-chevron::before,[aria-expanded=true] .space-chevron::before,[aria-expanded=true] .ep-category-chevron::before{transform:rotate(90deg)}
+#scheduleGraphic>summary.sg-head::before{content:"";position:absolute;top:21px;left:15px;margin-right:0}
+#scheduleGraphic[open]>summary.sg-head::before{content:""}
+.ws-fold-chevron,.space-chevron,.ep-category-chevron{font-size:0!important;line-height:1;width:var(--ep-disclosure-width);min-width:var(--ep-disclosure-width);color:inherit}
+.ep-section-toggle{display:inline-flex!important;align-items:baseline;gap:9px;justify-content:flex-start;max-width:100%;width:100%;padding:0!important;border:0!important;border-radius:2px;background:none!important;box-shadow:none!important;color:inherit!important;font:inherit!important;text-align:left;white-space:normal;cursor:pointer}
+.ep-section-toggle:hover{text-decoration:underline}
+.ep-section-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ep-foldable-panel.ep-panel-collapsed>.ep-fold-path,.ep-foldable-panel.ep-panel-collapsed .ep-fold-title{margin-bottom:0!important}
+body:not(.ep-print-sections) .ep-panel-collapsed>:not(.ep-fold-path),body:not(.ep-print-sections) .ep-panel-collapsed .ep-fold-path:not(.ep-fold-title)>:not(.ep-fold-path){display:none!important}
+@media print{body .ep-section-toggle::before,body details>summary::before{visibility:hidden}}

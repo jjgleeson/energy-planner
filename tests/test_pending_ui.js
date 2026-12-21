@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(__dirname+'/../public/'+f,'utf8');
+const dash=read('dashboard.php'),css=read('workspace.css'),daily=read('daily-dashboard.html');
+assert.ok(!daily.includes('id="modelInfo"'));assert.ok(!daily.includes("$('modelInfo')"));
+assert.ok(daily.includes('s_a23efe9422a0')&&daily.includes('id="sourceLegend"'));
+const nodes={chart:{},metrics:{},chartLegend:{},annualShare:{},monthlyShowTotal:{checked:false,addEventListener(){}}};
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+const env={data:Array.from({length:50},(_,i)=>({name:'Appliance with a long name '+String(i).padStart(2,'0'),amount:i+1})),calc:r=>Array(12).fill(r.amount/12),zeros:()=>Array(12).fill(0),sum:a=>a.reduce((x,y)=>x+y,0),sourceColour:i=>'#'+i.toString(16).padStart(6,'0'),sourceDash:()=>'',sourceMarker:()=>'',M:Array.from({length:12},(_,i)=>'M'+(i+1)),tariffResults:new Map(),pct:v=>v.toFixed(1)+'%',fmt:v=>v.toFixed(1),esc,$:id=>nodes[id],modelDetailsLinks:()=>''};
+vm.createContext(env);
+vm.runInContext(dash.slice(dash.indexOf('const hiddenChartSources='),dash.indexOf('// Presentation only:')),env);
+vm.runInContext(dash.slice(dash.indexOf('function renderAnnualShare(){'),dash.indexOf('function scheduleLink(')),env);
+vm.runInContext('renderChart();renderAnnualShare()',env);
+let keys=[...nodes.chartLegend.innerHTML.matchAll(/<button[^>]+data-toggle-source="(\d+)"[^>]*>.*?stroke="([^"]+)".*?<span>(.*?)<\/span><b>(.*?)<\/b><\/button>/g)];
+assert.equal(keys.length,50);assert.match(keys[0][3],/49$/);assert.match(keys.at(-1)[3],/00$/);
+const colours=[...nodes.annualShare.innerHTML.matchAll(/<path[^>]+fill="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(keys.map(k=>k[2]),colours);
+assert.match(css,/#chartLegend\.annual-share-legend\{[^}]*grid-template-columns:repeat\(auto-fill,minmax\(min\(230px,100%\),1fr\)\)/);
+assert.match(css,/annual-share-key\{display:grid;grid-template-columns:28px minmax\(0,1fr\) max-content/);
+assert.match(css,/annual-share-key span\{[^}]*overflow-wrap:anywhere/);
+vm.runInContext('hiddenChartSources.add(data[49]);renderChart();renderAnnualShare()',env);
+assert.match(nodes.chartLegend.innerHTML,/data-toggle-source="49" aria-pressed="false"/);
+assert.ok(!nodes.annualShare.innerHTML.includes('long name 49'));
+assert.equal([...nodes.chartLegend.innerHTML.matchAll(/data-toggle-source=/g)].length,50);
+const fn=dash.split('\n').find(l=>l.startsWith('function modelDetailsField('));vm.runInContext(fn,env);
+const blank=vm.runInContext('modelDetailsField({},1)',env);assert.match(blank,/<textarea[^>]*><\/textarea>/);assert.doesNotMatch(blank,/placeholder=/);
+assert.match(vm.runInContext('modelDetailsField({modelDetails:"Model & specs"},1)',env),/>Model &amp; specs<\/textarea>/);
+console.log('PASS daily duplicate removed, 50-entry annual legend with correct ordering and colors, blank Model details and preservation of stored details.');

@@ -1,0 +1,650 @@
+{
+  "context": {
+    "rooms": [
+      {
+        "id": "one",
+        "length": 6,
+        "width": 5,
+        "height": 2.4,
+        "airChanges": 0.5,
+        "thermal": {
+          "insulation": "good"
+        }
+      },
+      {
+        "id": "two",
+        "length": 4,
+        "width": 3.75,
+        "height": 2.4,
+        "airChanges": 0.4
+      },
+      {
+        "id": "combined",
+        "members": [
+          "one",
+          "two"
+        ]
+      }
+    ],
+    "thermalDefaults": {
+      "insulation": "normal",
+      "construction": "medium",
+      "exposure": "normal",
+      "ventilation": "ftx"
+    },
+    "weather": {
+      "temps": [
+        -1.5,
+        -1.6,
+        1.2,
+        6,
+        11.1,
+        15.4,
+        18.3,
+        17.3,
+        12.7,
+        7.2,
+        3.2,
+        0.1
+      ],
+      "daily": 3.6,
+      "diurnal": [
+        2.5,
+        2.9,
+        3.65,
+        4.9,
+        5.35,
+        5,
+        4.95,
+        4.65,
+        4.05,
+        3.1,
+        2.25,
+        2.35
+      ]
+    },
+    "tariff": {
+      "year": 2026,
+      "start": "06:00",
+      "end": "22:00",
+      "weekdays": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "months": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exclusions": "12-24,12-25"
+    }
+  },
+  "cases": [
+    {
+      "name": "demo pump",
+      "r": {
+        "name": "Pump",
+        "status": "active",
+        "method": "pump",
+        "roomId": "one",
+        "thermalMode": "manual",
+        "power": 1100,
+        "duty": 100,
+        "scale": 100,
+        "loss": 32,
+        "mass": 2,
+        "gain": 2,
+        "backgroundMode": "outdoor",
+        "backgroundTemp": 18,
+        "ambient": 18,
+        "exposure": 1,
+        "cop": [
+          1.9,
+          2.2,
+          2.6,
+          3,
+          3.6,
+          4.1,
+          4.5
+        ],
+        "months": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scheduleBackground": {
+          "enabled": true,
+          "temp": 18
+        },
+        "periodsEnabled": true,
+        "periods": [
+          {
+            "start": 6,
+            "end": 22,
+            "temp": 20,
+            "days": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "a": [
+          159.5797940404428,
+          144.57150262057985,
+          125.93274319532746,
+          76.1336532188795,
+          40.415641249052506,
+          14.869083141987161,
+          5.454446252452149,
+          7.926060893534436,
+          28.671106029104465,
+          67.4318580930423,
+          100.38052451693159,
+          138.34729562181712
+        ],
+        "high": 603.8540503442613,
+        "unmet": 207.25,
+        "enabledHours": 8760,
+        "dailySum": 909.7137088731504,
+        "weekdaySlotSum": [
+          129.07691711543907,
+          128.48473940834964,
+          130.24442761584322,
+          128.81958523531188,
+          135.51168242301736,
+          128.82121751637692,
+          128.75513955881186
+        ]
+      }
+    },
+    {
+      "name": "resistance radiator",
+      "r": {
+        "name": "Radiator",
+        "status": "active",
+        "method": "resistance",
+        "roomId": "two",
+        "thermalMode": "manual",
+        "power": 800,
+        "duty": 100,
+        "scale": 100,
+        "loss": 18,
+        "mass": 1,
+        "gain": 2,
+        "backgroundMode": "outdoor",
+        "backgroundTemp": 18,
+        "ambient": 18,
+        "exposure": 1,
+        "cop": [
+          1.9,
+          2.2,
+          2.6,
+          3,
+          3.6,
+          4.1,
+          4.5
+        ],
+        "months": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scheduleBackground": {
+          "enabled": true,
+          "temp": 17
+        },
+        "periodsEnabled": true,
+        "periods": [
+          {
+            "start": 18,
+            "end": 23,
+            "temp": 19,
+            "days": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "a": [
+          228.10898198666172,
+          206.6444345496034,
+          191.9467466376957,
+          124.8267738471864,
+          65.49943388938645,
+          20.70005366173044,
+          4.8090904004439885,
+          9.584149687117847,
+          45.56816311068794,
+          114.24245326103319,
+          160.5748943836679,
+          206.46507626467687
+        ],
+        "high": 880.9745047558756,
+        "unmet": 608,
+        "enabledHours": 8760,
+        "dailySum": 1378.9702516798955,
+        "weekdaySlotSum": [
+          195.951866754754,
+          193.95821214916396,
+          197.00784561408923,
+          195.00043139790716,
+          205.283752774908,
+          195.98600672158145,
+          195.78213626749212
+        ]
+      }
+    },
+    {
+      "name": "combined room with FTX",
+      "r": {
+        "name": "Combined",
+        "status": "active",
+        "method": "pump",
+        "roomId": "combined",
+        "thermalMode": "room",
+        "power": 1100,
+        "duty": 100,
+        "scale": 100,
+        "loss": 32,
+        "mass": 2,
+        "gain": 2,
+        "backgroundMode": "outdoor",
+        "backgroundTemp": 18,
+        "ambient": 18,
+        "exposure": 1,
+        "cop": [
+          1.9,
+          2.2,
+          2.6,
+          3,
+          3.6,
+          4.1,
+          4.5
+        ],
+        "months": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "scheduleBackground": {
+          "enabled": true,
+          "temp": 18
+        },
+        "periodsEnabled": true,
+        "periods": [
+          {
+            "start": 6,
+            "end": 22,
+            "temp": 20,
+            "days": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "a": [
+          145.0252302445186,
+          131.03303298900875,
+          114.2821278764499,
+          69.33516331453608,
+          0,
+          0,
+          0,
+          0,
+          0,
+          65.51539868239762,
+          91.3271593905672,
+          125.62822629076847
+        ],
+        "high": 508.74152848394846,
+        "unmet": 193.25,
+        "enabledHours": 5088,
+        "dailySum": 742.1463387882458,
+        "weekdaySlotSum": [
+          104.30847400169252,
+          104.38733608965947,
+          105.38894773326801,
+          104.17521143739448,
+          115.64354328366778,
+          104.07463050500725,
+          104.16819573755645
+        ]
+      }
+    },
+    {
+      "name": "overnight override and fixed sink",
+      "r": {
+        "name": "Fixed",
+        "status": "active",
+        "method": "resistance",
+        "roomId": "two",
+        "thermalMode": "manual",
+        "power": 1000,
+        "duty": 100,
+        "scale": 100,
+        "loss": 35,
+        "mass": 0.4,
+        "gain": 2,
+        "backgroundMode": "fixed",
+        "backgroundTemp": 10,
+        "ambient": 18,
+        "exposure": 1,
+        "cop": [
+          1.9,
+          2.2,
+          2.6,
+          3,
+          3.6,
+          4.1,
+          4.5
+        ],
+        "months": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scheduleBackground": {
+          "enabled": false,
+          "temp": 10
+        },
+        "periodsEnabled": true,
+        "periods": [
+          {
+            "start": 22,
+            "end": 6,
+            "temp": 16,
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "a": [
+          78.48895520484494,
+          68.44577663177554,
+          74.2465827239289,
+          75.10109566467067,
+          73.10109566467067,
+          74.2465827239289,
+          78.42875518111816,
+          71.77343614822317,
+          75.57424224037652,
+          76.42875518111815,
+          70.44577663177554,
+          78.90190175682402
+        ],
+        "high": 0,
+        "unmet": 485,
+        "enabledHours": 2088,
+        "dailySum": 895.1829557532592,
+        "weekdaySlotSum": [
+          0,
+          104,
+          197.64191679197927,
+          173.03829485527547,
+          178.4261543954499,
+          173.03829485527547,
+          69.03829485527545
+        ]
+      }
+    },
+    {
+      "name": "floor at constant outdoor temperature",
+      "r": {
+        "name": "Floor",
+        "status": "active",
+        "method": "floor",
+        "roomId": "one",
+        "thermalMode": "manual",
+        "power": 800,
+        "duty": 100,
+        "scale": 100,
+        "loss": 45,
+        "mass": 0.85,
+        "gain": 2,
+        "backgroundMode": "outdoor",
+        "backgroundTemp": 18,
+        "ambient": 17,
+        "exposure": 0.45,
+        "cop": [
+          1.9,
+          2.2,
+          2.6,
+          3,
+          3.6,
+          4.1,
+          4.5
+        ],
+        "months": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scheduleBackground": {
+          "enabled": true,
+          "temp": 18
+        },
+        "periodsEnabled": true,
+        "periods": [
+          {
+            "start": 6,
+            "end": 22,
+            "temp": 20,
+            "days": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "scenario": {
+        "month": 0,
+        "temp": -10
+      },
+      "expected": {
+        "a": [
+          93.32029461469482,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "high": 0,
+        "unmet": 133,
+        "enabledHours": 672,
+        "dailySum": 373.84109133979365,
+        "weekdaySlotSum": null
+      }
+    },
+    {
+      "name": "power capped",
+      "r": {
+        "name": "Cap",
+        "status": "active",
+        "method": "pump",
+        "roomId": "one",
+        "thermalMode": "manual",
+        "power": 100,
+        "duty": 50,
+        "scale": 100,
+        "loss": 125,
+        "mass": 0.2,
+        "gain": 2,
+        "backgroundMode": "outdoor",
+        "backgroundTemp": 18,
+        "ambient": 18,
+        "exposure": 1,
+        "cop": [
+          1.9,
+          2.2,
+          2.6,
+          3,
+          3.6,
+          4.1,
+          4.5
+        ],
+        "months": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scheduleBackground": {
+          "enabled": true,
+          "temp": 18
+        },
+        "periodsEnabled": true,
+        "periods": [
+          {
+            "start": 6,
+            "end": 22,
+            "temp": 20,
+            "days": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "a": [
+          37.199999999999896,
+          33.59999999999908,
+          37.199999999999896,
+          35.99999999999962,
+          33.17609798609779,
+          22.181176616270523,
+          11.835588761262617,
+          14.959570671485187,
+          30.301636920997954,
+          37.199999999999896,
+          35.99999999999962,
+          37.199999999999896
+        ],
+        "high": 165.78162781498682,
+        "unmet": 6993.75,
+        "enabledHours": 8760,
+        "dailySum": 366.85407095611566,
+        "weekdaySlotSum": [
+          52.325067778807785,
+          51.800538216973386,
+          52.463432249441766,
+          52.23540629645658,
+          53.39776640251616,
+          52.2792349434546,
+          52.35262506846702
+        ]
+      }
+    }
+  ]
+}

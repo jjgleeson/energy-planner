@@ -1,0 +1,212 @@
+{
+  "property": {
+    "thermalDefaults": {
+      "insulation": "normal",
+      "construction": "medium",
+      "exposure": "normal",
+      "ventilation": "natural",
+      "airChanges": 0.5,
+      "heatRecovery": 70
+    },
+    "weather": {
+      "temps": [
+        -5.8,
+        -5.7,
+        -2.4,
+        2.5,
+        7.8,
+        12.5,
+        15.3,
+        13.8,
+        9.3,
+        3.6,
+        -1.1,
+        -4.2
+      ],
+      "daily": 3.6,
+      "diurnal": [
+        2.5,
+        2.9,
+        3.65,
+        4.9,
+        5.35,
+        5,
+        4.95,
+        4.65,
+        4.05,
+        3.1,
+        2.25,
+        2.35
+      ]
+    },
+    "tariff": {
+      "start": "06:00",
+      "end": "22:00",
+      "weekdays": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "exclusions": ""
+    },
+    "daily": {
+      "energyTax": 36,
+      "tariffVat": true
+    }
+  },
+  "space": {
+    "height": 2.4,
+    "type": "physical"
+  },
+  "appliance": {
+    "name": {
+      "en": "New appliance",
+      "sv": "Ny apparat"
+    },
+    "template": {
+      "status": "inactive",
+      "method": "resistance",
+      "boost": "off",
+      "rated": "",
+      "power": "",
+      "target": "",
+      "hours": 24,
+      "days": 7,
+      "begin": 0,
+      "begin2": 0,
+      "hours2": 0,
+      "duty": 100,
+      "quality": "Estimated",
+      "annual": 0,
+      "scale": 100,
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "months": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "schedule": "",
+      "notes": "",
+      "loss": 30,
+      "mass": 0.4,
+      "gain": 0,
+      "backgroundMode": "outdoor",
+      "backgroundTemp": 18,
+      "ambient": 18,
+      "exposure": 1,
+      "cop": [
+        2,
+        2.5,
+        3,
+        3.5,
+        4,
+        4.5,
+        5
+      ],
+      "t1": 22,
+      "b1": 5,
+      "h1": 1,
+      "t2": 19.5,
+      "b2": 18,
+      "h2": 3.5,
+      "modelKind": "none",
+      "periods": [],
+      "scheduleBackground": {
+        "enabled": false,
+        "temp": 5
+      },
+      "periodsEnabled": true,
+      "standbyWatts": 0
+    }
+  },
+  "categories": [
+    {
+      "id": "heating",
+      "sv": "Värme",
+      "en": "Heating",
+      "emoji": "🔥"
+    },
+    {
+      "id": "climate",
+      "sv": "Ventilation & klimat",
+      "en": "Ventilation & climate",
+      "emoji": "🌬️"
+    },
+    {
+      "id": "hot_water",
+      "sv": "Varmvatten",
+      "en": "Hot water",
+      "emoji": "🚿"
+    },
+    {
+      "id": "kitchen",
+      "sv": "Kök",
+      "en": "Kitchen",
+      "emoji": "🍳"
+    },
+    {
+      "id": "laundry",
+      "sv": "Tvätt & städ",
+      "en": "Laundry & cleaning",
+      "emoji": "🧺"
+    },
+    {
+      "id": "lighting",
+      "sv": "Belysning",
+      "en": "Lighting",
+      "emoji": "💡"
+    },
+    {
+      "id": "electronics",
+      "sv": "Elektronik & IT",
+      "en": "Electronics & IT",
+      "emoji": "💻"
+    },
+    {
+      "id": "other",
+      "sv": "Övrigt",
+      "en": "Other",
+      "emoji": "📦"
+    }
+  ]
+}
