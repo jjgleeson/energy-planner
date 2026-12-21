@@ -8,6 +8,10 @@
 
 <img src="public/landing-house.webp" alt="Illustration of electricity distribution, heating and appliances in a house" width="900">
 
+### [Try Energy Planner — Live Demo](https://79.76.50.230/)
+
+Explore the application without installing anything or creating an account
+
 [Features](#features) · [Get started](#get-started) · [Installation](#installation) · [Documentation](#documentation) · [License](#license)
 
 **v1.0.0 · English & Svenska · Self-hosted · HomeWizard compatible**
