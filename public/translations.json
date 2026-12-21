@@ -4094,5 +4094,57 @@
   "s_a53200000002": {
     "en": "Privacy",
     "sv": "Integritet"
+  },
+  "s_e38d172e492c": {
+    "en": "Property limit reached. Contact the administrator.",
+    "sv": "Fastighetsgränsen har nåtts. Kontakta administratören."
+  },
+  "s_b3986da57f62": {
+    "en": "Configuration limit reached. Delete an unneeded configuration or contact the administrator.",
+    "sv": "Konfigurationsgränsen har nåtts. Ta bort en konfiguration som inte behövs eller kontakta administratören."
+  },
+  "s_5b373c216058": {
+    "en": "Revision limit reached. Delete unneeded backups or contact the administrator.",
+    "sv": "Revisionsgränsen har nåtts. Ta bort säkerhetskopior som inte behövs eller kontakta administratören."
+  },
+  "s_e461fc9b84cd": {
+    "en": "Room record limit reached. Contact the administrator.",
+    "sv": "Gränsen för utrymmesposter har nåtts. Kontakta administratören."
+  },
+  "s_b8be341612ed": {
+    "en": "Active remote meter limit reached. Disconnect a meter or contact the administrator.",
+    "sv": "Gränsen för aktiva fjärrmätare har nåtts. Koppla från en mätare eller kontakta administratören."
+  },
+  "s_786c39f2d263": {
+    "en": "Storage quota reached. Delete unneeded backups or contact the administrator.",
+    "sv": "Lagringsgränsen har nåtts. Ta bort säkerhetskopior som inte behövs eller kontakta administratören."
+  },
+  "s_ddd5df30c15d": {
+    "en": "Registration capacity reached. Contact the administrator.",
+    "sv": "Gränsen för registrerade konton har nåtts. Kontakta administratören."
+  },
+  "s_67ccb312d487": {
+    "en": "External data request limit reached. Try again later.",
+    "sv": "Gränsen för externa dataanrop har nåtts. Försök igen senare."
+  },
+  "s_08fbf99e42f3": {
+    "en": "Location service is busy. Try again later.",
+    "sv": "Platstjänsten är upptagen. Försök igen senare."
+  },
+  "s_2a25c9baa74b": {
+    "en": "OpenStreetMap lookup is disabled.",
+    "sv": "OpenStreetMap-uppslag är inaktiverat."
+  },
+  "s_55364e9ef400": {
+    "en": "External data is temporarily unavailable. Try again later.",
+    "sv": "Externa data är tillfälligt otillgängliga. Försök igen senare."
+  },
+  "s_102a8bd501a3": {
+    "en": "Invalid external data response.",
+    "sv": "Ogiltigt svar från extern datatjänst."
+  },
+  "s_5e6970d616e4": {
+    "en": "Open Daily Dashboard from the signed-in planner.",
+    "sv": "Öppna Daglig översikt från den inloggade energiplaneraren."
   }
 }

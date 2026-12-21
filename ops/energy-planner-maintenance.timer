@@ -1,0 +1,8 @@
+[Unit]
+Description=Run Energy Planner data cleanup every 15 minutes
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+Unit=energy-planner-maintenance.service
+[Install]
+WantedBy=timers.target

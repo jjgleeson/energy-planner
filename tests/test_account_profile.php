@@ -3,6 +3,8 @@ declare(strict_types=1);
 // Only synthetic data in a disposable database; never use a real session or meter.
 $dir=sys_get_temp_dir().'/ep-profile-test-'.bin2hex(random_bytes(8));mkdir($dir,0700);putenv('ENERGY_DATA_DIR='.$dir);
 register_shutdown_function(function()use($dir){foreach(glob($dir.'/*') as $p)unlink($p);rmdir($dir);});
+putenv('ENERGY_RECOVERY_FILE='.$dir.'/deletions.jsonl');
+file_put_contents($dir.'/deletions.jsonl',json_encode(['format'=>1,'lineage'=>str_repeat('a',32)])."\n");
 require dirname(__DIR__).'/private/bootstrap.php';
 require dirname(__DIR__).'/private/account-profile.php';
 function ck(bool $b,string $label): void {if(!$b)throw new RuntimeException($label);}
@@ -57,8 +59,18 @@ ck((bool)$d->query("SELECT 1 FROM hw_pairing WHERE meter_id='meter2'")->fetchCol
 ck($d->query('PRAGMA foreign_key_check')->fetch()===false,'no orphaned records');
 denied(fn()=>property_owned($d,1,1),404);
 denied(fn()=>profile_delete_account($d,1,1,$pw,'1'),403);
+// A database failure after the durable intent must cancel the intent rather
+// than cause an unrelated account to disappear during a later restore.
+query($d,'INSERT INTO users(id,email,password_hash) VALUES(3,?,?)',['rollback@example.test',$hash]);
+$d->exec("CREATE TRIGGER reject_fixture_delete BEFORE DELETE ON users WHEN old.id=3 BEGIN SELECT RAISE(ABORT,'fixture error'); END");
+$failed=false;
+try{profile_delete_account($d,3,1,$pw,'1');}catch(PDOException $ex){$failed=true;}
+ck($failed&&(bool)query($d,'SELECT 1 FROM users WHERE id=3')->fetchColumn(),'transaction failed without deleting account');
+ck(str_contains(file_get_contents($dir.'/deletions.jsonl'),'"event":"cancelled","id":3'),'failed deletion intent cancelled');
+$d->exec('DROP TRIGGER reject_fixture_delete');
 // Limit repeated password attempts even when the session is otherwise valid.
 for($i=0;$i<5;$i++)denied(fn()=>profile_delete_account($d,2,1,'incorrect password','1'),403);
 denied(fn()=>profile_delete_account($d,2,1,$pw,'1'),429);
 ck((int)$d->query('SELECT count(*) FROM users WHERE id=2')->fetchColumn()===1,'rate limit never deletes the other account');
+ck(str_contains(file_get_contents($dir.'/deletions.jsonl'),'"event":"committed"'),'durable deletion marker');
 echo "PASS confirmed password-protected account deletion, demo rejection, session version, cascade, multiple properties and other-account isolation.\n";

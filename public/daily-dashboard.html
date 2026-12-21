@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="sv" data-language="sv">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src https://nominatim.openstreetmap.org https://api.zippopotam.us https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://api.open-meteo.com https://elprisersverige.nu https://zstmbmllvvrgwngsjnrr.supabase.co https://www.elprisetjustnu.se; img-src 'self' data:; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>s_55ad26d9d89f</title>
 
 <style>
@@ -67,7 +67,7 @@ const ymdOffset=(days)=>{const today=dateParts(new Date()).day;const [y,m,d]=tod
 // All dates are calendar dates in Stockholm; use UTC only for weekday
 // formatting of the already selected civil date. No weather or price filtering.
 function displayedDays(mode=$('range').value){return (mode==='future'?[0,1]:mode==='past'?[-7,-6,-5,-4,-3,-2,-1]:[-7,-6,-5,-4,-3,-2,-1,0,1]).map(ymdOffset);}
-const fetchJSON=async(url)=>{const options={cache:'no-store'};if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(20000);const r=await fetch(url,options);if(!r.ok)throw Error(`HTTP ${r.status}: ${url.split('?')[0]}`);return r.json()};
+const fetchJSON=async(url)=>{if(!bridge?.externalData)throw Error('s_5e6970d616e4');return bridge.externalData(url);};
 async function locate(code){
  const cleaned=code.replace(/\s/g,'');
  const manual=$('coords').value.trim();

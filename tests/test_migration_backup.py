@@ -355,6 +355,22 @@ class Tests(unittest.TestCase):
                     for n in z.namelist():bad.writestr(n,z.read(n))
                     bad.writestr('../outside','no')
                 with self.assertRaises(RuntimeError):B.verify(t/'traversal.zip',t/'bad2')
+                # Hardened backup has a verified independent journal checkpoint,
+                # not the journal itself or operational response-cache files.
+                for name in ('recovery.php','limits.php','external-api.php','maintenance.php'):
+                    (private/name).write_bytes((ROOT/'private'/name).read_bytes())
+                for name in ('recovery.py','energy-planner-maintenance.service','energy-planner-maintenance.timer'):
+                    (private/'ops'/name).write_bytes((ROOT/'ops'/name).read_bytes())
+                journal=t/'outside'/'deletions.jsonl';journal.parent.mkdir()
+                journal.write_text(json.dumps({'format':1,'lineage':'a'*32})+'\n')
+                (data/'external-api.sqlite').write_text('private response cache')
+                (data/'nominatim.lock').touch()
+                with patch.object(B.recovery,'JOURNAL',journal):
+                    hardened=t/'hardened.zip';B.backup(hardened,True,web)
+                    hm,he=B.verify(hardened,t/'hardened-stage')
+                    B.recovery.validate_checkpoint(hm['recovery'])
+                    self.assertEqual(hm['recovery']['lineage'],'a'*32)
+                    self.assertFalse(any('deletions.jsonl' in n or 'external-api.sqlite' in n or 'nominatim.lock' in n for n in he))
     def test_config_rename_only(self):
         original='Alias /heating /var/www/html/energy-planner\n<Directory /var/www/html/energy-planner>\n Require all granted\n</Directory>\n'
         s=D.rewrite_config(original);self.assertIn('Alias /priv/energyplanner /var/www/html/priv/energyplanner',s)

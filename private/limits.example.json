@@ -1,0 +1,10 @@
+{
+  "properties": 20,
+  "configurations": 100,
+  "backup_revisions": 2000,
+  "storage_bytes": 134217728,
+  "room_records": 4000,
+  "active_remote_connectors": 10,
+  "retain_revisions": 0,
+  "accounts": 1000
+}

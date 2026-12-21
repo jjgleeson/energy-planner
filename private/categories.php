@@ -104,7 +104,7 @@ function category_name(mixed $v): string {
 function category_dispatch(PDO $d,int $u,array $x,string $action): array {
     $pid=int_id($x['property_id']??null);property_owned($d,$u,$pid);
     if($action==='category_list')return ['state'=>category_state($d,$pid)];
-    return transaction($d,function()use($d,$pid,$u,$x,$action){
+    return account_transaction($d,$u,function()use($d,$pid,$u,$x,$action){
         $s=category_state($d,$pid);
         if(($x['revision']??null)!==$s['revision'])fail('Categories changed. Reload and retry.',409);
         $id=category_key($x['id']??'',true);$cats=$s['categories'];$map=array_column($cats,null,'id');

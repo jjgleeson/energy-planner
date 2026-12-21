@@ -13,7 +13,7 @@ function remote_dispatch(PDO $d,int $u,array $x,string $action): array {
     $pid=int_id($x['property_id']??null);property_owned($d,$u,$pid);
     if(demo_active())fail('Remote connections are disabled in Demo.',403);
     if($action==='remote_list')return ['devices'=>remote_list($d,$pid)];
-    return transaction($d,function()use($d,$pid,$x,$action){
+    return account_transaction($d,$u,function()use($d,$pid,$x,$action){
         if($action==='remote_create'){
             if(hw_connection($d,$pid)||remote_active($d,$pid))fail('Disconnect the existing meter first.',409);
             if(query($d,'SELECT count(*) FROM remote_devices WHERE property_id=?',[$pid])->fetchColumn()>=20)fail('Connector limit reached. Contact the administrator.',409);

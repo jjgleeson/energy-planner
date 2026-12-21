@@ -1,6 +1,6 @@
 # Installation and administration
 
-This guide is for the current Energy Planner functional baseline (v0.5.32, database schema 14). Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
+This guide is for the v0.5.32 release-candidate hardening branch (database schema 14; the application version remains unchanged until release testing is complete). Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
 
 ## Requirements and layout
 
@@ -15,6 +15,8 @@ This guide is for the current Energy Planner functional baseline (v0.5.32, datab
 | Private PHP and operational scripts | `/usr/local/share/energy-planner` |
 | Active database | `/var/lib/energy-planner/energy.sqlite` |
 | Full backups | `/var/backups/energy-planner` |
+| Independent deletion journal | `/var/lib/energy-planner-recovery/deletions.jsonl` |
+| Optional administrator quota settings | `/etc/energy-planner-limits.json` |
 
 Configure the domain, TLS and any parent-site access rules before installation. The installer does not install or overwrite unrelated websites, global OS configuration or TLS certificates. Only the public folder should be served; the database, private PHP and backups must not be web-accessible.
 
@@ -50,7 +52,7 @@ sudo bash install_update.sh --dry-run
 sudo bash install_update.sh
 ```
 
-The installer creates a verified full pre-upgrade ZIP and retains original code, database snapshot and application Apache configuration under `/var/backups/energy-planner/`. It automatically rolls back application changes on an installation failure. Preserve recovery files. After upgrade, sign in and check saved configurations, properties, rooms, notes, dashboards, phase register and permissions. Existing sessions may require a new login. If the parent site has special access restrictions, check that access still works.
+The installer creates a verified full pre-upgrade ZIP and retains original code, database snapshot and application Apache configuration under `/var/backups/energy-planner/`. It automatically rolls back application changes on an installation failure. Preserve recovery files. After upgrade, sign in and check saved configurations, properties, rooms, notes, dashboards, phase register and permissions. Reload every already-open planner tab after upgrade; existing sessions may require a new login. If the parent site has special access restrictions, check that access still works.
 
 ### Repair an inconsistent legacy appliance inventory
 
@@ -62,9 +64,9 @@ Review `ops/copy_property_appliances.py --help` and explicitly select the intend
 
 Click **Demo** beside Sign in on the landing page. There is also a Demo button in the login card. No email, password or registration is required. Each guest receives a separate disposable SQLite database, with one modelled 55 m² sample property, three rooms and five appliances: a 1,100 W electrical-input air-source heat pump and 100 W LED TV in the 30 m² living room, an 800 W electric radiator in the 15 m² bedroom, and a fridge-freezer and cooker in the 10 m² kitchen. Sample schedules, climate and electricity rates are illustrative. All five appliances appear in the phase register with illustrative assignments; there is no real HomeWizard connection or historical export in Demo. The simulated phase chart uses local synthetic readings, and the alternative sample scenario uses the same physical appliances with different temperature schedules.
 
-Guests can edit the example, use the normal planner views and save configurations for their session. Demo sessions expire after two hours or sign-out. Expired databases are inaccessible and cleared on the next demo creation/access; no demo user or configuration is put into the real database. Full backups exclude the disposable demo-sessions directory. Rate limits and a cap of 40 concurrent demos limit storage/CPU abuse. The normal user database and login are unchanged.
+Guests can edit the example, use the normal planner views and save configurations for their session. Demo sessions expire after two hours or sign-out. Expired databases are inaccessible and cleared by the scheduled maintenance timer or the next demo creation/access; no demo user or configuration is put into the real database. Full backups exclude the disposable demo-sessions directory. Rate limits and a cap of 40 concurrent demos limit storage/CPU abuse. The normal user database and login are unchanged.
 
-Before opening registration to customers, validate privacy and retention procedures, add resource monitoring and appropriate quotas, verify third-party API usage limits, and complete multi-account integration testing. A private instance can close new registrations by setting `ENERGY_REGISTRATION=closed` in the application PHP environment after creating required accounts. Always verify the actual configuration on the destination.
+Before opening registration to customers, validate privacy and retention procedures, review the configured quotas below, monitor resources, verify third-party API usage limits, and complete multi-account integration testing. A private instance can close new registrations by setting `ENERGY_REGISTRATION=closed` in the application PHP environment after creating required accounts. Always verify the actual configuration on the destination.
 
 ## Local HomeWizard connection
 
@@ -125,17 +127,57 @@ python3 remote-connector.py run
 
 Setup asks for the server URL, one-time connector token and meter address/API version. v2 uses local physical-button enrolment and certificate pinning. Protect the local config (typically ~/.energy-planner-connector.json) and offline SQLite queue; keep the computer awake. No inbound port forwarding or premium cloud login is used. Do not run two connectors using one token. A Windows phone/mobile background app and automatic service installation are not included. Long running users should configure a service/task via their OS.
 
-Server-side tokens are SHA-256 hashed, bound to one property, revocable and never returned again. The connector uses verified HTTPS to the server and rejects redirects. The current meter connection can be revoked in the monitor; after revocation the remaining remote CSV history is available under Previous remote connections. A new connection gets a fresh ID/token and never accesses another customer's records. Remote raw observations are 10-second slots; 30-day server history is intentionally bounded, cleanup runs on ingestion; when ingestion stops the export age limit still applies. Offline buffer retains one day. A remote CSV contains means, observed maxima, counter last values and sample counts (no imputation), at 10s–1 day resolution. The existing local logger supports its normal 1-second export and unchanged historical storage. Remote data are not an energy bill and do not automatically identify individual appliances.
+Server-side tokens are SHA-256 hashed, bound to one property, revocable and never returned again. The connector uses verified HTTPS to the server and rejects redirects. The current meter connection can be revoked in the monitor; after revocation the remaining remote CSV history is available under Previous remote connections. A new connection gets a fresh ID/token and never accesses another customer's records. Remote raw observations are 10-second slots; 30-day server history is intentionally bounded, cleanup runs every 15 minutes independently of ingestion, with additional bounded cleanup during ingestion; the export age limit always applies. Offline buffer retains one day. A remote CSV contains means, observed maxima, counter last values and sample counts (no imputation), at 10s–1 day resolution. The existing local logger supports its normal 1-second export and unchanged historical storage. Remote data are not an energy bill and do not automatically identify individual appliances.
 
-**Pilot limitation:** SQLite telemetry has not been load-tested with many concurrent households. A production rollout needs capacity, abuse, retention and monitoring review. The customer-side meter token/config is not included in server backups; keep it private in the customer environment. Restoring an older server backup can restore earlier connector authorizations; review and revoke/re-pair devices after restoring.
+**Pilot limitation:** SQLite telemetry has not been load-tested with many concurrent households. A production rollout needs capacity, abuse, retention and monitoring review. The customer-side meter token/config is not included in server backups; keep it private in the customer environment. Protected full restores revoke all restored connector tokens and local authorizations; pair or issue fresh tokens after restoring.
+
+## Storage quotas and scheduled maintenance
+
+Limits are enforced on the server in the same transaction as the change. Existing records above a limit are kept; further growth beyond that limit is rejected with a conflict error. An account can delete saved revisions without increasing its quota. A configuration deletion normally generates a backup, so if the backup quota is full, first delete an unneeded revision or ask the administrator to raise the quota. Existing per-property room, appliance, dataset and connector validation continues to apply.
+
+These are the initial **per-account** limits unless indicated otherwise:
+
+| Setting | Default | Scope |
+| --- | ---: | --- |
+| `properties` | 20 | Properties per account |
+| `configurations` | 100 | Saved configurations across all properties |
+| `backup_revisions` | 2,000 | Configuration and property-energy-settings revisions combined |
+| `storage_bytes` | 134,217,728 (128 MiB) | Logical saved model/backup/room/category/measurement JSON and text payloads |
+| `room_records` | 4,000 | Room records including deleted room identifiers |
+| `active_remote_connectors` | 10 | Active remote meters per account |
+| `retain_revisions` | **0 (disabled)** | If positive, newest N revisions per original configuration and separately per property's energy settings |
+| `accounts` | 1,000 | Registered accounts per installation, not demos |
+
+The logical-byte quota is not a physical filesystem limit: SQLite overhead, journals, remote meter observations, separate local logger files and full backup ZIPs are not counted. Remote observations are instead bounded by 30-day retention, connector limits and input validation. Monitor actual disk usage, including separate logger history, and choose appropriate limits for the host. A small public instance should use considerably lower account/connector limits or closed registration until capacity is tested.
+
+To override limits, copy the example to the root-owned system configuration and edit it. An omitted setting uses the built-in default. All values are positive integers except `retain_revisions`, where zero disables automatic pruning.
+
+```bash
+sudo install -o root -g root -m 0644 private/limits.example.json /etc/energy-planner-limits.json
+sudoedit /etc/energy-planner-limits.json
+```
+
+On an installed server the example is in `/usr/local/share/energy-planner/limits.example.json`. Back up this operator policy separately; restores do not overwrite it. **Keep `retain_revisions: 0` to preserve all saved revisions.** To retain the latest 100 revisions per configuration and per property's energy settings, set `"retain_revisions": 100`. The next save or scheduled maintenance applies that policy, deleting older revisions permanently from the active database. Make a protected full backup first; changing back to zero does not recreate revisions already pruned. Full backup ZIPs and local logger files are never automatically deleted by this feature.
+
+The installer and protected restore enable `energy-planner-maintenance.timer`. It runs every 15 minutes even when no meters are submitting data. It removes expired 30-day remote observations in short batches, expired remember-token hashes, pairing codes, rate-limit entries and demo sessions; expired external-data caches are also pruned. Configuration revision pruning runs only if explicitly enabled. SQLite reuses freed pages; physical file size may not shrink immediately. Verify and run maintenance manually if needed:
+
+```bash
+systemctl list-timers energy-planner-maintenance.timer
+sudo systemctl start energy-planner-maintenance.service
+sudo journalctl -u energy-planner-maintenance.service -n 40 --no-pager
+```
 
 ## External data sources
 
-Historical validation can use user-supplied weather CSV or Open-Meteo's historical data service. Verify the provider's usage and attribution terms; the free Open-Meteo endpoint is limited to noncommercial usage. Set `ENERGY_WEATHER_MODE=disabled` in the PHP environment to disable server-side historical weather requests; CSV import remains available. This setting does not disable all browser-side daily weather and price requests. Observe the documentation's constraints on weather, price, location and climate lookups.
+Weather, postcode, municipality and electricity-price requests pass through an authenticated, CSRF-protected same-origin server relay. Open the Daily Dashboard from the signed-in planner; its static HTML file no longer contacts providers directly. The relay accepts only the endpoints and parameters used by the app; arbitrary URLs, redirects and credentials are not forwarded. A private shared SQLite cache limits repeat requests. It keeps at most 256 responses and 32 MiB of response bodies; expiry ranges from five minutes for electricity prices to 30 days for postcode lookups. The cache and rate counters are excluded from full ZIP backups. Location data can be present in responses, so protect the data directory. Municipality reverse lookups use approximate coordinates and are informational, not inputs to tax calculations.
+
+Limits apply across all accounts and demo sessions on a single installation. Nominatim calls have a minimum interval of 1.1 seconds and rolling limits of 30 per minute and 500 per day; Open-Meteo's conservative weighted budget is 200 per minute and 3,000 per day across its endpoints; other providers each have 60 per minute and 1,500 per day. Each account (or demo IP) also has 120 weighted calls per minute and 600 per day across providers. Large historical weather ranges count more heavily. Cached responses do not consume upstream budgets. Provider failures or exhausted budgets produce a retryable error or use the existing fallback providers, without overwriting property settings.
+
+See the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) and [Open-Meteo terms](https://open-meteo.com/en/terms). The software license does not grant use of external APIs: the operator must separately comply with each provider's terms and attribution requirements. The free Open-Meteo endpoint is intended for noncommercial use. Use `ENERGY_WEATHER_MODE=disabled` in the PHP environment to disable weather forecast/archive requests, including the Daily Dashboard; historical CSV import remains available. Use `ENERGY_NOMINATIM_MODE=disabled` to disable Nominatim and use configured fallback providers. Set `ENERGY_EXTERNAL_USER_AGENT` to an identifying application name/contact if operating a fork or separate deployment. For multiple hosts, rate limits must be coordinated centrally before sharing any provider allowance.
 
 ## Full backup
 
-The normal Backups tab is still for planner/configuration backups. The following **full installation backup** additionally includes the entire application, current database (accounts, properties, rooms, schedules, model inputs, register, connections and existing configuration backups), installed web/private assets, the app's Apache configuration, bridge and runtime configuration, plus the HomeWizard logger program, its config, service and logged measurement history if the logger is present. It also archives the old register JSON separately if present. It does not back up unrelated websites, global OS configuration, system packages, TLS keys/certificates or the parent site's .htaccess. Those remain the responsibility of your normal server backup.
+The normal Backups tab is still for planner/configuration backups. The following **full installation backup** additionally includes the entire application, current database (accounts, properties, rooms, schedules, model inputs, register, connections and existing configuration backups), installed web/private assets, the app's Apache configuration, bridge and runtime configuration, plus the HomeWizard logger program, its config, service and logged measurement history if the logger is present. It also archives the old register JSON separately if present. It does not back up the independent recovery journal, operator quota policy, external response cache or rate counters, unrelated websites, global OS configuration, system packages, TLS keys/certificates or the parent site's .htaccess. Those remain the responsibility of your normal server backup.
 
 ```bash
 sudo python3 /usr/local/share/energy-planner/ops/backup_energy_planner.py backup
@@ -154,23 +196,48 @@ Verification includes file sizes and SHA-256 checksums, safe archive paths and S
 
 **Security:** ZIPs are mode 0600 and are NOT encrypted. They may contain account password hashes, private household data and local HomeWizard access credentials. Never serve them from a web directory, send through ordinary public file shares, or upload them to ChatGPT. Keep encrypted off-server copies. Test recovery on a separate server before relying on them.
 
+## Independent recovery journal
+
+Before account self-deletion commits, Energy Planner durably records the intent in a **separate** installation-specific journal, then records successful completion. The journal stores numeric account IDs and random operation/installation IDs, not emails or passwords. It is intentionally outside the active database and full backup ZIPs so that restoring an old database cannot roll the journal back. Do not remove or truncate it. Account removal through direct SQL or an older release bypasses this protection; use My profile for account deletion.
+
+The installer creates the journal for a first hardened installation and refuses to silently recreate a missing journal on upgrade. Export a protected, coherent independent copy **after every account deletion** and as part of your backup routine. If the original server is lost, the latest independent journal is essential. For example, use a unique timestamped export:
+
+```bash
+sudo python3 /usr/local/share/energy-planner/ops/backup_energy_planner.py export-journal \
+  --output /var/backups/energy-planner/deletions-$(date -u +%Y%m%dT%H%M%SZ).jsonl
+```
+
+Transfer the latest export to access-controlled, encrypted off-server storage independent of the full database ZIP. Do not roll back this journal to an earlier revision or use a copy from another installation. The archive's checkpoint detects a journal older than the archive or belonging to a different installation, but **cannot prove that a copied journal contains deletions which happened after that archive**. The operator must preserve the latest journal. The live database is also used to reconcile missing accounts during a same-host restore. If the journal has unresolved intents because the process or host crashed, restore stops rather than guessing. Only while the original authoritative database is still present, run:
+
+```bash
+sudo python3 /usr/local/share/energy-planner/ops/backup_energy_planner.py reconcile-deletions
+```
+
+Investigate corruption or partial journal writes before proceeding; do not make manual guesses or restore without the journal. Existing historical ZIPs may still contain deleted personal data. Apply your backup retention/deletion policy independently; no secure erasure of old archives, local logs or downloads is implied.
+
 ## Restore and move to another server
 
-Use the trusted release package's restore tool, or the already installed v0.5.32 script. Prepare an Ubuntu server with Apache and PHP 8.3 (including PDO SQLite and FPM) plus HTTPS and any required parent-site access rules. These dependencies and the domain's configuration are not installed/restored by the backup script. The destination must use the documented paths, and its local network must reach the same HomeWizard meter to reuse that connection. A different meter needs explicit new pairing. Existing unrelated websites are not touched.
+Use the trusted **hardened** release's restore tool. Prepare an Ubuntu server with Apache and PHP 8.3 (including PDO SQLite and FPM) plus HTTPS and any required parent-site access rules. Existing unrelated websites are not touched. On the existing installation the independent live journal remains in place. On a replacement server do **not** fresh-install a new lineage first. Copy the original installation's latest independent journal to the protected path before restoring:
 
-From the extracted release folder:
+```bash
+sudo install -d -o root -g www-data -m 0750 /var/lib/energy-planner-recovery
+sudo install -o root -g www-data -m 0660 /secure/path/latest-deletions.jsonl \
+  /var/lib/energy-planner-recovery/deletions.jsonl
+```
+
+Do not overwrite an existing journal from a different installation. The following commands verify the ZIP and plan the restore on a **new host** (use the explicit confirmation only if the independent journal is current):
 
 ```bash
 sudo python3 ops/backup_energy_planner.py verify --archive /path/to/backup.zip
-sudo python3 ops/backup_energy_planner.py restore --archive /path/to/backup.zip --dry-run
-sudo python3 ops/backup_energy_planner.py restore --archive /path/to/backup.zip
+sudo python3 ops/backup_energy_planner.py restore --archive /path/to/backup.zip --dry-run --confirm-current-journal
+sudo python3 ops/backup_energy_planner.py restore --archive /path/to/backup.zip --confirm-current-journal
 ```
 
-If replacing an existing compatible installation, add `--replace` to both restore commands. The restore checks its destination layout and makes a rollback snapshot before replacing. If keeping a destination's existing logger, use `--skip-logger` consciously (restoring application DB alone will not restore historical measurements). A full restore does replace the app's associated logger configuration/history; stop if that is not intended. The old standalone register JSON is retained as a separate archive member, not restored as a running independent service. Prior backups made by the old utility are not converted to the new format; keep the tools that created them. The pre-upgrade full ZIP can restore its original schema-7 layout to an empty compatible host. Do not attempt to overlay a schema-7 backup onto the v0.2 layout: restore refuses a mixed layout. For downgrade of the production server, retain the pre-upgrade recovery folder and plan a deliberate rollback; post-upgrade account/app edits are not merged into the old DB.
+For the same existing installation, use `--replace` instead of `--confirm-current-journal` on both restore commands. The tool verifies its archive and journal checkpoint, locks the application, makes a rollback snapshot, removes deleted accounts from the staged database and invalidates **all** restored sessions, remembered-login tokens, pairing codes, local meter assignments and remote connector tokens before exposing the service. Remote historical samples for retained accounts remain subject to normal retention. Existing current password hashes are preserved on same-host restore; on a new host the backup's password hashes are restored, so reset any passwords changed since the snapshot using the administrator reset command before permitting access. The maintenance timer is enabled.
 
-After restore, verify login and each property, planner data, register, and the live chart. If the meter/network is different, configure the destination logger and pair again.
+A full restore also replaces associated logger configuration/history unless `--skip-logger` is selected; do not use full restore to merge histories. After restore, sign in again, verify property/configuration data and pair local meters or issue new remote connector tokens. The local logger remains a separate service.
 
-**Account deletion and token revocation:** restoring an older database can resurrect records and authorizations which were subsequently deleted or revoked. Before reopening the restored service, reconcile deleted accounts, removed data and revoked connector/remembered-login access against the current administrative records. The current tool does not automatically perform this reconciliation. Establish a separate documented and tested retention and recovery procedure; protect backups and do not commit them to Git.
+**Legacy archives:** ZIPs made before this hardening remain verifiable and recoverable offline, but the hardened tool deliberately refuses a full live restore of them. They lack the journal checkpoint and would replace protection code. To recover such a ZIP, use an isolated offline environment and a documented administrator-reviewed migration/reconciliation before deploying current code. Do not run legacy restore tools on a hardened live host. The installer-internal rollback during the first upgrade remains available if that upgrade fails.
 
 ## Legacy installation cleanup
 

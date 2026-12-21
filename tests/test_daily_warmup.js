@@ -36,6 +36,16 @@ console.log('PASS actual preceding temperature changes model result; partial/abs
 const d={console,window:{parent:{EnergyDaily:sandbox.EnergyDaily}},Intl,Date,Map,Set,Math,Number};
 const script=read('daily-dashboard.html').split('<script>').at(-1).split('let demoRange=')[0];
 vm.runInContext(script,vm.createContext(d));
+// Exercise the real bridge's authenticated same-origin proxy with synthetic
+// provider responses; no browser-side network access is needed.
+sandbox.document.querySelector=selector=>{assert.equal(selector,'meta[name="csrf-token"]');return {content:'fixture-csrf'};};
+sandbox.fetch=async (url,options)=>{
+ assert.equal(url,'api.php');assert.equal(options.method,'POST');assert.equal(options.credentials,'same-origin');
+ assert.equal(options.headers['X-CSRF-Token'],'fixture-csrf');
+ const x=JSON.parse(options.body);assert.equal(x.action,'external_data');assert.match(x.url,/^https:\/\//);
+ const upstream=await d.fetch(x.url);
+ return {ok:true,json:async()=>({data:await upstream.json()})};
+};
 const json=(ks,values)=>({ok:true,json:async()=>({hourly:{time:ks.map(k=>k+':00'),temperature_2m:values}})});
 (async()=>{
  let calls=[];d.fetch=async url=>{calls.push(url);return json(keys,keys.map(()=>3));};

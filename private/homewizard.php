@@ -71,7 +71,7 @@ function hw_dispatch(PDO $d,int $u,array $x,string $action): array {
     case 'hw_connect':
         $code=$x['code']??null;if(!is_string($code)||!preg_match('/^[A-Fa-f0-9]{32}$/D',$code))fail('Enter a valid pairing code.');
         if(!rate_allow($d,'hw-connect',(string)$u,10,600))fail('Try again later.',429);
-        return transaction($d,function()use($d,$pid,$code){
+        return account_transaction($d,$u,function()use($d,$pid,$code){
             if(hw_connection($d,$pid)||remote_active($d,$pid))fail('Disconnect the existing meter first.',409);
             $hash=hash('sha256',strtolower($code));$r=query($d,'SELECT * FROM hw_pairing WHERE code_hash=? AND expires>?',[$hash,time()])->fetch();
             if(!$r)fail('Invalid or expired pairing code.',404);
@@ -121,7 +121,7 @@ function hw_dispatch(PDO $d,int $u,array $x,string $action): array {
             return (is_array($result)&&isset($result['state'])?$result:['state'=>'unavailable'])+['current'=>$current,'source'=>'local'];
         }finally{fclose($sock);}
     case 'hw_set_group':
-        return transaction($d,function()use($d,$u,$pid,$cid,$x){
+        return account_transaction($d,$u,function()use($d,$u,$pid,$cid,$x){
             $p=hw_planner($d,$u,$pid,$cid);$s=hw_state($d,$pid);$items=array_column($s['items'],null,'id');
             $id=hw_id($x['id']??null);$group=$x['group_number']??null;$expected=$x['expected_group_number']??null;
             if(!is_string($group)||strlen($group)>120||preg_match('/[\x00-\x1f\x7f]/',$group)||!is_string($expected))fail('Invalid group number.');
@@ -144,7 +144,7 @@ function hw_dispatch(PDO $d,int $u,array $x,string $action): array {
         if(!isset($samples['before'],$samples['after']))fail('Readings expired or unavailable. Capture again.',409);
         $deltas=[];foreach([1,2,3] as $i){$delta=[];foreach(['power_l'.$i.'_w','current_l'.$i.'_a'] as $f){$a=$samples['before'][$f]??null;$b=$samples['after'][$f]??null;$delta[]=is_numeric($a)&&is_numeric($b)?(float)$b-(float)$a:null;}$deltas[]=['w'=>$delta[0],'a'=>$delta[1]];}
         if(!array_filter($deltas,fn($v)=>$v['w']!==null||$v['a']!==null))fail('No comparable phase measurements.',409);
-        return transaction($d,function()use($d,$u,$pid,$cid,$x,$before,$after,$deltas){
+        return account_transaction($d,$u,function()use($d,$u,$pid,$cid,$x,$before,$after,$deltas){
             $p=hw_planner($d,$u,$pid,$cid);$s=hw_state($d,$pid);$items=array_column($s['items'],null,'id');
             $id=hw_id($x['id']??null);$phase=hw_phase($x['phase']??null);$expected=hw_phase($x['expected_phase']??null);
             if(in_array($phase,['Unknown','None'],true)||!isset($p[$id]))fail('Select an appliance and phase.',409);
@@ -155,7 +155,7 @@ function hw_dispatch(PDO $d,int $u,array $x,string $action): array {
             return ['id'=>$id,'phase'=>$phase,'verification'=>$m['verification']];
         });
     case 'hw_set_phase':
-        return transaction($d,function()use($d,$u,$pid,$cid,$x){
+        return account_transaction($d,$u,function()use($d,$u,$pid,$cid,$x){
             $p=hw_planner($d,$u,$pid,$cid);$s=hw_state($d,$pid);$items=array_column($s['items'],null,'id');
             $id=hw_id($x['id']??null);$phase=hw_phase($x['phase']??null);$expected=hw_phase($x['expected_phase']??null);
             if(!isset($p[$id]))fail('Add the appliance in Appliances and save the configuration first.',409);

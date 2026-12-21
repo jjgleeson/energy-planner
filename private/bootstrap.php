@@ -3,6 +3,9 @@ declare(strict_types=1);
 // Energy Planner backend. This file must be outside the document root.
 const CONFIG_LIMIT = 2097152;
 require_once __DIR__.'/defaults.php';
+require_once __DIR__.'/limits.php';
+require_once __DIR__.'/recovery.php';
+require_once __DIR__.'/external-api.php';
 require_once __DIR__.'/homewizard.php';
 require_once __DIR__.'/demo.php';
 require_once __DIR__.'/measurements.php';
@@ -286,8 +289,7 @@ function remember_restore(PDO $d): void { $v=$_COOKIE['heating_remember']??'';if
 function climate_lookup(string $code): array {
     $path=__DIR__.'/smhi-stations.json';if(!is_file($path))fail('SMHI station data is not installed. Contact the administrator.',503);
     $stations=json_decode(file_get_contents($path),true,64,JSON_THROW_ON_ERROR);
-    $ctx=stream_context_create(['http'=>['timeout'=>8,'follow_location'=>0,'header'=>"Accept: application/json\r\nUser-Agent: HeatingPlanner/0.1.20\r\n"]]);
-    $raw=@file_get_contents('https://api.zippopotam.us/se/'.$code,false,$ctx,0,65536);$place=$raw?json_decode($raw,true):null;$p=$place['places'][0]??null;
+    $place=external_fetch('https://api.zippopotam.us/se/'.$code);$p=$place['places'][0]??null;
     if(!$p||!is_numeric($p['latitude']??null)||!is_numeric($p['longitude']??null))fail('Postcode lookup failed.',502);
     $lat=(float)$p['latitude'];$lon=(float)$p['longitude'];if($lat<55||$lat>70||$lon<10||$lon>25)fail('Postcode lookup failed.',502);
     $best=null;$min=INF;foreach($stations as $s){if(!is_numeric($s['lat']??null)||!is_numeric($s['lon']??null)||!arr_of($s['temps']??null,12,fn($v)=>between($v,-50,50))||!is_string($s['name']??null))continue;$a=sin(deg2rad($s['lat']-$lat)/2)**2+cos(deg2rad($lat))*cos(deg2rad($s['lat']))*sin(deg2rad($s['lon']-$lon)/2)**2;$dist=6371*2*asin(sqrt(min(1,$a)));if($dist<$min){$min=$dist;$best=$s;}}

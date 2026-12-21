@@ -25,7 +25,16 @@ function estimate(rows,warmupWeather=null){
 
 function context(){return {settings:structuredClone(dailySettings),tariff:structuredClone(tariff),dark:document.body.classList.contains('dark'),name:I18n.rawText($('cloudActive')),visible:!$('view-daily')?.hidden,active:data.filter(ready).map(r=>r.name)};}
 function refresh(){const f=$('dailyFrame');if(f&&f.hasAttribute('src'))try{f.contentWindow.dailySync?.(context());}catch(e){console.warn('Daily Dashboard refresh:',e.message);}}
-window.EnergyDaily={context,estimate,tariffFraction,refresh,openProperties:()=>document.querySelector('[data-view-target="properties"]')?.click()};
+async function externalData(url){
+ const csrf=document.querySelector('meta[name="csrf-token"]').content;
+ const options={method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({action:'external_data',url}),cache:'no-store'};
+ if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(20000);
+ const response=await fetch('api.php',options);
+ const payload=await response.json();
+ if(!response.ok)throw Error(I18n.serverError(payload.error)||'External data unavailable.');
+ return payload.data;
+}
+window.EnergyDaily={context,estimate,tariffFraction,refresh,externalData,openProperties:()=>document.querySelector('[data-view-target="properties"]')?.click()};
 I18n.onChange(lang=>{const f=$('dailyFrame');if(f&&f.hasAttribute('src'))try{f.contentWindow.I18n?.apply(lang);}catch(e){console.warn(e);}});
 new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});
 // Account status is set after configuration application, including its name.

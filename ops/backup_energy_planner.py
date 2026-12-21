@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse,contextlib,fcntl,grp,hashlib,json,os,pwd,re,shutil,sqlite3,stat,sys,tempfile,time,zipfile
 from pathlib import Path,PurePosixPath
 import deployment as D
+import recovery
 FORMAT=4
 REQUIRED=['index.php','dashboard.php','api.php','homewizard.js']
 LEGACY_REQUIRED=['index.php','dashboard.php','api.php']
@@ -46,7 +47,7 @@ def snapshot_entries(web,logger,stage):
     for r in roots(web,logger):
         if r==D.LOGGER_DATA or not D.exists(r):continue
         for p in [r]+(sorted(r.rglob('*')) if r.is_dir() else []):
-            if p.is_relative_to(D.DATA/'demo-sessions'):continue
+            if p.is_relative_to(D.DATA/'demo-sessions') or p.name in ('external-api.sqlite','external-api.sqlite-wal','external-api.sqlite-shm','external-api.sqlite-journal','nominatim.lock'):continue
             if '__pycache__' in p.parts or p.name.endswith('.pyc') or p in [Path(str(D.DB)+s) for s in ('-wal','-shm','-journal')]:continue
             add(p)
     if logger:
@@ -75,7 +76,7 @@ def snapshot_entries(web,logger,stage):
 def backup(output,include_logger=True,web=None):
     web=web or D.installed_layout()
     output=Path(output).absolute();D.guard(output)
-    if output.is_relative_to(Path('/var/www')) or any(output.is_relative_to(r) for r in roots(web,True)):raise RuntimeError('Backup destination must be outside application roots.')
+    if output.is_relative_to(Path('/var/www')) or output.is_relative_to(recovery.JOURNAL.parent) or any(output.is_relative_to(r) for r in roots(web,True)):raise RuntimeError('Backup destination must be outside application roots.')
     if D.exists(output):raise RuntimeError('Backup output already exists.')
     output.parent.mkdir(parents=True,exist_ok=True)
     for p in (web,D.PRIVATE,D.DATA,D.CONF,D.DB):D.guard(p)
@@ -95,10 +96,12 @@ def backup(output,include_logger=True,web=None):
         if PHASE_DATA.is_file() and not PHASE_DATA.is_symlink():
             legacy=stage/'legacy-phase-register.json';shutil.copyfile(PHASE_DATA,legacy);extra['legacy-phase-register.json']=sha_file(legacy)
         tools=stage/'tools';tools.mkdir()
-        for name in ('backup_energy_planner.py','deployment.py'):
+        for name in ('backup_energy_planner.py','deployment.py','recovery.py'):
             p=Path(__file__).parent/name;shutil.copyfile(p,tools/name);extra['tools/'+name]=sha_file(tools/name)
-        recovery=stage/'RECOVERY.txt';recovery.write_text('Private full recovery archive. ZIP is NOT encrypted; includes account hashes and, if selected, logger credentials/history. Use tools/backup_energy_planner.py verify/restore --archive PATH. Install system dependencies and configure HTTPS/vhost separately. Do not execute code from an untrusted archive.\n');extra['RECOVERY.txt']=sha_file(recovery)
+        recovery_note=stage/'RECOVERY.txt';recovery_note.write_text('Private full recovery archive. ZIP is NOT encrypted; includes account hashes and, if selected, logger credentials/history. Use tools/backup_energy_planner.py verify/restore --archive PATH. Hardened archives require the latest independent deletion journal alongside this ZIP; it is deliberately not included. Install system dependencies and configure HTTPS/vhost separately. Do not execute code from an untrusted archive.\n');extra['RECOVERY.txt']=sha_file(recovery_note)
         manifest={'format':FORMAT,'web_root':str(web),'schema':schema,'created_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'logger':logger,'logger_running':logger and D.active('homewizard-logger.service'),'entries':entries,'extra':extra}
+        if (D.PRIVATE/'recovery.php').is_file():
+            manifest['recovery']=recovery.checkpoint()
         (stage/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
         fd,tmp=tempfile.mkstemp(prefix='.energy-backup-',suffix='.zip',dir=output.parent);os.close(fd);tmp=Path(tmp)
         try:
@@ -135,10 +138,13 @@ def verify(archive,stage):
         if schema>=11:required +=[D.PRIVATE/'schema-v11.sql',D.PRIVATE/'categories.php',web/'categories.js',web/'phase-autosave.js',web/'release-v51.css']
         if schema>=10:required +=[D.PRIVATE/'schema-v10.sql',D.PRIVATE/'measurements.php',D.PRIVATE/'remote.php',*(web/n for n in ('ingest.php','remote-connector.py','weather-calibration.js','weather-calibration-worker.js','release-v5.css'))]
         if schema>=9:required +=[D.PRIVATE/'homewizard-export.php',D.PRIVATE/'homewizard-history-schema.sql',D.PRIVATE/'ops'/'hw_export.py']
+        if 'recovery' in m:
+            required += [D.PRIVATE/n for n in ('recovery.php','limits.php','external-api.php','maintenance.php')]
+            required += [D.PRIVATE/'ops'/n for n in ('recovery.py','energy-planner-maintenance.service','energy-planner-maintenance.timer')]
         if m['logger']:required+=D.logger_root_list()+[D.LOGGER_CONF/'config.json',D.LOGGER_CODE/'logger.py']
         if any(str(p).lstrip('/') not in entries for p in required):raise RuntimeError('Incomplete archive.')
         extra=m.get('extra',{})
-        if not set(extra)<= {'RECOVERY.txt','legacy-phase-register.json','tools/backup_energy_planner.py','tools/deployment.py'}:raise RuntimeError('Unexpected archive extras.')
+        if not set(extra)<= {'RECOVERY.txt','legacy-phase-register.json','tools/backup_energy_planner.py','tools/deployment.py','tools/recovery.py'}:raise RuntimeError('Unexpected archive extras.')
         expected={'manifest.json',*extra,*('payload/'+n for n,e in entries.items() if e['type']=='file')}
         if set(names)!=expected:raise RuntimeError('Unexpected or missing ZIP members.')
         for n,e in sorted(entries.items(),key=lambda item:(item[0].count('/'),item[0])):
@@ -214,7 +220,7 @@ def rollback_payload(changed):
             if dest.is_dir() and not dest.is_symlink():shutil.rmtree(dest)
             else:dest.unlink()
         if old is not None:shutil.move(str(old),str(dest))
-def restore(archive,replace=False,skip_logger=False,dry_run=False):
+def restore(archive,replace=False,skip_logger=False,dry_run=False,confirm_current_journal=False):
     with tempfile.TemporaryDirectory(prefix='energy-restore-') as td:
         stage=Path(td);m,entries=verify(archive,stage);web=Path(m['web_root'])
         other=D.OLD_WEB if web==D.WEB else D.WEB
@@ -228,7 +234,14 @@ def restore(archive,replace=False,skip_logger=False,dry_run=False):
         collisions=[p for p in destinations if D.exists(p)]
         if collisions and not replace:raise RuntimeError('Destinations exist; use --replace only after review: '+', '.join(map(str,collisions)))
         for p in destinations:print(('Replace' if p in collisions else 'Create')+': '+str(p))
-        if dry_run:print('Verified archive and destination plan. No files changed.');return
+        # Refuse legacy full restores: they would roll back the protection code
+        # and have no installation lineage. Verify/extract remains available.
+        if not m.get('recovery') or not (stage/'payload'/str(D.PRIVATE/'recovery.php').lstrip('/')).is_file():
+            raise RuntimeError('Archive predates restore protection. Use current verified backup or recover legacy data offline with administrator assistance.')
+        recovery.validate_checkpoint(m['recovery'])
+        if not D.DB.is_file() and not confirm_current_journal:
+            raise RuntimeError('No current live database. Supply the latest independent journal and explicitly use --confirm-current-journal on the new host.')
+        if dry_run:print('Verified archive, recovery journal and destination plan. No files changed.');return
         for cmd in ('apache2ctl','systemctl','php8.3'):
             if not shutil.which(cmd):raise RuntimeError('Install runtime dependency: '+cmd)
         if 'pdo_sqlite' not in D.run('php8.3','-m',capture_output=True,text=True).stdout.lower():raise RuntimeError('PHP PDO SQLite extension missing.')
@@ -251,6 +264,10 @@ def restore(archive,replace=False,skip_logger=False,dry_run=False):
                 if oldbridge:D.run('systemctl','stop','energy-planner-homewizard.service')
                 if include and oldlogger:D.run('systemctl','stop','homewizard-logger.service')
                 if collisions and D.DB.is_file():backup(rollback/'pre-restore.zip',include_logger=include,web=web)
+                # Check again under the exclusive application runtime lock.
+                recovery.validate_checkpoint(m['recovery'])
+                recovery.prepare_restore(stage/'payload'/str(D.DB).lstrip('/'),m['recovery']['lineage'],live_db=D.DB if D.DB.is_file() else None)
+                D.check_db(stage/'payload'/str(D.DB).lstrip('/'),(m['schema'],))
                 changed=apply_payload(stage,entries,destinations,rollback/'originals')
                 D.enable_conf();D.run('apache2ctl','configtest')
                 if m['schema']>=8:D.bridge_setup(D.PRIVATE/'ops')
@@ -264,6 +281,7 @@ def restore(archive,replace=False,skip_logger=False,dry_run=False):
                     if m.get('logger_running'):D.run('systemctl','enable','--now','homewizard-logger.service')
                     D.run('systemctl','restart','energy-planner-homewizard.service') if m['schema']>=8 else None
                 D.check_db(D.DB,(m['schema'],))
+                D.maintenance_setup(D.PRIVATE/'ops')
             except BaseException:
                 if changed:
                     subprocess.run(['systemctl','stop','energy-planner-homewizard.service'],check=False)
@@ -276,6 +294,7 @@ def restore(archive,replace=False,skip_logger=False,dry_run=False):
                 if oldbridge:subprocess.run(['systemctl','start','energy-planner-homewizard.service'],check=False)
                 raise
         print('Restored verified archive. Original files retained in:',rollback)
+        print('All restored sessions, remembered logins and remote/local meter authorizations were revoked; sign in and pair meters again.')
         if skip_logger:print('Existing logger retained; pair again if meter identity differs.')
 def main():
     if os.geteuid()!=0:sys.exit('Run with sudo.')
@@ -284,6 +303,9 @@ def main():
     b=sub.add_parser('backup');b.add_argument('--output',type=Path);b.add_argument('--application-only',action='store_true')
     v=sub.add_parser('verify');v.add_argument('--archive',required=True,type=Path)
     r=sub.add_parser('restore');r.add_argument('--archive',required=True,type=Path);r.add_argument('--replace',action='store_true');r.add_argument('--skip-logger',action='store_true');r.add_argument('--dry-run',action='store_true')
+    r.add_argument('--confirm-current-journal',action='store_true',help='On a new host, confirm the independently retained journal is the latest copy from the original installation.')
+    j=sub.add_parser('export-journal',help='Export the latest recovery journal independently of any ZIP.');j.add_argument('--output',type=Path,required=True)
+    sub.add_parser('reconcile-deletions',help='Resolve interrupted deletion intents using the current authoritative database.')
     a=p.parse_args()
     with D.operations():
         if a.cmd=='backup':
@@ -292,5 +314,8 @@ def main():
         elif a.cmd=='verify':
             with tempfile.TemporaryDirectory(prefix='energy-verify-') as td:
                 m,_=verify(a.archive,Path(td));print('Verified: schema',m['schema'],'logger included:',m['logger'],'created:',m['created_utc'])
-        else:restore(a.archive,a.replace,a.skip_logger,a.dry_run)
+        elif a.cmd=='export-journal':recovery.export_journal(a.output)
+        elif a.cmd=='reconcile-deletions':
+            with D.maintenance():recovery.reconcile_pending()
+        else:restore(a.archive,a.replace,a.skip_logger,a.dry_run,a.confirm_current_journal)
 if __name__=='__main__':main()

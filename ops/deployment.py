@@ -135,3 +135,29 @@ def enable_conf():
     else:ENABLED.symlink_to('../conf-available/energy-planner.conf')
 def app_root_list(web):return [web,PRIVATE,DATA,CONF,BRIDGE_UNIT,TMPFILES]
 def logger_root_list():return [LOGGER_CODE,LOGGER_CONF,LOGGER_DATA,LOGGER_UNIT]
+
+def maintenance_setup(ops):
+    """Install/reload only this application's timer; undo on setup failure."""
+    unit_dir=Path('/etc/systemd/system')
+    names=('energy-planner-maintenance.service','energy-planner-maintenance.timer')
+    paths=[unit_dir/n for n in names]
+    for p in paths:guard(p)
+    enabled=subprocess.run(['systemctl','is-enabled','--quiet',names[1]]).returncode==0
+    running=active(names[1])
+    with tempfile.TemporaryDirectory(prefix='energy-timer-') as td:
+        old=Path(td)
+        for p in paths:
+            if p.exists():shutil.copy2(p,old/p.name)
+        try:
+            for p in paths:copy_file(ops/p.name,p,0o644,'root','root')
+            run('systemctl','daemon-reload')
+            run('systemctl','enable','--now',names[1])
+        except BaseException:
+            subprocess.run(['systemctl','disable','--now',names[1]],check=False)
+            for p in paths:
+                if (old/p.name).exists():copy_file(old/p.name,p,0o644,'root','root')
+                else:p.unlink(missing_ok=True)
+            subprocess.run(['systemctl','daemon-reload'],check=False)
+            if enabled:subprocess.run(['systemctl','enable',names[1]],check=False)
+            if running:subprocess.run(['systemctl','start',names[1]],check=False)
+            raise

@@ -9,10 +9,11 @@ from migrate_v10 import migrate_devices
 from migrate_v11 import migrate_categories
 from migrate_v14 import migrate_account_categories
 from backup_energy_planner import backup
+import recovery
 SRC=Path(__file__).resolve().parents[1]
 # Only overlay current v0.1.30 files/changed files on upgrade; never downgrade the unchanged installed files.
 UPDATE=('profile.php','version.js','landing-preview.js','i18n.php','translations.php','index.php','dashboard.php','api.php','account.js','workspace.js','property-settings.js','report.js','daily-bridge.js','daily-dashboard.html','documentation.html','translations.json','i18n.js','homewizard.js','workspace.css','thermal-engine.js','analysis-engine.js','analysis-tools.js','weather-calibration.js','weather-calibration-worker.js','release-v5.css','remote-connector.py','ingest.php','categories.js','phase-autosave.js','release-v51.css','configuration-review-engine.js','configuration-review.js','section-folds.js','section-folds.css','context-help.js','context-help.css','landing-house.webp','landing-live-en.png','landing-live-sv.png','getting-started-en-2.png','getting-started-en-3.png','getting-started-en-4.png','getting-started-sv-2.png','getting-started-sv-3.png','getting-started-sv-4.png')
-PRIVATE_UPDATE=('account-profile.php','bootstrap.php','defaults.php','defaults.json','homewizard.php','homewizard-schema.sql','homewizard-history-schema.sql','homewizard-export.php','demo.php','schema-v10.sql','measurements.php','remote.php','categories.php','schema-v11.sql','appliances.php','schema-v12.sql','schema-v13.sql','schema-v14.sql')
+PRIVATE_UPDATE=('limits.php','limits.example.json','recovery.php','external-api.php','maintenance.php','account-profile.php','bootstrap.php','defaults.php','defaults.json','homewizard.php','homewizard-schema.sql','homewizard-history-schema.sql','homewizard-export.php','demo.php','schema-v10.sql','measurements.php','remote.php','categories.php','schema-v11.sql','appliances.php','schema-v12.sql','schema-v13.sql','schema-v14.sql')
 def verify_public_scripts(web):
     """Fail before accepting a release whose pages reference absent local scripts."""
     for name in ('dashboard.php','index.php','daily-dashboard.html','profile.php'):
@@ -76,6 +77,8 @@ def php_check(src):
         for p in (src/folder).glob('*.php'):D.run(php,'-l',p)
     D.run(php,src/'tests/test_backend.php')
     D.run(php,src/'tests/test_account_profile.php')
+    D.run(php,src/'tests/test_hardening.php')
+    D.run(sys.executable,src/'tests/test_recovery.py')
     D.run(sys.executable,src/'tests/test_account_deletion.py')
     D.run(php,src/'tests/test_defaults.php')
     D.run(php,src/'tests/test_demo.php')
@@ -160,8 +163,10 @@ def install(src,fresh=False,dry=False):
     bridge_active=upgraded_bridge and D.active('energy-planner-homewizard.service')
     bridge_enabled=upgraded_bridge and subprocess.run(['systemctl','is-enabled','--quiet','energy-planner-homewizard.service']).returncode==0
     added=[];moved_web=False;moved_private=False;db_changed=False;conf_changed=False;origdbstat=None
+    was_hardened=(D.PRIVATE/'recovery.php').is_file()
     with D.maintenance():
         try:
+            if was_hardened:recovery.initialize(require_existing=True)
             if not fresh:
                 # The verified pre-migration archive includes full logger history and configuration.
                 backup(rollback/'pre-upgrade-full.zip',True,source_web)
@@ -211,6 +216,8 @@ def install(src,fresh=False,dry=False):
             conf_changed=True;D.write_file(D.CONF,config);D.enable_conf()
             D.run('apache2ctl','configtest');D.check_db(D.DB,(14,))
             D.bridge_setup(D.PRIVATE/'ops')
+            recovery.initialize(require_existing=was_hardened)
+            D.maintenance_setup(D.PRIVATE/'ops')
             # No changes to the existing logger unit, data, config or standalone register.
         except BaseException:
             # The prior v0.2.0 bridge is restored too. Do not remove it if the

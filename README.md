@@ -103,7 +103,7 @@ Open **Documentation / Dokumentation** in the application and choose English or 
 - **Frontend:** HTML, CSS and JavaScript.
 - **Backend:** PHP and SQLite.
 - **Meter integration and deployment:** Python and Linux services.
-- **Privacy:** Data belongs to the account that registers the property. Administrators can access the underlying database and backups. Account deletion removes account-owned records from the active database; separate logger files, exports and historical backups have their own retention requirements.
+- **Privacy:** Data belongs to the account that registers the property. Administrators can access the underlying database and backups. Account deletion removes account-owned records from the active database. Protected full restores use an independent deletion journal and revoke restored credentials; preserve the latest journal and follow the administration guide. Separate logger files, exports and historical backups have their own retention requirements.
 
 This is an energy planning and analysis tool, not a billing system or electrical safety device. Modelled consumption and costs are estimates based on assumptions and configured inputs; measured data are shown separately. Electrical protection and fuse-sizing decisions require appropriate verification.
 

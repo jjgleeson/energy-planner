@@ -1,0 +1,15 @@
+[Unit]
+Description=Energy Planner expired data and revision maintenance
+After=local-fs.target
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+UMask=0077
+ExecStart=/usr/bin/php8.3 /usr/local/share/energy-planner/maintenance.php
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/energy-planner
+TimeoutStartSec=10min

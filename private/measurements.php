@@ -9,7 +9,7 @@ function measurement_rows(PDO $d,int $pid): array {
 function measurement_dispatch(PDO $d,int $u,array $x,string $action): array {
     $pid=int_id($x['property_id']??null);property_owned($d,$u,$pid);
     if($action==='measurement_list')return ['datasets'=>measurement_rows($d,$pid)];
-    return transaction($d,function()use($d,$pid,$x,$action){
+    return account_transaction($d,$u,function()use($d,$pid,$x,$action){
         $id=$x['id']??0;
         if(!is_int($id)||$id<0)fail('Invalid dataset ID.');
         $old=$id?query($d,'SELECT revision FROM measurement_datasets WHERE property_id=? AND id=?',[$pid,$id])->fetch():null;
@@ -47,8 +47,7 @@ function weather_history(PDO $d,int $u,array $x): array {
     $a=$date($x['start']??null);$b=$date($x['end']??null);
     if($a>$b||$a->diff($b)->days>400||$b>new DateTimeImmutable('today',new DateTimeZone('UTC')))fail('Invalid historical weather range.');
     if(!rate_allow($d,'weather-history',(string)$u,15,3600))fail('Weather request limit reached. Try later.',429);
-    $ctx=stream_context_create(['http'=>['timeout'=>20,'follow_location'=>0,'header'=>"Accept: application/json\r\nUser-Agent: EnergyPlanner/0.5.25\r\n"]]);
-    $get=function(string $url,int $max)use($ctx){$raw=@file_get_contents($url,false,$ctx,0,$max+1);if($raw===false||strlen($raw)>$max)fail('Historical weather is unavailable. Try again or import weather CSV.',502);try{return json_decode($raw,true,32,JSON_THROW_ON_ERROR);}catch(JsonException){fail('Invalid weather response.',502);}};
+    $get=fn(string $url,int $max)=>external_fetch($url);
     $coords=preg_split('/\s*[,; ]\s*/',trim($daily['coords']??''));
     if(count($coords)===2&&is_numeric($coords[0])&&is_numeric($coords[1])){[$lat,$lon]=array_map('floatval',$coords);}
     else{
@@ -74,7 +73,7 @@ function calibration_apply(PDO $d,int $u,array $x): array {
     if(!between($factor,.5,1.5)||!is_array($ids)||!array_is_list($ids)||!count($ids)||count($ids)>50)fail('Invalid calibration selection.');
     foreach($ids as $key)hw_id($key);
     if(count(array_unique($ids))!==count($ids))fail('Duplicate calibration appliance.');
-    return transaction($d,function()use($d,$u,$pid,$id,$factor,$ids,$x){
+    return account_transaction($d,$u,function()use($d,$u,$pid,$id,$factor,$ids,$x){
         $r=config_owned($d,$u,$id);if((int)$r['property_id']!==$pid)fail('Configuration not found.',404);
         $energy=property_energy_state($d,$pid);$apps=appliance_state($d,$pid);
         if(($x['confirm_shared']??null)!==true)fail('Confirm applying calibration to every configuration in the property.',409);

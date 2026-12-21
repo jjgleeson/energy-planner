@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // Mandatory installer preflight, using a disposable local database.
-$dir=sys_get_temp_dir().'/ep-shared-appliances-'.bin2hex(random_bytes(6));mkdir($dir,0700);putenv('ENERGY_DATA_DIR='.$dir);
+$dir=sys_get_temp_dir().'/ep-shared-appliances-'.bin2hex(random_bytes(6));mkdir($dir,0700);putenv('ENERGY_DATA_DIR='.$dir);putenv('ENERGY_LIMITS_FILE='.$dir.'/no-operator-policy.json');
 register_shutdown_function(function()use($dir){foreach(glob($dir.'/*') as $p)unlink($p);rmdir($dir);});
 require dirname(__DIR__).'/private/bootstrap.php';
 function ck(bool $b,string $label): void {if(!$b)throw new RuntimeException($label);}

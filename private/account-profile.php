@@ -14,10 +14,15 @@ function profile_delete_account(PDO $d,int $user,int $authVersion,mixed $passwor
     // Clear deleted database cells where supported; this is not a promise of
     // secure erasure of old WAL pages, file backups or independent logger files.
     $d->exec('PRAGMA secure_delete=ON');
-    transaction($d,function()use($d,$user,$authVersion,$password){
+    $journal=recovery_open();$op=bin2hex(random_bytes(16));$pending=false;$committed=false;
+    try {
+    transaction($d,function()use($d,$user,$authVersion,$password,$journal,$op,&$pending){
         $row=query($d,'SELECT password_hash,auth_version FROM users WHERE id=?',[$user])->fetch();
         if(!$row||(int)$row['auth_version']!==$authVersion)fail('Session expired. Reload and sign in again.',403);
         if(!password_verify($password,$row['password_hash']))fail('Incorrect current password.',403);
+        // Durable intent precedes the database commit. A crash with an
+        // unresolved intent blocks restore rather than guessing account status.
+        recovery_event($journal,'pending',$user,$op);$pending=true;
         // Discard any outstanding local pairing code for a meter currently
         // assigned to this account. Never alter another property's meter.
         query($d,'DELETE FROM hw_pairing WHERE meter_id IN (SELECT h.meter_id FROM hw_connections h JOIN properties p ON p.id=h.property_id WHERE p.user_id=?)',[$user]);
@@ -25,5 +30,14 @@ function profile_delete_account(PDO $d,int $user,int $authVersion,mixed $passwor
         // remote samples and remembered-login tokens cascade from users.
         $q=query($d,'DELETE FROM users WHERE id=?',[$user]);
         if($q->rowCount()!==1)throw new RuntimeException('Account deletion did not remove exactly one account.');
-    });
+    });$committed=true;
+    } catch(Throwable $e){
+        // Only cancel if rollback left the original account in the live DB.
+        if($pending&&query($d,'SELECT 1 FROM users WHERE id=?',[$user])->fetchColumn())recovery_event($journal,'cancelled',$user,$op);
+        throw $e;
+    } finally {if(!$committed)fclose($journal);}
+    // The database commit has succeeded. If finalizing the journal fails,
+    // the pending intent remains fail-closed; an operator must reconcile it.
+    try{recovery_event($journal,'committed',$user,$op);}catch(Throwable $e){error_log('Energy Planner: account deletion journal requires reconciliation.');}
+    finally{fclose($journal);}
 }

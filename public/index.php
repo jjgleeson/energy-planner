@@ -38,7 +38,8 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                 elseif($pass!==(string)($_POST['confirm_password']??''))$error='Passwords do not match.';
                 else {
                     $hash=password_hash($pass,PASSWORD_DEFAULT);
-                    try{$id=transaction($d,function()use($d,$email,$hash,$language){query($d,'INSERT INTO users(email,password_hash,last_login,language) VALUES(?,?,CURRENT_TIMESTAMP,?)',[$email,$hash,$language]);$id=(int)$d->lastInsertId();query($d,'INSERT INTO properties(user_id,name) VALUES(?,?)',[$id,$language==='sv'?'Mitt hem':'My home']);write_energy($d,(int)$d->lastInsertId(),energy_settings(new_property_settings()),0);query($d,'INSERT INTO account_category_state(user_id,categories) VALUES(?,?)',[$id,json_encode(category_defaults(),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);return $id;});login_user($id,$email);redirect('dashboard.php');}
+                    try{$id=transaction($d,function()use($d,$email,$hash,$language){if((int)$d->query('SELECT count(*) FROM users')->fetchColumn()>=planner_limits()['accounts'])fail('Registration capacity reached. Contact the administrator.',409);query($d,'INSERT INTO users(email,password_hash,last_login,language) VALUES(?,?,CURRENT_TIMESTAMP,?)',[$email,$hash,$language]);$id=(int)$d->lastInsertId();query($d,'INSERT INTO properties(user_id,name) VALUES(?,?)',[$id,$language==='sv'?'Mitt hem':'My home']);write_energy($d,(int)$d->lastInsertId(),energy_settings(new_property_settings()),0);query($d,'INSERT INTO account_category_state(user_id,categories) VALUES(?,?)',[$id,json_encode(category_defaults(),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);return $id;});login_user($id,$email);redirect('dashboard.php');}
+                    catch(RequestError $x){$error=$x->getMessage();}
                     catch(PDOException $x){if($x->getCode()==='23000')$error='Account could not be created. Try signing in.';else throw $x;}
                 }
             } else {
