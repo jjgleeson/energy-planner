@@ -286,11 +286,11 @@ def exercise(browser,lang):
     expected=page.evaluate('()=>monthlyModelledTotals(data.map(r=>({a:calc(r)}))).map(fmt)')
     assert page.locator('#table tr.total td').all_inner_texts()[1:13]==expected
     page.locator('#monthlyShowTotal').check()
-    area=page.locator('#chart .monthly-total-area')
-    assert area.count()==1
-    shaded_points=area.get_attribute('points')
+    monthly_total_area=page.locator('#chart .monthly-total-area')
+    assert monthly_total_area.count()==1
+    shaded_points=monthly_total_area.get_attribute('points')
     page.locator('#chartLegend button').first.click()
-    assert area.get_attribute('points')!=shaded_points
+    assert monthly_total_area.get_attribute('points')!=shaded_points
     expected_visible=page.evaluate('()=>fmt(sum(monthlyModelledTotals(monthlyChartSeries().filter(s=>!s.hidden))))+" kWh"')
     assert page.locator('#metrics .metric b').first.inner_text()==expected_visible
     assert page.locator('#table tr.total').inner_text()!=total
@@ -346,12 +346,22 @@ def exercise(browser,lang):
     assert page.evaluate("getComputedStyle(document.querySelector('#applianceEditor')).overflowY")=='auto'
     explorer.locator('.ws-search').fill('Alpha')
     assert explorer.locator('.ws-source-item').count()==1
-    assert editor.locator('#sections>details:visible input[data-k=name]').input_value()=='Alpha'
+    selected_panel=editor.locator('#sections>details:visible')
+    # The General form starts collapsed unless the user has opened it previously.
+    # Open it using the actual UI, rather than forcing an action on hidden fields.
+    general=selected_panel.locator('[data-fold-key="General"]')
+    general_toggle=general.locator('.ws-fold-toggle')
+    if general_toggle.get_attribute('aria-expanded')=='false':
+        general_toggle.click()
+    assert general_toggle.get_attribute('aria-expanded')=='true'
+    general.locator('input[data-k=name]').wait_for(state='visible')
+    assert general.locator('input[data-k=name]').input_value()=='Alpha'
     row=explorer.locator('.ws-source-item')
     icon=row.locator('.ws-appliance-icon')
     assert icon.count()==1 and icon.get_attribute('aria-hidden')=='true'
     assert row.locator('.ws-source-status').inner_text() in ('Active','Aktiv')
-    category=editor.locator('#sections>details:visible [data-appliance-category]')
+    category=general.locator('[data-appliance-category]')
+    category.wait_for(state='visible')
     old_category=category.input_value()
     category.select_option('kitchen')
     assert icon.inner_text()=='🥘'
@@ -399,7 +409,7 @@ def exercise(browser,lang):
     page.locator('#monthlyShowInactive').uncheck()
     assert page.locator('#table tr[data-monthly-appliance]').count()==2
     page.locator('#monthlyShowTotal').uncheck()
-    assert area.count()==0
+    assert monthly_total_area.count()==0
     assert page.evaluate('()=>JSON.stringify(configurationSnapshot())')==snapshot
     assert not errors,errors
     page.close();print('PASS browser',lang,flush=True)
