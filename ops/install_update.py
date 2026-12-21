@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Energy Planner v0.5.32. Scoped upgrade from v0.1.30, v0.2.0, v0.2.1 v0.2.2 v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, or v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31, v0.5.32, or fresh app on an existing Apache/PHP host."""
+"""Energy Planner v1.0.0. Scoped upgrade from v0.1.30, v0.2.0, v0.2.1 v0.2.2 v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, or v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31, v0.5.32, v1.0.0, or fresh app on an existing Apache/PHP host."""
 from __future__ import annotations
 import argparse,contextlib,json,os,re,shutil,sqlite3,sys,tempfile,uuid,subprocess
 from collections import Counter
@@ -139,10 +139,10 @@ def preflight(src,dry,fresh):
             elif any(v in dash for v in ('Energy Planner v0.2.1','Energy Planner v0.2.2','Energy Planner v0.4.0')):D.check_db(D.DB,(9,))
             elif 'Energy Planner v0.5.0' in dash:D.check_db(D.DB,(10,))
             elif re.search(r'Energy Planner v0\.5\.1(?![0-9.])',dash):D.check_db(D.DB,(11,))
-            elif re.search(r'Energy Planner v0\.5\.(?:25|26|27|28|29|30|31|32)(?![0-9.])',dash):D.check_db(D.DB,(14,))
+            elif re.search(r'Energy Planner v(?:0\.5\.(?:25|26|27|28|29|30|31|32)|1\.0\.0)(?![0-9.])',dash):D.check_db(D.DB,(14,))
             elif re.search(r'Energy Planner v0\.5\.(?:23|24)(?![0-9.])',dash):D.check_db(D.DB,(13,))
             elif any(v in dash for v in ('Energy Planner v0.5.2','Energy Planner v0.5.3','Energy Planner v0.5.4','Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22')):D.check_db(D.DB,(12,))
-            else:raise RuntimeError('Requires installed Energy Planner v0.2.0, v0.2.1, v0.2.2, v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31 or v0.5.32 at the new URL.')
+            else:raise RuntimeError('Requires installed Energy Planner v0.2.0, v0.2.1, v0.2.2, v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31, v0.5.32 or v1.0.0 at the new URL.')
             config=D.check_config(old_web)
             if not (D.BRIDGE_UNIT.is_file() and D.TMPFILES.is_file()):raise RuntimeError('Existing bridge files missing; review before upgrade.')
         with contextlib.closing(sqlite3.connect(D.DB.resolve().as_uri()+'?mode=ro',uri=True)) as a,contextlib.closing(sqlite3.connect(':memory:')) as b:
@@ -155,7 +155,7 @@ def install(src,fresh=False,dry=False):
     php,config,source_web=preflight(src,dry,fresh)
     if dry:return
     D.BACKUPS.mkdir(parents=True,exist_ok=True,mode=0o700)
-    rollback=Path(tempfile.mkdtemp(prefix='v0.5.32-pre-',dir=D.BACKUPS));print('Recovery directory:',rollback,flush=True)
+    rollback=Path(tempfile.mkdtemp(prefix='v1.0.0-pre-',dir=D.BACKUPS));print('Recovery directory:',rollback,flush=True)
     old_web=rollback/'original-web';old_private=rollback/'original-private';old_conf=rollback/'original-apache.conf';old_db=rollback/'original-energy.sqlite'
     old_bridge=rollback/'original-bridge.service';old_tmpfiles=rollback/'original-tmpfiles.conf'
     upgraded_bridge=source_web==D.WEB
@@ -242,7 +242,7 @@ def install(src,fresh=False,dry=False):
                 if bridge_enabled:subprocess.run(['systemctl','enable','energy-planner-homewizard.service'],check=False)
                 if bridge_active:subprocess.run(['systemctl','start','energy-planner-homewizard.service'],check=False)
             raise
-    print('Energy Planner v0.5.32 installed at /priv/energyplanner/. Sign in and verify your data and configuration.')
+    print('Energy Planner v1.0.0 installed at /priv/energyplanner/. Sign in and verify your data and configuration.')
 if __name__=='__main__':
     if os.geteuid()!=0:sys.exit('Run with sudo.')
     os.umask(0o077)

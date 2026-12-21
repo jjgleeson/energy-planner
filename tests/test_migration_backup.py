@@ -297,7 +297,7 @@ class Tests(unittest.TestCase):
                 before=list(d.iterdump())
             args={'WEB':web,'OLD_WEB':t/'old','PRIVATE':private,'DATA':data,'DB':db,'CONF':conf,'ENABLED':enabled,'BRIDGE_UNIT':unit,'TMPFILES':tmpfiles}
             with patch.multiple(D,**args),patch('install_update.php_check',return_value='php'),patch.object(D,'run'):
-                for v in ('0.5.25','0.5.26','0.5.27','0.5.28','0.5.29','0.5.30','0.5.31','0.5.32'):
+                for v in ('0.5.25','0.5.26','0.5.27','0.5.28','0.5.29','0.5.30','0.5.31','0.5.32','1.0.0'):
                     (web/'dashboard.php').write_text('Energy Planner v'+v)
                     self.assertEqual(preflight(ROOT,True,False)[2],web)
                 with sqlite3.connect(db) as d:
@@ -315,7 +315,7 @@ class Tests(unittest.TestCase):
             t=Path(td);web=t/'app';private=t/'private';data=t/'data';conf=t/'apache.conf';unit=t/'bridge.service';tmpfiles=t/'tmpfiles.conf';lc=t/'logger-code';lconf=t/'logger-config';ld=t/'logger-data';lu=t/'logger.service';db=data/'energy.sqlite'
             for p in (web,private,private/'ops',data,lc,lconf,ld):p.mkdir(parents=True,exist_ok=True)
             for p in [*(web/n for n in B.REQUIRED),private/'bootstrap.php',private/'homewizard.php',private/'homewizard-export.php',private/'homewizard-history-schema.sql',private/'ops/hw_export.py',private/'ops/hw_bridge.py',private/'ops/copy_property_appliances.py',private/'ops/migrate_v14.py',conf,unit,tmpfiles,lc/'logger.py',lu]:p.write_text('fixture')
-            (web/'dashboard.php').write_text('Energy Planner v0.5.32')
+            (web/'dashboard.php').write_text('Energy Planner v1.0.0')
             for name in ('profile.php','context-help.js','context-help.css'):(web/name).write_text('fixture '+name)
             (private/'account-profile.php').write_text('fixture profile helper')
             (web/'landing-preview.js').write_text('fixture preview')

@@ -1,6 +1,6 @@
 # Installation and administration
 
-This guide is for the v0.5.32 release-candidate hardening branch (database schema 14; the application version remains unchanged until release testing is complete). Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
+This guide is for Energy Planner v1.0.0 (database schema 14). Direct upgrades from supported earlier versions, including v0.5.32, preserve the existing data and schema. Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
 
 ## Requirements and layout
 

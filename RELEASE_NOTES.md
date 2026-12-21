@@ -1,3 +1,11 @@
+# Energy Planner v1.0.0 — First stable self-hosting release
+
+- Consolidates the v0.5.32 functional baseline, bilingual documentation, PolyForm Noncommercial license, and automated English/Swedish regression tests.
+- Adds protected recovery and deletion journaling, configurable storage quotas, opt-in revision pruning, scheduled maintenance and bounded external API access.
+- Simplifies the repository and installer entry point to `install.sh`. Uses the same database schema (14) and unchanged energy model calculations.
+- Fresh installation and fictional-account workflow checks passed on Ubuntu 24.04 in Oracle Cloud; the public demo is intended for evaluation, not a load-tested multi-household production service.
+- Upgrade from v0.5.32 with `sudo bash install.sh --dry-run` followed by `sudo bash install.sh` after reviewing the preflight. Existing accounts, configurations and backup revisions are preserved.
+
 # Energy Planner v0.5.32 — My profile, account deletion and documentation refinements
 
 - Added My profile / Min profil for signed-in non-demo accounts. Permanent deletion requires the current password, explicit confirmation and a CSRF-protected POST. The account ID comes only from the authenticated session; password/session checks, rate limits and transactional foreign-key cascades protect other accounts. Removes owned application data, connection permissions, remote meter readings and remembered-login tokens, clears local pairing codes for bound meters and signs out; independent logger files and server archives are not removed.

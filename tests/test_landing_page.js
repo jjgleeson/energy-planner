@@ -14,9 +14,9 @@ for(const lang of ['en','sv']){
  assert.ok(t.includes(lang==='en'?'Modelled consumption and costs are estimates. Connected meters provide measured data.':'Modellerad förbrukning och kostnad är uppskattningar. Anslutna mätare ger mätdata.'));
  for(const n of ['index.php','dashboard.php'])assert.ok(read(n).includes(lang==='en'?'Property energy management and analysis':'Energihantering och analys för fastigheter'));
 }
-const imageRefs=[...s.matchAll(/<img\b[^>]*\bsrc="([^"?]+)\?v=0\.5\.32"/g)];assert.equal(imageRefs.length,9);for(const m of imageRefs)assert.ok(fs.statSync(path.join(root,m[1])).size>0,m[1]);
+const imageRefs=[...s.matchAll(/<img\b[^>]*\bsrc="([^"?]+)\?v=1\.0\.0"/g)];assert.equal(imageRefs.length,9);for(const m of imageRefs)assert.ok(fs.statSync(path.join(root,m[1])).size>0,m[1]);
 assert.equal([...s.matchAll(/<img\b[^>]*>/g)].length,10);
-assert.equal([...s.matchAll(/<a\b[^>]*data-landing-preview\b/g)].length,9);assert.ok(s.includes('id="landingPreview"'));assert.ok(s.includes('landing-preview.js?v=0.5.32'));assert.ok(s.includes('id="demoForm"'));assert.ok(s.includes('form="demoForm"'));assert.ok(s.includes('name="csrf"'));assert.ok(s.includes('name="password"'));assert.ok(s.includes('name="remember"'));assert.ok(s.includes('registration_enabled()'));assert.ok(s.includes('id="loginLanguage"'));
+assert.equal([...s.matchAll(/<a\b[^>]*data-landing-preview\b/g)].length,9);assert.ok(s.includes('id="landingPreview"'));assert.ok(s.includes('landing-preview.js?v=1.0.0'));assert.ok(s.includes('id="demoForm"'));assert.ok(s.includes('form="demoForm"'));assert.ok(s.includes('name="csrf"'));assert.ok(s.includes('name="password"'));assert.ok(s.includes('name="remember"'));assert.ok(s.includes('registration_enabled()'));assert.ok(s.includes('id="loginLanguage"'));
 assert.ok(s.includes('html[data-language="sv"] [data-preview-lang="en"]'));assert.ok(s.includes('html[data-language="en"] [data-preview-lang="sv"]'));
 assert.ok(!s.includes('\uE100s_55dd04322cd5\uE101'));
 assert.ok(read('report.js').includes('\uE100s_55dd04322cd5\uE101'));

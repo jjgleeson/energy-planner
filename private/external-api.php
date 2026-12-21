@@ -101,7 +101,7 @@ function external_fetch(mixed $url): array {
     try{
         $cached=external_reserve($d,$r,$key,external_actor());
         if($cached!==null)return json_decode($cached,true,64,JSON_THROW_ON_ERROR);
-        $agent=getenv('ENERGY_EXTERNAL_USER_AGENT')?:'EnergyPlanner/0.5.32 (+https://github.com/jjgleeson/energy-planner)';
+        $agent=getenv('ENERGY_EXTERNAL_USER_AGENT')?:'EnergyPlanner/1.0.0 (+https://github.com/jjgleeson/energy-planner)';
         if(preg_match('/[\r\n]/',$agent))throw new RuntimeException('Invalid external service user-agent.');
         $ctx=stream_context_create(['http'=>['timeout'=>12,'follow_location'=>0,'max_redirects'=>0,'header'=>"Accept: application/json\r\nUser-Agent: ".$agent."\r\n"],'ssl'=>['verify_peer'=>true,'verify_peer_name'=>true]]);
         $raw=@file_get_contents($r['url'],false,$ctx,0,$r['max']+1);
