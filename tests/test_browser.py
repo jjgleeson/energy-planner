@@ -2,7 +2,7 @@
 import json,re,time,os,io,zipfile
 from pathlib import Path
 from urllib.parse import urlparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 PUB=ROOT/'public'
 def render_php(text,lang):
@@ -150,7 +150,12 @@ def exercise(browser,lang):
     assert page.locator('.ep-category-panel .ep-section-toggle').first.get_attribute('aria-expanded')=='true'
     assert 'Fixture home' not in page.locator('.ep-category-panel h3').inner_text()
     page.wait_for_function("document.querySelector('#view-categories .ep-category-list')?.textContent.includes('"+('Kök' if lang=='sv' else 'Kitchen')+"')")
-    assert page.get_by_role('button',name='Lägg till kategori' if lang=='sv' else 'Add category',exact=True).is_enabled()
+    # The cached category names are visible immediately, while activation is
+    # still refreshing category_list and deliberately disabling edit controls.
+    # Wait for the successful response to be rendered, then require availability.
+    expect(page.locator('#view-categories .ep-category-status')).to_have_text(
+        'Kategorier uppdaterade.' if lang=='sv' else 'Categories refreshed.', timeout=15000)
+    expect(page.get_by_role('button',name='Lägg till kategori' if lang=='sv' else 'Add category',exact=True)).to_be_enabled(timeout=15000)
     catrow=page.locator('#view-categories .ep-category-row').first
     assert catrow.locator('.ep-category-emoji').inner_text()=='🍳'
     toggle=catrow.locator('.ep-category-toggle')

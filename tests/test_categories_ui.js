@@ -53,3 +53,33 @@ assert.equal(propertiesBefore[1].categories.categories[0].en,'Heat');assert.equa
 assert.equal(JSON.stringify(propertiesBefore[1].categories.assignments),JSON.stringify({x:'heating'}));
 assert.equal(propertiesBefore[1].categories.usage.heating,2);
 console.log('PASS account-wide category cache and property-local assignments.');
+
+// Category activation refreshes the already-rendered cached list. Editing is
+// intentionally disabled until the category_list request settles, even when
+// the requested category name is already present in the DOM.
+(async()=>{
+ ctx.EnergyCategoryAccept=(pid,saved)=>{assert.equal(pid,scope.propertyId);scope.state=saved;ctx.EnergyCategories.refresh();};
+ for(const [lang,addText,categoryText,readyText] of [
+  ['sv','Lägg till kategori','Värme','Kategorier uppdaterade.'],
+  ['en','Add category','Heating','Categories refreshed.']
+ ]){
+  view.hidden=true;ctx.I18n.language=lang;langChanged();
+  let resolveResponse,requests=0;
+  ctx.fetch=(url,options)=>{
+   assert.equal(url,'api.php');
+   assert.equal(JSON.parse(options.body).action,'category_list');
+   requests++;
+   return new Promise(resolve=>{resolveResponse=resolve;});
+  };
+  view.hidden=false;ctx.EnergyCategories.activate();
+  const add=()=>all().find(e=>e.tagName==='BUTTON'&&e.textContent===addText);
+  assert.equal(requests,1);
+  assert.match(toggle().textContent,new RegExp(categoryText));
+  assert.equal(add().disabled,true,'Cached category names do not establish readiness');
+  resolveResponse({ok:true,json:async()=>({state:scope.state})});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(find('ep-category-status')[0].textContent,readyText);
+  assert.equal(add().disabled,false,'Category editing is enabled after successful refresh');
+ }
+ console.log('PASS category refresh: cached names are visible while controls are disabled and both languages enable editing after the response.');
+})().catch(err=>{console.error(err);process.exitCode=1;});
