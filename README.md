@@ -9,6 +9,7 @@
 <img src="public/landing-house.webp" alt="Illustration of electricity distribution, heating and appliances in a house" width="900">
 
 ### [Try Energy Planner — Live Demo](https://79.76.50.230/)
+[Sample PDF Report](https://github.com/user-attachments/files/36714760/Energiplanerare.v1.1.1.Energihantering.och.analys.for.fastigheter.pdf)
 
 Explore the application without installing anything or creating an account
 
