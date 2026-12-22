@@ -1,5 +1,12 @@
 # Energy Planner v1.0.0 — First stable self-hosting release
 
+## v1.1.1 — Long-term and report presentation
+
+- Renamed Monthly overview / Månatlig översikt to Long-term / Långsiktig.
+- Added annual electricity by user-defined category (including uncategorised), in the app and print report. App totals respect source visibility; the report includes all modelled sources. Appliance names and category assignments are unchanged.
+- Distinguish standby, continuous fixed-power operation, scheduled operation and heating targets in both weekly and daily schedule graphics and the PDF. Cycle durations, including midnight spillover, use exact minutes.
+- Improved PDF pagination by allowing section flow, compacting monthly tables and schedule graphics, and keeping individual cards intact. No changes to the energy calculations or database schema (15). Upgrade from v1.1.0 uses the existing installer.
+
 ## v1.1.0 — Daily overview monthly history
 
 - Added Month to date (completed hours from the first day) and Previous calendar month. Existing periods remain unchanged.

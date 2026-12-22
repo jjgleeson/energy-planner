@@ -97,6 +97,35 @@ function electricalSim(r,context,scenario=null){
 // A schedule preview uses a representative full week, ignoring seasonal flags.
 // Fractions of quarter-hours are integrated by electricalSlot.
 function electricalPreview(r,wd){const date=new Date(Date.UTC(2024,0,7+wd));return Array.from({length:96},(_,k)=>electricalSlot(r,date,(k+.5)/4,true));}
+// Presentation only: represent operating periods, continuous fixed power and idle standby
+// distinctly. Cycle durations use whole minutes (including spillover from the previous day).
+function electricalScheduleSegments(r,wd){
+ if(!electricalReady(r))return [];
+ const segments=[],append=(start,end,kind,watts)=>{
+  if(end<=start)return;
+  const energy=watts*(end-start)/60000,last=segments[segments.length-1];
+  if(last&&last.end===start&&last.kind===kind&&last.watts===watts){last.end=end;last.kwh+=energy;}
+  else segments.push({start,end,kind,watts,kwh:energy});
+ };
+ if(modelKind(r)==='fixed'){
+  for(let k=0;k<96;k++){
+   const p=electricalPeriods(r).find(p=>periodMatches(p,wd,(k+.5)/4));
+   const watts=p?num(p.watts):fixedSchedule(r).continuous?num(r.operatingWatts):0;
+   append(k*15,(k+1)*15,watts>0?(p?'scheduled':'continuous'):'off',watts);
+  }
+ }else{
+  const duration=num(r.cycleMinutes),cycleWatts=duration>0?num(r.cycleKwh)*60000/duration:0,standby=standbyPower(r);
+  const intervals=[];
+  for(const p of electricalPeriods(r))for(const day of [wd,(wd+6)%7])if(p.days.includes(day)){
+   const start=p.start*60-(day===wd?0:1440),end=start+duration;
+   if(start<1440&&end>0)intervals.push([Math.max(0,start),Math.min(1440,end)]);
+  }
+  intervals.sort((a,b)=>a[0]-b[0]);let pos=0;
+  for(const [start,end] of intervals){append(pos,start,standby?'standby':'off',standby);append(start,end,'scheduled',cycleWatts);pos=end;}
+  append(pos,1440,standby?'standby':'off',standby);
+ }
+ return segments;
+}
 const hasModel=r=>r.modelKind!=='none';
 function ready(r,ctx){
  if(isElectric(r))return r.status==='active'&&electricalReady(r);
@@ -122,5 +151,5 @@ function summarize(snapshot){
  const lowMonths=months.map((v,i)=>Math.max(0,v-highMonths[i]));
  return {months,total,high,low:Math.max(0,total-high),highMonths,lowMonths,unmet,enabledHours,missing,overlaps,appliances};
 }
-return Object.freeze({days:D,roomMembers,zoneGeometry,zoneThermal,effectiveThermal,thermalValues,periodMatches,periodAt,scheduleOff,scheduleValid,copAt,highTariffWindow,tariffDays,outTemp,step,cap,backgroundMode,backgroundSink,simSingle,summarize,ready,hasModel,modelKind,isThermal,isElectric,isWood,fixedSchedule,cycleSchedule,electricalPeriods,electricalScheduleValid,electricalReady,electricalSlot,electricalPreview,supportsStandby,standbyValid,standbyPower,thermalSlotEnergy});
+return Object.freeze({days:D,roomMembers,zoneGeometry,zoneThermal,effectiveThermal,thermalValues,periodMatches,periodAt,scheduleOff,scheduleValid,copAt,highTariffWindow,tariffDays,outTemp,step,cap,backgroundMode,backgroundSink,simSingle,summarize,ready,hasModel,modelKind,isThermal,isElectric,isWood,fixedSchedule,cycleSchedule,electricalPeriods,electricalScheduleValid,electricalReady,electricalSlot,electricalPreview,electricalScheduleSegments,supportsStandby,standbyValid,standbyPower,thermalSlotEnergy});
 });

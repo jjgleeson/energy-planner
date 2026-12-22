@@ -1,6 +1,6 @@
 # Installation and administration
 
-This guide is for Energy Planner v1.1.0 (database schema 15). Direct upgrades from supported earlier versions, including v0.5.32, preserve the existing data and schema. Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
+This guide is for Energy Planner v1.1.1 (database schema 15). Direct upgrades from supported earlier versions, including v0.5.32, preserve the existing data and schema. Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
 
 ## Requirements and layout
 

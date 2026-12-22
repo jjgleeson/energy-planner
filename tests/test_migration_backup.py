@@ -310,12 +310,30 @@ class Tests(unittest.TestCase):
                     with sqlite3.connect(db) as d:
                         self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],13)
                         self.assertEqual(list(d.iterdump()),before)
+    def test_preflight_from_v110_and_v111(self):
+        with tempfile.TemporaryDirectory() as td:
+            t=Path(td);web=t/'app';web.mkdir();private=t/'private';private.mkdir()
+            data=t/'data';data.mkdir();db=data/'energy.sqlite'
+            conf=t/'apache.conf';enabled=t/'enabled.conf';unit=t/'bridge.service';tmpfiles=t/'tmpfiles.conf'
+            conf.write_text(f'Alias /priv/energyplanner "{web}"')
+            enabled.symlink_to(conf);unit.touch();tmpfiles.touch()
+            with sqlite3.connect(db) as d:
+                self.fixture(d);d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit()
+                before=list(d.iterdump())
+            args={'WEB':web,'OLD_WEB':t/'old','PRIVATE':private,'DATA':data,'DB':db,'CONF':conf,'ENABLED':enabled,'BRIDGE_UNIT':unit,'TMPFILES':tmpfiles}
+            with patch.multiple(D,**args),patch('install_update.php_check',return_value='php'),patch.object(D,'run'):
+                for v in ('1.1.0','1.1.1'):
+                    (web/'dashboard.php').write_text('Energy Planner v'+v)
+                    self.assertEqual(preflight(ROOT,True,False)[2],web)
+                    with sqlite3.connect(db) as d:
+                        self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
+                        self.assertEqual(list(d.iterdump()),before)
     def test_backup_verify_restore_and_tamper(self):
         with tempfile.TemporaryDirectory() as td:
             t=Path(td);web=t/'app';private=t/'private';data=t/'data';conf=t/'apache.conf';unit=t/'bridge.service';tmpfiles=t/'tmpfiles.conf';lc=t/'logger-code';lconf=t/'logger-config';ld=t/'logger-data';lu=t/'logger.service';db=data/'energy.sqlite'
             for p in (web,private,private/'ops',data,lc,lconf,ld):p.mkdir(parents=True,exist_ok=True)
             for p in [*(web/n for n in B.REQUIRED),private/'bootstrap.php',private/'homewizard.php',private/'homewizard-export.php',private/'homewizard-history-schema.sql',private/'ops/hw_export.py',private/'ops/hw_bridge.py',private/'ops/copy_property_appliances.py',private/'ops/migrate_v14.py',private/'ops/hw_hourly.py',conf,unit,tmpfiles,lc/'logger.py',lu]:p.write_text('fixture')
-            (web/'dashboard.php').write_text('Energy Planner v1.1.0')
+            (web/'dashboard.php').write_text('Energy Planner v1.1.1')
             for name in ('profile.php','context-help.js','context-help.css'):(web/name).write_text('fixture '+name)
             (private/'account-profile.php').write_text('fixture profile helper')
             (web/'landing-preview.js').write_text('fixture preview')

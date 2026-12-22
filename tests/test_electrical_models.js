@@ -81,3 +81,14 @@ assert.ok(!T.ready({...offThermal,standbyWatts:-1},ctx));
 assert.equal(T.standbyPower({...offThermal,method:'wood'}),0);
 assert.equal(T.standbyPower({...microwave,modelKind:'none'}),0);
 console.log('PASS standby: exact short-cycle and overnight idle fractions, disabled months/schedules, tariff allocation, thermal idle vs heating, invalid input, unchanged defaults and model-specific fields.');
+
+// Schedule colour states are presentation-only; exact segments integrate to modelled energy.
+const quick={...washer,cycleKwh:.1,cycleMinutes:3,standbyWatts:1,cycleSchedule:{periods:[{start:18,days:[1]}]}};
+assert.deepEqual(T.electricalScheduleSegments(quick,1).map(({start,end,kind})=>[start,end,kind]),[[0,1080,'standby'],[1080,1083,'scheduled'],[1083,1440,'standby']]);
+assert.deepEqual(T.electricalScheduleSegments(variable,1).map(({start,end,kind})=>[start,end,kind]),[[0,480,'continuous'],[480,600,'scheduled'],[600,720,'continuous'],[720,780,'off'],[780,1440,'continuous']]);
+const overnight={...dryer,standbyWatts:1};
+assert.deepEqual(T.electricalScheduleSegments(overnight,2).map(({start,end,kind})=>[start,end,kind]),[[0,105,'scheduled'],[105,1440,'standby']]);
+for(const r of [quick,overnight,variable,fan,washer])for(const d of days)close(sum(T.electricalScheduleSegments(r,d).map(f=>f.kwh)),sum(T.electricalPreview(r,d)));
+assert.deepEqual(T.electricalScheduleSegments(collision,1),[]);
+assert.deepEqual(T.electricalScheduleSegments({...quick,cycleSchedule:{periods:[]}},1).map(({start,end,kind})=>[start,end,kind]),[[0,1440,'standby']]);
+console.log('PASS schedule presentation state/energy, exact short cycles, overnight, continuous overrides and invalid schedules.');

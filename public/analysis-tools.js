@@ -117,7 +117,7 @@ async function runHistorical(fitting=false){
    if(!current())return;
   }
   status(msg,fitting?tr('Testing heat-loss adjustments…','Provar värmeförlustjusteringar…'):tr('Simulating the selected months with historical weather…','Simulerar valda månader med historiskt väder…'));
-  const worker=fitWorker=new Worker('weather-calibration-worker.js?v=1.1.0');
+  const worker=fitWorker=new Worker('weather-calibration-worker.js?v=1.1.1');
   const finish=()=>{worker.terminate();fitWorker=null;weatherBusy=false;if(current()){cal.historicalRun.disabled=false;cal.run.disabled=false;cal.fitRun.disabled=!(calState?.kind==='historical'&&calState.historical?.indices.length>=3);}};
   worker.onmessage=e=>{
    if(!current()){worker.terminate();return;}

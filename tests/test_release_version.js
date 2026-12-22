@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const f=name=>fs.readFileSync(path.join(__dirname,'../public',name),'utf8');
 const sandbox={document:{nodeType:9,childNodes:[],documentElement:{dataset:{language:'en'}},getElementById:()=>null,querySelector:q=>q.includes('schedule-ui-session')?{}:null,readyState:'loading',addEventListener:()=>{}},MutationObserver:class{observe(){}},HP_TRANSLATIONS:JSON.parse(f('translations.json'))};
 sandbox.window=sandbox;sandbox.parent=sandbox;vm.createContext(sandbox);vm.runInContext(f('version.js'),sandbox);vm.runInContext(f('i18n.js'),sandbox);
-const v=sandbox.ENERGY_PLANNER_VERSION;assert.equal(v,'1.1.0');
+const v=sandbox.ENERGY_PLANNER_VERSION;assert.equal(v,'1.1.1');
 for(const lang of ['en','sv']){
  sandbox.I18n.apply(lang);
  assert.equal(sandbox.document.title,(lang==='sv'?'Energiplanerare':'Energy Planner')+' v'+v+' — '+(lang==='sv'?'Energihantering och analys för fastigheter':'Property energy management and analysis'));

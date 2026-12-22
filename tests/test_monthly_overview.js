@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const read=f=>fs.readFileSync(path.join(__dirname,'../public',f),'utf8');
 const php=read('dashboard.php'), workspace=read('workspace.js');
 const slice=(from,to)=>php.slice(php.indexOf(from),php.indexOf(to,php.indexOf(from)));
-const ids=['monthlyShowTotal','monthlyShowInactive','monthlySortColumn','monthlySortDirection','chart','chartLegend','annualShare','table','metrics'];
+const ids=['monthlyShowTotal','monthlyShowInactive','monthlySortColumn','monthlySortDirection','chart','chartLegend','annualShare','categoryShare','table','metrics'];
 const els=Object.fromEntries(ids.map(id=>[id,{checked:false,innerHTML:'',value:'',listeners:{},addEventListener(k,f){this.listeners[k]=f;},querySelector(){return {focus(){}};}}]));
 els.monthlyShowTotal.checked=/<input[^>]*id="monthlyShowTotal"[^>]*\bchecked\b/.test(php);
 const data=[
@@ -26,8 +26,10 @@ vm.runInContext(slice('function renderAnnualShare(){','function scheduleLink('),
 vm.runInContext(slice('let monthlySort=','function renderTable(){'),s);
 vm.runInContext(php.split('\n').find(l=>l.startsWith("$('chartLegend').addEventListener('click'")),s);
 const run=code=>vm.runInContext(code,s);
+s.EnergyCategories={idFor:r=>r===data[0]||r===data[1]?'custom':'',labelFor:r=>r===data[0]||r===data[1]?'Custom purpose':''};
 const original=JSON.stringify(data), rows=()=>Array.from(els.table.innerHTML.matchAll(/data-monthly-appliance="(\d+)"/g),m=>Number(m[1]));
 run('renderChart();renderAnnualShare();renderMonthlyConsumption()');
+assert.ok(els.categoryShare.innerHTML.includes('Custom purpose')&&els.categoryShare.innerHTML.includes('144.5 kWh'));
 assert.deepEqual(rows(),[0,2,1,7,5]);assert.ok(els.table.innerHTML.includes('aria-sort="descending"'));assert.equal(els.monthlySortColumn.value,'13');
 assert.ok(els.monthlyShowTotal.checked);
 assert.ok(els.chart.innerHTML.includes('monthly-total-area'));
@@ -47,7 +49,7 @@ assert.ok(axisMax>=22.06);
 assert.ok(Math.abs((255-points[1][1])/(255-15)*axisMax-22.06)<1e-8);
 const metrics=()=>Array.from(els.metrics.innerHTML.matchAll(/<b>([^<]+)<\/b>/g),m=>m[1]);
 const fullArea=area();assert.deepEqual(metrics(),['264.7 kWh','22.1 kWh','132.4 kWh','132.4 kWh']);
-els.chartLegend.listeners.click({target:{closest:()=>({dataset:{toggleSource:'0'}})}});assert.notEqual(area(),fullArea);
+els.chartLegend.listeners.click({target:{closest:()=>({dataset:{toggleSource:'0'}})}});assert.notEqual(area(),fullArea);assert.ok(els.categoryShare.innerHTML.includes('24 kWh'));
 assert.deepEqual(metrics(),['144.2 kWh','12 kWh','72.1 kWh','72.1 kWh']);
 assert.notEqual(tableTotal(),firstTotal);
 assert.ok(tableTotal().includes('12')&&tableTotal().includes('144.2'));
@@ -86,3 +88,13 @@ els.monthlyShowInactive.checked=true;run('monthlySort={column:13,direction:-1};r
 assert.deepEqual(rows(),[2,0,1,4,7,3,5]);
 assert.equal(els.monthlySortColumn.value,'13');
 console.log('PASS monthly overview: exact sum, axis, hidden legends, inactive filter, sorting, selected chart totals and metrics, shared pie, grey rows, selected table totals and configuration isolation.');
+const grouped=run(`annualCategoryItems([
+ {r:{name:'same',status:'active',category:'a'},a:[10,20]},
+ {r:{name:'same',status:'active',category:'a'},a:[1,2]},
+ {r:{name:'same',status:'active',category:'b'},a:[4]},
+ {r:{name:'same',status:'active'},a:[5]},
+ {r:{name:'ignored',status:'inactive',category:'a'},a:[100]},
+ {r:{name:'ignored',status:'active',category:'b'},a:[100],hidden:true}
+],{idFor:r=>r.category,labelFor:r=>r.category?'Same label':''})`);
+assert.deepEqual(JSON.parse(JSON.stringify(grouped.map(x=>[x.id,x.kwh]))),[['a',33],['',5],['b',4]]);
+console.log('PASS category ID grouping, uncategorised, duplicate labels, hidden/inactive sources.');

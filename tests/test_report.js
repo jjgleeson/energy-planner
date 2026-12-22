@@ -21,13 +21,18 @@ Object.assign(context,{
  tariffResults:new Map([[A,{high:60}],[U,{high:0}]]),sourceColour:()=> '#123456',
  M:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],sum:v=>v.reduce((a,b)=>a+b,0),
  $:()=>({querySelectorAll:()=>[],selectedOptions:[]}),
- EnergyThermal:{hasModel:r=>r.model,isElectric:()=>false},statusLabel:s=>s,monthlyChartSVG:()=>'<svg></svg>',
+ EnergyThermal:{hasModel:r=>r.model,isElectric:()=>false,standbyPower:r=>r.standbyWatts||0},statusLabel:s=>s,monthlyChartSVG:()=>'<svg></svg>',
  scheduleValid:()=>false,thermalValues:()=>({loss:10,mass:1}),backgroundMode:()=> 'fixed',diagnostics:new Map(),
  roomCatalogue:[{id:'room',name:'Kök'}],zoneGeometry:()=>({area:20,volume:50}),
  weather:{temps:Array(12).fill(10),diurnal:Array(12).fill(2),daily:1},tariff:{year:2026,start:'06',end:'22',weekdays:[],months:[]},
- window:{ENERGY_PLANNER_VERSION:'1.1.0'},
+ window:{ENERGY_PLANNER_VERSION:'1.1.1'},
+ fmt:v=>String(v),pct:v=>v+'%',EnergyCategories:{idFor:r=>r===A?'custom':'',labelFor:r=>r===A?'User <category>':''},
 });
 vm.createContext(context);
+const dashboard=fs.readFileSync(path.join(__dirname,'../public/dashboard.php'),'utf8');
+vm.runInContext(dashboard.slice(dashboard.indexOf('function annualCategoryItems('),dashboard.indexOf('function renderCategoryShare(')),context);
+vm.runInContext(dashboard.slice(dashboard.indexOf('function scheduleStateColour('),dashboard.indexOf('function electricGraphic(')),context);
+
 vm.runInContext(src.slice(src.indexOf('const E='),src.indexOf('const dialog='))+'\n;globalThis.testReport={mainsPhaseRows, mainsHTML, reportHTML, loadReportRegister};',context);
 const {mainsPhaseRows,mainsHTML,reportHTML,loadReportRegister}=context.testReport;
 const same=(a,b)=>assert.deepEqual(JSON.parse(JSON.stringify(a)),b);
@@ -44,6 +49,7 @@ assert.ok(stoveReport.includes('Tiled stove')&&stoveReport.includes('>None<'));
 assert.ok(!stoveReport.includes('Appliances with unassigned phase: 1'));
 const before=JSON.stringify(context.data),raw=reportHTML({rows,dirty:true}),html=localise(raw,'en');
 assert.ok(html.includes('Appliance model details:')&&html.includes('Exact model &lt;script&gt;')&&html.includes('href="https://example.com/manual"'));
+assert.ok(html.includes('Modelled annual consumption by category')&&html.includes('User &lt;category&gt;')&&html.includes('120 kWh · 100%'));
 const month=html.split('<table class="wide monthly">')[1].split('</table>')[0];
 for(const r of [A,D,U])assert.ok(month.includes(r.name),r.name);
 for(const r of [B,C,E])assert.ok(!month.includes(r.name),r.name);
@@ -71,6 +77,20 @@ assert.ok(localise(mainsHTML({rows:null,reason:'unavailable'}),'en').includes('u
 assert.ok(!mainsHTML({rows:null,reason:'unavailable'}).includes('mains-summary'));
 assert.ok(localise(mainsHTML({rows:[]}),'en').includes('No saved appliances'));
 assert.ok(localise(reportHTML({rows:null}),'en').includes('Active current name'));
+// Production electrical preview logic is shared by the report and the app.
+const T=require('../public/thermal-engine');
+const short={...A,name:'Microwave',modelKind:'cycle',cycleKwh:.1,cycleMinutes:3,standbyWatts:1,cycleSchedule:{periods:[{start:18,days:[1]}]}};
+const fixedAppliance={...A,name:'Projector',modelKind:'fixed',operatingWatts:2,fixedSchedule:{continuous:true,periods:[{start:16,end:20,watts:83,days:[1]}]}};
+const oldData=context.data,oldEngine=context.EnergyThermal,oldCalc=context.calc,oldResults=context.tariffResults,oldValid=context.scheduleValid;
+Object.assign(context,{data:[short,fixedAppliance],EnergyThermal:T,calc:()=>Array(12).fill(10),tariffResults:new Map([[short,{high:20}],[fixedAppliance,{high:30}]]),scheduleValid:T.electricalReady,electricSummary:()=>'',energyModelLabel:r=>r.modelKind,clock:h=>String(Math.floor(h))+':'+String(Math.round((h%1)*60)).padStart(2,'0')});
+const scheduleReport=localise(reportHTML({rows:[]}),'en');
+assert.match(scheduleReport,/data-schedule-state="standby"[^>]+fill="#b6c8db"/);
+assert.match(scheduleReport,/data-schedule-state="scheduled"[^>]+fill="#287fc4"/);
+assert.match(scheduleReport,/data-schedule-state="continuous"[^>]+fill="#197e8c"/);
+assert.match(scheduleReport,/18:00–18:03/);
+assert.match(scheduleReport,/\.new-page\{break-before:auto\}/);
+assert.match(scheduleReport,/class="report-section new-page monthly-section"/);
+Object.assign(context,{data:oldData,EnergyThermal:oldEngine,calc:oldCalc,tariffResults:oldResults,scheduleValid:oldValid});
 (async()=>{
  const scope={property_id:42,configuration_id:5,ready:true,dirty:true};
  let got;context.fetch=async(url,opts)=>{got={url,opts};return {ok:true,json:async()=>({rows})};};

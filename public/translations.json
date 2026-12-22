@@ -104,8 +104,8 @@
     "sv": "Lördag"
   },
   "s_d4b1ea5708dd": {
-    "en": "Monthly overview",
-    "sv": "Månatlig översikt"
+    "en": "Long-term",
+    "sv": "Långsiktig"
   },
   "s_55ad26d9d89f": {
     "en": "Daily overview",
@@ -1456,8 +1456,8 @@
     "sv": "Driftscheman"
   },
   "s_a57e1b5fe816": {
-    "en": "Active appliances only · background and scheduled targets, Monday–Sunday.",
-    "sv": "Endast aktiva apparater · grundvärme och schemalagda börvärden, måndag–söndag."
+    "en": "Active appliances only · heating targets and electrical operation, Monday–Sunday.",
+    "sv": "Endast aktiva apparater · börvärden och eldrift, måndag–söndag."
   },
   "s_7b27ca8cdc75": {
     "en": "Background:",
@@ -1476,8 +1476,8 @@
     "sv": "Inga aktiva apparater."
   },
   "s_8049c6b6deb9": {
-    "en": "Colours indicate enabled heating targets, not continuous power draw. Overnight periods repeat on their starting day. Targets are modelled in 15-minute steps.",
-    "sv": "Färgerna visar aktiverade börvärden, inte kontinuerligt effektuttag. Perioder över midnatt upprepas på startdagen. Börvärden modelleras i steg om 15 minuter."
+    "en": "Heating colours show enabled targets, not continuous power draw. Electrical colours distinguish scheduled operation, continuous operation and standby. Standby is shown outside enabled thermal targets; actual thermostat cycling is not shown. Overnight periods repeat on their starting day. Heating targets use 15-minute steps.",
+    "sv": "Värmefärger visar aktiverade börvärden, inte kontinuerligt effektuttag. Elfärger skiljer schemalagd drift, kontinuerlig drift och standby. Standby visas utanför aktiverade börvärden; faktisk termostatstyrning visas inte. Perioder över midnatt upprepas på startdagen. Börvärden modelleras i steg om 15 minuter."
   },
   "s_ea7d2b4feda7": {
     "en": "Appliance register",
@@ -1996,8 +1996,8 @@
     "sv": "Sparade konfigurationer"
   },
   "s_71376811a909": {
-    "en": "Scheduled heating",
-    "sv": "Schemalagd värme"
+    "en": "Scheduled heating / operation",
+    "sv": "Schemalagd värme / drift"
   },
   "s_5502504a55e6": {
     "en": "Share of modelled annual electricity consumption (shown appliances)",
@@ -2420,8 +2420,8 @@
     "sv": "Dra på tom yta för att lägga till; dra ett block för att flytta det; dra handtagen för att ändra längd; klicka för att redigera temperatur och veckodagar. Välj en enskild dag för att redigera scheman."
   },
   "s_49310cfa6f3b": {
-    "en": "In the single-day view, period labels show mean modelled kWh for the displayed weekday across this appliance’s active months, and its share of that appliance’s mean daily consumption. Labels are shortened to fit inside each bar; hover over a bar for full details. A dash indicates no modelled consumption data or an undefined percentage. Timeline shows enabled heating targets, not continuous electricity draw. Background heating is independent of alternate-target periods. An overnight period repeats on its starting weekday. Combined week shows seven daily lanes; select a weekday to edit.",
-    "sv": "I endagsvyn visar periodetiketterna modellerad genomsnittlig kWh för den visade veckodagen under apparatens aktiva månader samt andelen av dess genomsnittliga dygnsförbrukning. Etiketterna förkortas för att rymmas i stapeln; håll muspekaren över en stapel för detaljer. Ett streck betyder att modellerade förbrukningsdata saknas eller att andelen är odefinierad. Tidslinjen visar aktiverade börvärden, inte kontinuerligt effektuttag. Grundvärme är oberoende av perioder med alternativa börvärden. En period över midnatt upprepas på startdagen. Hela veckan visar sju dygnsrader; välj en veckodag för att redigera."
+    "en": "In the single-day view, period labels show mean modelled kWh for the displayed weekday across this appliance’s active months, and its share of that appliance’s mean daily consumption. Labels are shortened to fit inside each bar; hover over a bar for full details. A dash indicates no modelled consumption data or an undefined percentage. Timeline shows enabled heating targets, not continuous electricity draw. Background heating is independent of alternate-target periods. An overnight period repeats on its starting weekday. Combined week shows seven daily lanes; select a weekday to edit. Electrical colours distinguish scheduled operation, continuous operation and standby; for thermal appliances, standby is shown outside enabled targets, not during thermostat cycling.",
+    "sv": "I endagsvyn visar periodetiketterna modellerad genomsnittlig kWh för den visade veckodagen under apparatens aktiva månader samt andelen av dess genomsnittliga dygnsförbrukning. Etiketterna förkortas för att rymmas i stapeln; håll muspekaren över en stapel för detaljer. Ett streck betyder att modellerade förbrukningsdata saknas eller att andelen är odefinierad. Tidslinjen visar aktiverade börvärden, inte kontinuerligt effektuttag. Grundvärme är oberoende av perioder med alternativa börvärden. En period över midnatt upprepas på startdagen. Hela veckan visar sju dygnsrader; välj en veckodag för att redigera. Elfärgerna skiljer schemalagd drift, kontinuerlig drift och standby; för termiska apparater visas standby utanför aktiverade börvärden, inte under termostatstyrning."
   },
   "s_22aa8077d6cf": {
     "en": "kWh throughout. High tariff share is calculated from simulated 15-minute electricity consumption using the editable shared tariff parameters and 2027 calendar. Appliances with zero consumption have no high tariff percentage. Calendar uses local clock time; daylight-saving transition days are approximated as 24 hours. Inactive, unknown and unused appliances are excluded from totals. Forecasts are provisional; the model excludes unknown heating and does not explicitly simulate heat from non-electric appliances, defrost or room-to-room heat exchange.",
@@ -4226,5 +4226,25 @@
   "s_8081873afa62": {
     "en": "Hourly consumption: modelled vs HomeWizard",
     "sv": "Timförbrukning: modellerad mot HomeWizard"
+  },
+  "s_a71000000001": {
+    "en": "Modelled annual consumption by category",
+    "sv": "Modellerad årsförbrukning per kategori"
+  },
+  "s_a71000000002": {
+    "en": "Uncategorised",
+    "sv": "Okategoriserad"
+  },
+  "s_a71000000004": {
+    "en": "Scheduled operation",
+    "sv": "Schemalagd drift"
+  },
+  "s_a71000000005": {
+    "en": "Continuous operation",
+    "sv": "Kontinuerlig drift"
+  },
+  "s_a71000000006": {
+    "en": "Standby",
+    "sv": "Standby"
   }
 }
