@@ -64,7 +64,7 @@ def maintenance():
         MAINT.unlink(missing_ok=True)
         run('apache2ctl','configtest')
         if apache_running:run('systemctl','reload','apache2')
-def check_db(src,versions=(7,8,9,10,11,12,13,14)):
+def check_db(src,versions=(7,8,9,10,11,12,13,14,15)):
     with contextlib.closing(sqlite3.connect(src.resolve().as_uri()+'?mode=ro',uri=True,timeout=30)) as d:
         if d.execute('PRAGMA integrity_check').fetchall()!=[('ok',)]:raise RuntimeError('Database integrity check failed.')
         if d.execute('PRAGMA user_version').fetchone()[0] not in versions:raise RuntimeError('Unexpected database schema.')

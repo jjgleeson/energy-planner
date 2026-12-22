@@ -58,12 +58,21 @@ function remote_ingest(PDO $d,string $token,array $x,?int $now=null): array {
         if($dev['last_seen']!==null&&$now-(int)$dev['last_seen']<2)fail('Wait before sending another batch.',429);
         foreach($rows as $r)if($r[1]<(int)$dev['created_at']-30)fail('Sample predates connector pairing.');
         $stmt=$d->prepare('INSERT OR IGNORE INTO remote_samples(device_id,slot,t,'.implode(',',REMOTE_FIELDS).') VALUES('.implode(',',array_fill(0,3+count(REMOTE_FIELDS),'?')).')');
-        foreach($rows as $r)$stmt->execute([$dev['id'],...$r]);
+        $hourly=$d->prepare('INSERT INTO remote_hourly(device_id,hour_start,last_t,last_kwh,min_kwh,max_kwh) VALUES(?,?,?,?,?,?)
+            ON CONFLICT(device_id,hour_start) DO UPDATE SET
+            last_kwh=CASE WHEN excluded.last_t>last_t THEN excluded.last_kwh ELSE last_kwh END,
+            last_t=MAX(last_t,excluded.last_t),min_kwh=MIN(min_kwh,excluded.min_kwh),max_kwh=MAX(max_kwh,excluded.max_kwh)');
+        foreach($rows as $r){
+            $stmt->execute([$dev['id'],...$r]);
+            $v=$r[2+array_search('energy_import_kwh',REMOTE_FIELDS,true)];
+            if($stmt->rowCount()&&$v!==null)$hourly->execute([$dev['id'],intdiv($r[1],3600)*3600,$r[1],$v,$v,$v]);
+        }
         query($d,'UPDATE remote_devices SET last_seen=? WHERE id=?',[$now,$dev['id']]);
         // Global bounded cleanup at most hourly. Every read also enforces retention.
         $last=(int)query($d,'SELECT last_run FROM remote_maintenance WHERE id=1')->fetchColumn();
         if($now-$last>=3600){
             query($d,'DELETE FROM remote_samples WHERE (device_id,slot) IN (SELECT device_id,slot FROM remote_samples WHERE slot<? ORDER BY slot LIMIT 50000)',[intdiv($now-REMOTE_RETENTION,10)]);
+            query($d,'DELETE FROM remote_hourly WHERE hour_start<?',[$now-HOURLY_RETENTION]);
             query($d,'INSERT INTO remote_maintenance(id,last_run) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET last_run=excluded.last_run',[$now]);
         }
         return ['accepted'=>count($rows)];

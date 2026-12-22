@@ -20,9 +20,9 @@ class AccountDeletion(unittest.TestCase):
             match=re.search(r"->exec\((['\"])("+re.escape(start)+r".*?)\1\);",raw,re.S)
             self.assertIsNotNone(match,start)
             self.db.executescript(match.group(2))
-        for name in ['homewizard-schema.sql','homewizard-history-schema.sql']+['schema-v'+str(v)+'.sql' for v in range(10,15)]:
+        for name in ['homewizard-schema.sql','homewizard-history-schema.sql']+['schema-v'+str(v)+'.sql' for v in range(10,16)]:
             self.db.executescript((PRIVATE/name).read_text())
-        self.assertEqual(self.db.execute('PRAGMA user_version').fetchone()[0],14)
+        self.assertEqual(self.db.execute('PRAGMA user_version').fetchone()[0],15)
         # Seed every user/property-owned table. Use the same input fixture as
         # the PHP regression. Populate any new owned table explicitly.
         for u in (1,2):
@@ -45,9 +45,11 @@ class AccountDeletion(unittest.TestCase):
             self.db.execute('INSERT INTO remember_tokens(token_hash,user_id,auth_version,expires) VALUES(?,?,?,?)',(str(u)*64,u,1,1))
             self.db.execute('INSERT INTO remote_devices(id,property_id,name,token_hash,created_at,revoked_at) VALUES(?,?,?,?,?,?)',(f'remote{u}',u,'Meter',str(u)*63+'a',1,2))
             self.db.execute('INSERT INTO remote_samples(device_id,slot,t,power_w) VALUES(?,?,?,?)',(f'remote{u}',1,10,123))
+            self.db.execute('INSERT INTO remote_hourly VALUES(?,?,?,?,?,?)',(f'remote{u}',0,10,123,123,123))
         self.db.execute("INSERT INTO properties(id,user_id,name) VALUES(3,1,'Another home')")
         self.db.execute("INSERT INTO remote_devices(id,property_id,name,token_hash,created_at) VALUES('remote3',3,'Active meter','active_hash',1)")
         self.db.execute("INSERT INTO remote_samples(device_id,slot,t,power_w) VALUES('remote3',1,10,123)")
+        self.db.execute("INSERT INTO remote_hourly VALUES('remote3',0,10,123,123,123)")
         self.db.commit()
 
     def test_rollback_on_error(self):

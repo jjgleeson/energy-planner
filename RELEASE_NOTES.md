@@ -1,5 +1,15 @@
 # Energy Planner v1.0.0 — First stable self-hosting release
 
+## v1.1.0 — Daily overview monthly history
+
+- Added Month to date (completed hours from the first day) and Previous calendar month. Existing periods remain unchanged.
+- True Stockholm calendar boundaries and distinct UTC timestamps for 23/25-hour daylight-saving days; 745-hour model limit; bounded price-request concurrency and longer caching of validated historical days.
+- Optional HomeWizard hourly whole-property import comparison with the full modelled appliance total on the same kWh axis; comparison mode hides temperature, prices and individual cost bars; matching orange and purple daily energy/cost annotations use the modelled total and measured import respectively. The normal view is restored when the checkbox is disabled. Missing or partial boundary data remain unavailable; counter differences can differ slightly from exact on-the-hour readings.
+- Local bridge automatically backfills available logger data for the current/previous month and retains completed hourly summaries, also supporting lazy historical backfill. Remote connector schema 15 automatically backfills existing raw records and retains hourly counter summaries for 400 days, without extending raw-data retention.
+- Monthly chart label density adapts; the collapsed hourly table is built only when opened. Historical completed periods do not automatically refetch successful weather/price data.
+- Upgrade from v1.0.0 uses the existing automated backup, schema migration and recovery workflow; deployment and regression checks include new history tests.
+
+
 - Consolidates the v0.5.32 functional baseline, bilingual documentation, PolyForm Noncommercial license, and automated English/Swedish regression tests.
 - Adds protected recovery and deletion journaling, configurable storage quotas, opt-in revision pruning, scheduled maintenance and bounded external API access.
 - Simplifies the repository and installer entry point to `install.sh`. Uses the same database schema (14) and unchanged energy model calculations.

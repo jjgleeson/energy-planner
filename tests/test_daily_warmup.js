@@ -69,3 +69,8 @@ assert.ok(Math.abs(withStandby.hours.reduce((s,h)=>s+h.total,0)-(.1+(24-5/60)/10
 sandbox.data=[{...heater,months:Array(12).fill(false),standbyWatts:10}];
 assert.ok(Math.abs(estimate(null,[{...rows[0],temp:null}]).hours[0].total-.01)<1e-10);
 console.log('PASS daily standby with missing weather, empty cycle schedule and seasonal thermal idle.');
+const monthRows=Array.from({length:745},(_,i)=>({day:new Date(Date.UTC(2025,0,1+Math.floor(i/24))).toISOString().slice(0,10),hour:i%24,temp:0}));
+sandbox.data=[heater,fan];const monthResult=estimate(null,monthRows);
+assert.equal(monthResult.hours.length,745);assert.equal(estimate(null,[...monthRows,monthRows[0]]).hours.length,0);
+assert.ok(monthResult.hours.every(x=>Number.isFinite(x.total)));
+console.log('PASS 745-hour bounded thermal simulation.');

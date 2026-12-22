@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repair Energy Planner schema 11/12/13/14. Dry run by default; only the named property's appliance rows are replaced."""
+"""Repair Energy Planner schema 11/12/13/14/15. Dry run by default; only the named property's appliance rows are replaced."""
 import argparse, contextlib, datetime, json, os, re, sqlite3, sys
 from pathlib import Path
 DEFAULT_DB = Path('/var/lib/energy-planner/energy.sqlite')
@@ -112,7 +112,7 @@ def main():
     try:
         with contextlib.closing(sqlite3.connect(db.as_uri()+'?mode='+mode,uri=True,timeout=30)) as d:
             d.execute('PRAGMA foreign_keys=ON');version=d.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (11,12,13,14):raise ValueError(f'Expected database schema 11, 12, 13 or 14, got {version}.')
+            if version not in (11,12,13,14,15):raise ValueError(f'Expected database schema 11, 12, 13, 14 or 15, got {version}.')
             d.execute('BEGIN IMMEDIATE' if a.apply else 'BEGIN')
             try:
                 pid,uid,source,changes,unmatched=plan(d,a.property,a.source,a.property_id,a.match_exact_name_room)

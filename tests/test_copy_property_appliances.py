@@ -52,7 +52,7 @@ class Tests(unittest.TestCase):
                 snap=json.loads(d.execute("SELECT snapshot FROM configurations WHERE name='Alternate'").fetchone()[0])
                 self.assertEqual(snap['data'][0]['monitorId'],'a'*32);self.assertEqual(snap['data'][0]['scheduleBackground']['temp'],22)
                 d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit()
-                self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],14)
+                self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
     def test_cli_backup_and_dry_run(self):
         with tempfile.TemporaryDirectory() as td, contextlib.closing(self.fixture()) as src:
             path=Path(td)/'energy.sqlite';backup=Path(td)/'backup'

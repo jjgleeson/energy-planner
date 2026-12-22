@@ -29,7 +29,7 @@ class Tests(unittest.TestCase):
      self.assertEqual(configs[2]['data'][0]['monitorId'],'c'*32)
      result=json.loads(d.execute('SELECT items FROM hw_register WHERE property_id=1').fetchone()[0]);self.assertEqual(result[0]['source'],'planner');self.assertEqual(result[0]['phase'],'L3');self.assertNotIn('category',result[0]);self.assertEqual(json.loads(d.execute('SELECT assignments FROM appliance_category_state WHERE property_id=1').fetchone()[0]),{a['id']:'kitchen',b['id']:'heating'})
      self.assertEqual(d.execute('PRAGMA foreign_key_check').fetchall(),[])
-     self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],14)
+     self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
  def test_migration_refuses_overflow(self):
     with self.db() as d:
      a={'id':'a'*32,'source':'extra','name':'Dishwasher','roomId':'','phase':'L3','category':'Kitchen'}

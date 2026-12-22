@@ -8,7 +8,7 @@ PUB=ROOT/'public'
 def render_php(text,lang):
     text=re.sub(r'^<\?php.*?\?>','',text,count=1,flags=re.S)
     text=re.sub(r'<\?php if\(demo_active\(\)\):\?>.*?<\?php endif;\?>','',text,flags=re.S)
-    values={'e(hp_release_version())':'1.0.0','planner_client_defaults_json()':json.dumps({**json.loads((ROOT/'private/defaults.json').read_text()),'property':{**json.loads((ROOT/'private/defaults.json').read_text())['property'],'tariff':{**json.loads((ROOT/'private/defaults.json').read_text())['property']['tariff'],'year':2026}}},ensure_ascii=False),"$language==='sv'?'sv':'en-GB'":'sv' if lang=='sv' else 'en-GB',"$language==='sv'?'Energiplanerare':'Energy Planner'":'Energiplanerare' if lang=='sv' else 'Energy Planner','e($language)':lang,"e($_SESSION['schedule_ui_nonce'])":'synthetic-session','e(csrf())':'synthetic-csrf',"e((string)$_SESSION['email'])":'demo@example.test'}
+    values={'e(hp_release_version())':'1.1.0','planner_client_defaults_json()':json.dumps({**json.loads((ROOT/'private/defaults.json').read_text()),'property':{**json.loads((ROOT/'private/defaults.json').read_text())['property'],'tariff':{**json.loads((ROOT/'private/defaults.json').read_text())['property']['tariff'],'year':2026}}},ensure_ascii=False),"$language==='sv'?'sv':'en-GB'":'sv' if lang=='sv' else 'en-GB',"$language==='sv'?'Energiplanerare':'Energy Planner'":'Energiplanerare' if lang=='sv' else 'Energy Planner','e($language)':lang,"e($_SESSION['schedule_ui_nonce'])":'synthetic-session','e(csrf())':'synthetic-csrf',"e((string)$_SESSION['email'])":'demo@example.test'}
     text=re.sub(r'<\?=(.*?)\?>',lambda m:values.get(m.group(1).strip(),''),text,flags=re.S)
     return re.sub(r'<\?php.*?\?>','',text,flags=re.S)
 def exercise(browser,lang):
@@ -67,13 +67,16 @@ def exercise(browser,lang):
     page.route('**/*',serve)
     page.goto('https://127.0.0.1/priv/energyplanner/dashboard.php')
     page.wait_for_function("window.EnergyHomeWizardScope?.().ready",timeout=15000)
-    assert page.title()==('Energiplanerare' if lang=='sv' else 'Energy Planner')+' v1.0.0 — '+('Energihantering och analys för fastigheter' if lang=='sv' else 'Property energy management and analysis'),page.title()
+    assert page.title()==('Energiplanerare' if lang=='sv' else 'Energy Planner')+' v1.1.0 — '+('Energihantering och analys för fastigheter' if lang=='sv' else 'Property energy management and analysis'),page.title()
     assert not re.search(r'v0\.5\.1(?![0-9])',page.locator('body').inner_text())
     assert page.locator('[data-view-target="daily"]').get_attribute('aria-current')=='page'
     # Initial open sections: actual disclosure state and content visibility.
     frame=page.frame_locator('#dailyFrame')
     frame.locator('#hourlyTemperaturePanel .ep-section-toggle[aria-expanded=true]').wait_for()
     assert frame.locator('#chart').is_visible()
+    assert frame.locator('#range option').evaluate_all('(xs)=>xs.map(x=>x.value)')==['future','past','all','mtd','previous_month']
+    assert not frame.locator('#showHwHourly').is_checked()
+    assert not frame.locator('#hwHourlyLegend').is_visible()
     daily_help=frame.locator('a[data-doc-link="daily-period"]').first
     assert daily_help.inner_text()=='?'
     assert daily_help.get_attribute('href').endswith('#'+lang+'-daily-period')
@@ -251,6 +254,25 @@ def exercise(browser,lang):
     page.locator('#scheduleDay').select_option('-1')
     frame.locator('#range').select_option('future')
     assert page.locator('#scheduleDay').input_value()=='-1'
+    frame.locator('#range').select_option('previous_month')
+    assert page.locator('#scheduleDay').input_value()=='-1'
+    frame.locator('#range').select_option('mtd')
+    assert page.locator('#scheduleDay').input_value()=='-1'
+    frame.locator('#range').select_option('future')
+    frame.locator('#showHwHourly').check()
+    assert frame.locator('#hwHourlyLegend').is_visible()
+    assert not frame.locator('#sourceLegend').is_visible()
+    assert not frame.locator('#applianceCostLegend').is_visible()
+    assert not frame.locator('#tempLegend').is_visible()
+    assert not frame.locator('#totalPriceLegend').is_visible()
+    assert not frame.locator('#spotPriceLegend').is_visible()
+    assert not frame.locator('#metrics').is_visible()
+    assert ('Modellerad totalförbrukning för apparater' if lang=='sv' else 'Modelled appliances total') in frame.locator('#hwHourlyLegend').inner_text()
+    frame.locator('#showHwHourly').uncheck()
+    assert not frame.locator('#hwHourlyLegend').is_visible()
+    assert frame.locator('#applianceCostLegend').is_visible()
+    assert frame.locator('#tempLegend').is_visible()
+    assert frame.locator('#spotPriceLegend').is_visible()
     assert schedule.locator('.week-track').count()==1
     page.locator('#scheduleDay').select_option('1')
     assert schedule.locator('.edit-track').count()==1

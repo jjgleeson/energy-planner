@@ -149,7 +149,7 @@ def make_export(directory,out,start,end,seconds,since,progress=lambda a,b:None):
 # authenticated, checked CSRF/property/meter, and computed authorization scope.
 class Server:
     def __init__(self,path=SOCKET,directory=DATA,meter_identity=identity):
-        self.path=path;self.directory=directory;self.meter_identity=meter_identity;self.jobs={};self.lock=threading.Lock();self.summaries={};self.summary_running=False
+        self.path=path;self.directory=directory;self.meter_identity=meter_identity;self.jobs={};self.lock=threading.Lock();self.summaries={};self.summary_running=False;self.hourly_running=False;self.hourly_results={}
     def expire(self):
         for k,j in list(self.jobs.items()):
             if j['state']!='running' and time.time()-j['updated']>1800 and not j.get('downloading'):
@@ -178,6 +178,33 @@ class Server:
         with self.lock:
             self.summaries[k]=(time.time(),result)
             self.summary_running=False
+    def run_hourly(self,k,x):
+        try:
+            from hw_hourly import read_hourly
+            result=read_hourly(self.directory,x['meter'],x['start'],x['end'],x['since'])
+            if self.meter_identity()!=x['meter']:raise ValueError('Meter identity changed.')
+        except Exception as e:
+            print('Hourly history unavailable:',type(e).__name__,flush=True)
+            result={'state':'unavailable','hours':[]}
+        with self.lock:
+            self.hourly_results[k]=(time.time(),result)
+            self.hourly_running=False
+    def warm_hourly(self,backfill=False):
+        # Automatically retain today's and the preceding day's completed hours.
+        # Older available days are backfilled once on demand.
+        from hw_hourly import cached_rows
+        meter=self.meter_identity()
+        if not meter:return
+        now=time.time();today=dt.datetime.now(TZ).date()
+        with self.lock:
+            if self.hourly_running:return
+            self.hourly_running=True
+        try:
+            first=(today.replace(day=1)-dt.timedelta(days=1)).replace(day=1)-dt.timedelta(days=1) if backfill else today-dt.timedelta(days=1)
+            cached_rows(self.directory,meter,first,today,int(now//3600)*3600)
+        except Exception as e:print('Hourly cache warmup:',type(e).__name__,flush=True)
+        finally:
+            with self.lock:self.hourly_running=False
     def handle(self,conn):
         def send(x):conn.sendall((json.dumps(x,separators=(',',':'))+'\n').encode())
         try:
@@ -186,6 +213,17 @@ class Server:
             if not isinstance(x,dict) or not re.fullmatch('[a-f0-9]{64}',x.get('scope','')) or x.get('meter')!=self.meter_identity() or not x['meter']:raise ValueError('Meter not available.')
             with self.lock:
                 self.expire();action=x.get('action')
+                if action=='hourly':
+                    ranges(x['start'],x['end'],3600,x['since'])
+                    k=(x['scope'],x['meter'],x['since'],x['start'],x['end'],int(time.time()//3600))
+                    hit=self.hourly_results.get(k)
+                    if hit and time.time()-hit[0]<(300 if hit[1]['state']=='ready' else 15):
+                        send(hit[1]);return
+                    if not self.hourly_running:
+                        self.hourly_running=True
+                        if len(self.hourly_results)>=16:self.hourly_results.pop(min(self.hourly_results,key=lambda key:self.hourly_results[key][0]))
+                        threading.Thread(target=self.run_hourly,args=(k,x),daemon=True).start()
+                    send({'state':'pending','hours':[]});return
                 if action=='summary':
                     since=x.get('since')
                     if type(since) is not int or since<0:raise ValueError('Invalid history authorization.')

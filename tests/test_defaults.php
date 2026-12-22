@@ -4,7 +4,7 @@ $dir=sys_get_temp_dir().'/ep-defaults-'.bin2hex(random_bytes(8));mkdir($dir,0700
 register_shutdown_function(function()use($dir){foreach(glob($dir.'/*') as $p)unlink($p);rmdir($dir);});
 require dirname(__DIR__).'/private/bootstrap.php';
 function ck(bool $b,string $label): void {if(!$b)throw new RuntimeException($label);}
-$d=db();ck($d->query('PRAGMA user_version')->fetchColumn()==14,'schema unchanged');
+$d=db();ck($d->query('PRAGMA user_version')->fetchColumn()==15,'schema 15');
 query($d,"INSERT INTO users(id,email,password_hash) VALUES(1,'one@example.test','fixture')");
 query($d,"INSERT INTO properties(id,user_id,name) VALUES(1,1,'New'),(2,1,'Existing'),(3,1,'Legacy')");
 $p=energy_settings(new_property_settings());ck($p['daily']['energyTax']===36,'new tax');

@@ -75,7 +75,7 @@ def reconcile_pending():
     """Operator-only, under maintenance lock, BEFORE replacing the live DB."""
     if not D.DB.is_file():
         raise RuntimeError('Authoritative live database is missing; cannot resolve intent.')
-    D.check_db(D.DB,(14,))
+    D.check_db(D.DB,(14,15))
     D.guard(JOURNAL)
     with JOURNAL.open('r+') as f:
         fcntl.flock(f,fcntl.LOCK_EX)

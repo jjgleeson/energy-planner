@@ -30,7 +30,7 @@ class CategoryMigration(unittest.TestCase):
         rows=json.loads(raw);self.assertEqual(rows[0]['phase'],'L1' if pid==1 else 'L3');self.assertTrue(all('category' not in x for x in rows))
       self.assertEqual(d.execute('SELECT power_w FROM remote_samples').fetchone()[0],123)
       self.assertEqual(d.execute('SELECT name FROM measurement_datasets').fetchone()[0],'fixture')
-      self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],14)
+      self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
       dump=list(d.iterdump());d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit();self.assertEqual(list(d.iterdump()),dump)
  def test_unknown_refuses_and_rolls_back(self):
     with self.fixture() as d:
