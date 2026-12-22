@@ -12,6 +12,7 @@ function cleanup_expired(PDO $d,int $now): array {
         $out['remote_samples']+=$n;if($n<50000)break;
     }
     transaction($d,function()use($d,$now,&$out){
+        $out['remote_hourly']=query($d,'DELETE FROM remote_hourly WHERE hour_start<?',[$now-HOURLY_RETENTION])->rowCount();
         foreach(['remember_tokens','hw_pairing','rate_limits'] as $table)$out[$table]=query($d,"DELETE FROM $table WHERE expires<=?",[$now])->rowCount();
     });
     $keep=planner_limits()['retain_revisions'];

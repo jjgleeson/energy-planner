@@ -21,10 +21,15 @@ def publish():
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
 def main():
-    server=threading.Thread(target=Server().serve,daemon=True);server.start()
+    service=Server();server=threading.Thread(target=service.serve,daemon=True);server.start()
+    last_warm=-1
     while True:
         if not server.is_alive():raise RuntimeError('Export service stopped')
         try:publish()
         except (OSError,ValueError) as e:print('Bridge cache unavailable:',type(e).__name__,flush=True)
+        hour=int(time.time()//3600)
+        if hour!=last_warm:
+            backfill=last_warm<0;last_warm=hour
+            threading.Thread(target=service.warm_hourly,args=(backfill,),daemon=True).start()
         time.sleep(5)
 if __name__=='__main__':main()

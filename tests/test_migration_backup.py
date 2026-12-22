@@ -17,7 +17,7 @@ class Tests(unittest.TestCase):
     def test_migration(self):
         with sqlite3.connect(':memory:') as d:
             self.fixture(d);d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit()
-            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],14)
+            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
             rows=[json.loads(r[0])['data'] for r in d.execute('SELECT snapshot FROM configurations ORDER BY id')]
             self.assertEqual(rows[0][0]['monitorId'],rows[1][0]['monitorId'])
             self.assertNotEqual(rows[0][0]['monitorId'],rows[2][0]['monitorId'])
@@ -31,7 +31,7 @@ class Tests(unittest.TestCase):
             d.executescript((ROOT/'private/homewizard-schema.sql').read_text())
             d.execute("INSERT INTO hw_connections(property_id,meter_id,api_version) VALUES(1,'id','v1')")
             d.commit();d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit()
-            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],14)
+            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
             self.assertEqual(d.execute('SELECT meter_id,history_from FROM hw_connections').fetchone(),('id',None))
     def test_migration_from_v021_is_data_preserving(self):
         with sqlite3.connect(':memory:') as d:
@@ -45,7 +45,7 @@ class Tests(unittest.TestCase):
             d.execute('DROP TABLE account_category_state');d.execute('DROP TABLE account_last_configuration');d.execute('PRAGMA user_version=12');d.commit()
             before=list(d.iterdump())
             d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit()
-            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],14)
+            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
             self.assertEqual([line for line in d.iterdump() if 'account_last_configuration' not in line and 'account_category_state' not in line],before)
             self.assertEqual(d.execute('SELECT * FROM account_last_configuration').fetchall(),[])
             d.execute('INSERT INTO account_last_configuration VALUES(1,2),(2,3)');d.commit()
@@ -66,7 +66,7 @@ class Tests(unittest.TestCase):
             d.commit();configs=list(d.execute('SELECT * FROM configurations'))
             original=list(d.execute('SELECT property_id,categories FROM appliance_category_state ORDER BY property_id'))
             d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit()
-            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],14)
+            self.assertEqual(d.execute('PRAGMA user_version').fetchone()[0],15)
             cats={c['id']:c for c in json.loads(d.execute('SELECT categories FROM account_category_state WHERE user_id=1').fetchone()[0])}
             self.assertEqual(len(cats),4)
             self.assertEqual(cats['heating']['sv'],'Värme')
@@ -293,7 +293,7 @@ class Tests(unittest.TestCase):
             enabled.symlink_to(conf);unit.touch();tmpfiles.touch()
             with sqlite3.connect(db) as d:
                 self.fixture(d);d.execute('BEGIN');migrate(d,ROOT/'private/homewizard-schema.sql');d.commit()
-                d.execute('INSERT INTO account_last_configuration VALUES(1,2)');d.commit()
+                d.execute('INSERT INTO account_last_configuration VALUES(1,2)');d.execute('DROP TABLE remote_hourly');d.execute('PRAGMA user_version=14');d.commit()
                 before=list(d.iterdump())
             args={'WEB':web,'OLD_WEB':t/'old','PRIVATE':private,'DATA':data,'DB':db,'CONF':conf,'ENABLED':enabled,'BRIDGE_UNIT':unit,'TMPFILES':tmpfiles}
             with patch.multiple(D,**args),patch('install_update.php_check',return_value='php'),patch.object(D,'run'):
@@ -314,15 +314,15 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             t=Path(td);web=t/'app';private=t/'private';data=t/'data';conf=t/'apache.conf';unit=t/'bridge.service';tmpfiles=t/'tmpfiles.conf';lc=t/'logger-code';lconf=t/'logger-config';ld=t/'logger-data';lu=t/'logger.service';db=data/'energy.sqlite'
             for p in (web,private,private/'ops',data,lc,lconf,ld):p.mkdir(parents=True,exist_ok=True)
-            for p in [*(web/n for n in B.REQUIRED),private/'bootstrap.php',private/'homewizard.php',private/'homewizard-export.php',private/'homewizard-history-schema.sql',private/'ops/hw_export.py',private/'ops/hw_bridge.py',private/'ops/copy_property_appliances.py',private/'ops/migrate_v14.py',conf,unit,tmpfiles,lc/'logger.py',lu]:p.write_text('fixture')
-            (web/'dashboard.php').write_text('Energy Planner v1.0.0')
+            for p in [*(web/n for n in B.REQUIRED),private/'bootstrap.php',private/'homewizard.php',private/'homewizard-export.php',private/'homewizard-history-schema.sql',private/'ops/hw_export.py',private/'ops/hw_bridge.py',private/'ops/copy_property_appliances.py',private/'ops/migrate_v14.py',private/'ops/hw_hourly.py',conf,unit,tmpfiles,lc/'logger.py',lu]:p.write_text('fixture')
+            (web/'dashboard.php').write_text('Energy Planner v1.1.0')
             for name in ('profile.php','context-help.js','context-help.css'):(web/name).write_text('fixture '+name)
             (private/'account-profile.php').write_text('fixture profile helper')
             (web/'landing-preview.js').write_text('fixture preview')
             for name in ('defaults.php','defaults.json'):(private/name).write_bytes((ROOT/'private'/name).read_bytes())
             for name in ('landing-house.webp', 'landing-live-en.png', 'landing-live-sv.png', 'getting-started-en-2.png', 'getting-started-en-3.png', 'getting-started-en-4.png', 'getting-started-sv-2.png', 'getting-started-sv-3.png', 'getting-started-sv-4.png'): (web/name).write_text('fixture '+name)
             for name in ('ingest.php','remote-connector.py','weather-calibration.js','weather-calibration-worker.js','release-v5.css','categories.js','phase-autosave.js','release-v51.css','configuration-review-engine.js','configuration-review.js','section-folds.js','section-folds.css'):(web/name).write_text('fixture '+name)
-            for name in ('schema-v10.sql','measurements.php','remote.php','schema-v11.sql','categories.php','schema-v12.sql','schema-v13.sql','schema-v14.sql','appliances.php'):(private/name).write_text('fixture '+name)
+            for name in ('schema-v10.sql','measurements.php','remote.php','schema-v11.sql','categories.php','schema-v12.sql','schema-v13.sql','schema-v14.sql','schema-v15.sql','hourly-history.php','appliances.php'):(private/name).write_text('fixture '+name)
             for name in ('thermal-engine.js','analysis-engine.js','analysis-tools.js','version.js','i18n.php','translations.php','translations.json'):(web/name).write_text('fixture '+name)
             (private/'demo.php').write_text('fixture demo')
             (data/'demo-sessions'/'sample').mkdir(parents=True);(data/'demo-sessions'/'sample'/'energy.sqlite').write_text('temporary demo only');(lconf/'config.json').write_text('{"token":"synthetic"}');(ld/'.lock').touch();csv=ld/'p1_2026-12-17.csv';csv.write_text('timestamp,power\n2026-12-17,123\n')
@@ -332,7 +332,7 @@ class Tests(unittest.TestCase):
             with patch.multiple(D,**args),patch.object(D,'active',return_value=True),patch.object(B,'PHASE_DATA',t/'nonexistent'):
                 out=t/'full.zip';B.backup(out,True,web)
                 stage=t/'verify';stage.mkdir();m,entries=B.verify(out,stage)
-                self.assertTrue(m['logger']);self.assertEqual(m['schema'],14);self.assertFalse(any('demo-sessions' in n for n in entries))
+                self.assertTrue(m['logger']);self.assertEqual(m['schema'],15);self.assertFalse(any('demo-sessions' in n for n in entries))
                 self.assertEqual((stage/'payload'/str(csv).lstrip('/')).read_bytes(),csv.read_bytes())
                 for name in ('thermal-engine.js','analysis-engine.js','analysis-tools.js'):self.assertEqual((stage/'payload'/str(web/name).lstrip('/')).read_bytes(),(web/name).read_bytes())
                 restored=stage/'payload'/str(db).lstrip('/')

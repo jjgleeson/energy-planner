@@ -24,6 +24,7 @@ try {
     if($action==='remote_export')remote_export($d,$u,$x);
     if(is_string($action)&&str_starts_with($action,'remote_'))respond(remote_dispatch($d,$u,$x,$action));
     if(is_string($action)&&str_starts_with($action,'measurement_'))respond(measurement_dispatch($d,$u,$x,$action));
+    if($action==='hw_hourly')respond(hw_hourly($d,$u,$x));
     if(is_string($action)&&str_starts_with($action,'hw_export_')){require_once (getenv('ENERGY_CODE_DIR') ?: getenv('HEATING_CODE_DIR') ?: '/usr/local/share/energy-planner').'/homewizard-export.php';respond(hw_export_dispatch($d,$u,$x,$action));}
     if(is_string($action)&&str_starts_with($action,'hw_'))respond(hw_dispatch($d,$u,$x,$action));
     switch($action){

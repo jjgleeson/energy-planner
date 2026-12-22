@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Energy Planner v1.0.0. Scoped upgrade from v0.1.30, v0.2.0, v0.2.1 v0.2.2 v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, or v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31, v0.5.32, v1.0.0, or fresh app on an existing Apache/PHP host."""
+"""Energy Planner v1.1.0. Scoped upgrade from v0.1.30, v0.2.0, v0.2.1 v0.2.2 v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, or v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31, v0.5.32, v1.0.0, or fresh app on an existing Apache/PHP host."""
 from __future__ import annotations
 import argparse,contextlib,json,os,re,shutil,sqlite3,sys,tempfile,uuid,subprocess
 from collections import Counter
@@ -13,7 +13,7 @@ import recovery
 SRC=Path(__file__).resolve().parents[1]
 # Only overlay current v0.1.30 files/changed files on upgrade; never downgrade the unchanged installed files.
 UPDATE=('profile.php','version.js','landing-preview.js','i18n.php','translations.php','index.php','dashboard.php','api.php','account.js','workspace.js','property-settings.js','report.js','daily-bridge.js','daily-dashboard.html','documentation.html','translations.json','i18n.js','homewizard.js','workspace.css','thermal-engine.js','analysis-engine.js','analysis-tools.js','weather-calibration.js','weather-calibration-worker.js','release-v5.css','remote-connector.py','ingest.php','categories.js','phase-autosave.js','release-v51.css','configuration-review-engine.js','configuration-review.js','section-folds.js','section-folds.css','context-help.js','context-help.css','landing-house.webp','landing-live-en.png','landing-live-sv.png','getting-started-en-2.png','getting-started-en-3.png','getting-started-en-4.png','getting-started-sv-2.png','getting-started-sv-3.png','getting-started-sv-4.png')
-PRIVATE_UPDATE=('limits.php','limits.example.json','recovery.php','external-api.php','maintenance.php','account-profile.php','bootstrap.php','defaults.php','defaults.json','homewizard.php','homewizard-schema.sql','homewizard-history-schema.sql','homewizard-export.php','demo.php','schema-v10.sql','measurements.php','remote.php','categories.php','schema-v11.sql','appliances.php','schema-v12.sql','schema-v13.sql','schema-v14.sql')
+PRIVATE_UPDATE=('limits.php','limits.example.json','recovery.php','external-api.php','maintenance.php','account-profile.php','bootstrap.php','defaults.php','defaults.json','homewizard.php','homewizard-schema.sql','homewizard-history-schema.sql','homewizard-export.php','demo.php','schema-v10.sql','measurements.php','remote.php','categories.php','schema-v11.sql','appliances.php','schema-v12.sql','schema-v13.sql','schema-v14.sql','schema-v15.sql','hourly-history.php')
 def verify_public_scripts(web):
     """Fail before accepting a release whose pages reference absent local scripts."""
     for name in ('dashboard.php','index.php','daily-dashboard.html','profile.php'):
@@ -29,7 +29,7 @@ def overlay_public(src, staged_web):
     verify_public_scripts(staged_web)
 def migrate(conn,schema_file):
     version=conn.execute('PRAGMA user_version').fetchone()[0]
-    if version not in (7,8,9,10,11,12,13,14):raise RuntimeError('Expected schema 7–14.')
+    if version not in (7,8,9,10,11,12,13,14,15):raise RuntimeError('Expected schema 7–15.')
     if version==7:
         rows=conn.execute('SELECT id,property_id,snapshot FROM configurations ORDER BY property_id,id').fetchall()
         # Existing matching names and room keys may represent the same appliance in
@@ -67,6 +67,9 @@ def migrate(conn,schema_file):
         for stmt in schema_file.with_name('schema-v14.sql').read_text().split(';'):
             if stmt.strip():conn.execute(stmt)
         migrate_account_categories(conn)
+    if version<15:
+        for stmt in schema_file.with_name('schema-v15.sql').read_text().split(';'):
+            if stmt.strip():conn.execute(stmt)
     if conn.execute('PRAGMA integrity_check').fetchall()!=[('ok',)] or conn.execute('PRAGMA foreign_key_check').fetchone():raise RuntimeError('Migration integrity failed.')
 def php_check(src):
     php=shutil.which('php8.3') or shutil.which('php')
@@ -78,6 +81,8 @@ def php_check(src):
     D.run(php,src/'tests/test_backend.php')
     D.run(php,src/'tests/test_account_profile.php')
     D.run(php,src/'tests/test_hardening.php')
+    D.run(php,src/'tests/test_hourly_history.php')
+    D.run(sys.executable,src/'tests/test_hw_hourly.py')
     D.run(sys.executable,src/'tests/test_recovery.py')
     D.run(sys.executable,src/'tests/test_account_deletion.py')
     D.run(php,src/'tests/test_defaults.php')
@@ -100,6 +105,9 @@ def php_check(src):
         D.run(shutil.which('node'),src/'tests/test_thermal_engine.js')
         D.run(shutil.which('node'),src/'tests/test_electrical_models.js')
         D.run(shutil.which('node'),src/'tests/test_daily_warmup.js')
+        D.run(shutil.which('node'),src/'tests/test_daily_months.js')
+        D.run(shutil.which('node'),src/'tests/test_daily_auto_retrieval.js')
+        D.run(shutil.which('node'),src/'tests/test_daily_selected_totals.js')
         D.run(shutil.which('node'),src/'tests/test_daily_schedule_view.js')
         D.run(shutil.which('node'),src/'tests/test_analysis_engine.js')
         D.run(shutil.which('node'),src/'tests/test_analysis_ui.js')
@@ -139,10 +147,11 @@ def preflight(src,dry,fresh):
             elif any(v in dash for v in ('Energy Planner v0.2.1','Energy Planner v0.2.2','Energy Planner v0.4.0')):D.check_db(D.DB,(9,))
             elif 'Energy Planner v0.5.0' in dash:D.check_db(D.DB,(10,))
             elif re.search(r'Energy Planner v0\.5\.1(?![0-9.])',dash):D.check_db(D.DB,(11,))
+            elif re.search(r'Energy Planner v1\.1\.0(?![0-9.])',dash):D.check_db(D.DB,(15,))
             elif re.search(r'Energy Planner v(?:0\.5\.(?:25|26|27|28|29|30|31|32)|1\.0\.0)(?![0-9.])',dash):D.check_db(D.DB,(14,))
             elif re.search(r'Energy Planner v0\.5\.(?:23|24)(?![0-9.])',dash):D.check_db(D.DB,(13,))
             elif any(v in dash for v in ('Energy Planner v0.5.2','Energy Planner v0.5.3','Energy Planner v0.5.4','Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22')):D.check_db(D.DB,(12,))
-            else:raise RuntimeError('Requires installed Energy Planner v0.2.0, v0.2.1, v0.2.2, v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31, v0.5.32 or v1.0.0 at the new URL.')
+            else:raise RuntimeError('Requires installed Energy Planner v0.2.0, v0.2.1, v0.2.2, v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.9, v0.5.10, v0.5.11, v0.5.12, v0.5.13, v0.5.14, v0.5.15, v0.5.16, v0.5.17, v0.5.18, v0.5.19, v0.5.20, v0.5.21, v0.5.22, v0.5.23, v0.5.24, v0.5.25, v0.5.26, v0.5.27, v0.5.28, v0.5.29, v0.5.30, v0.5.31, v0.5.32, v1.0.0 or v1.1.0 at the new URL.')
             config=D.check_config(old_web)
             if not (D.BRIDGE_UNIT.is_file() and D.TMPFILES.is_file()):raise RuntimeError('Existing bridge files missing; review before upgrade.')
         with contextlib.closing(sqlite3.connect(D.DB.resolve().as_uri()+'?mode=ro',uri=True)) as a,contextlib.closing(sqlite3.connect(':memory:')) as b:
@@ -155,7 +164,7 @@ def install(src,fresh=False,dry=False):
     php,config,source_web=preflight(src,dry,fresh)
     if dry:return
     D.BACKUPS.mkdir(parents=True,exist_ok=True,mode=0o700)
-    rollback=Path(tempfile.mkdtemp(prefix='v1.0.0-pre-',dir=D.BACKUPS));print('Recovery directory:',rollback,flush=True)
+    rollback=Path(tempfile.mkdtemp(prefix='v1.1.0-pre-',dir=D.BACKUPS));print('Recovery directory:',rollback,flush=True)
     old_web=rollback/'original-web';old_private=rollback/'original-private';old_conf=rollback/'original-apache.conf';old_db=rollback/'original-energy.sqlite'
     old_bridge=rollback/'original-bridge.service';old_tmpfiles=rollback/'original-tmpfiles.conf'
     upgraded_bridge=source_web==D.WEB
@@ -213,7 +222,7 @@ def install(src,fresh=False,dry=False):
                 D.run('runuser','-u','www-data','--',php,'-r',f'require "{D.PRIVATE}/bootstrap.php"; db();')
             # Only the application's own Apache config is replaced.
             conf_changed=True;D.write_file(D.CONF,config);D.enable_conf()
-            D.run('apache2ctl','configtest');D.check_db(D.DB,(14,))
+            D.run('apache2ctl','configtest');D.check_db(D.DB,(15,))
             D.bridge_setup(D.PRIVATE/'ops')
             recovery.initialize(require_existing=was_hardened)
             D.maintenance_setup(D.PRIVATE/'ops')
@@ -242,7 +251,7 @@ def install(src,fresh=False,dry=False):
                 if bridge_enabled:subprocess.run(['systemctl','enable','energy-planner-homewizard.service'],check=False)
                 if bridge_active:subprocess.run(['systemctl','start','energy-planner-homewizard.service'],check=False)
             raise
-    print('Energy Planner v1.0.0 installed at /priv/energyplanner/. Sign in and verify your data and configuration.')
+    print('Energy Planner v1.1.0 installed at /priv/energyplanner/. Sign in and verify your data and configuration.')
 if __name__=='__main__':
     if os.geteuid()!=0:sys.exit('Run with sudo.')
     os.umask(0o077)

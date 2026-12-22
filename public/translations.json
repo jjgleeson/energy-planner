@@ -4146,5 +4146,85 @@
   "s_5e6970d616e4": {
     "en": "Open Daily Dashboard from the signed-in planner.",
     "sv": "Öppna Daglig översikt från den inloggade energiplaneraren."
+  },
+  "s_2b031cd54153": {
+    "en": "Month to date",
+    "sv": "Från månadens början"
+  },
+  "s_d053dab18ae8": {
+    "en": "Previous calendar month",
+    "sv": "Föregående kalendermånad"
+  },
+  "s_51d31a2db07c": {
+    "en": "Compare total consumption with HomeWizard (only if HomeWizard is configured)",
+    "sv": "Jämför totalförbrukning med HomeWizard (endast om HomeWizard är konfigurerad)"
+  },
+  "s_06039bace3ac": {
+    "en": "HomeWizard · measured import (kWh)",
+    "sv": "HomeWizard · uppmätt import (kWh)"
+  },
+  "s_d21b3dcda24d": {
+    "en": "Loading measured hourly consumption…",
+    "sv": "Hämtar uppmätt timförbrukning…"
+  },
+  "s_9d29758b832e": {
+    "en": "Preparing hourly history…",
+    "sv": "Förbereder timhistorik…"
+  },
+  "s_969b3eba9015": {
+    "en": "No HomeWizard connected to this property.",
+    "sv": "Ingen HomeWizard ansluten till fastigheten."
+  },
+  "s_88215f06b70a": {
+    "en": "Hourly history unavailable. Toggle HomeWizard to retry.",
+    "sv": "Timhistorik är inte tillgänglig. Växla HomeWizard för att försöka igen."
+  },
+  "s_3a4312729ca0": {
+    "en": "Measured completed hours",
+    "sv": "Uppmätta avslutade timmar"
+  },
+  "s_084d41e6cf42": {
+    "en": "History is still being prepared. Toggle HomeWizard to retry.",
+    "sv": "Timhistorik förbereds fortfarande. Växla HomeWizard för att försöka igen."
+  },
+  "s_31e51de99d65": {
+    "en": "Unavailable",
+    "sv": "Saknas"
+  },
+  "s_8b0c02e03f3b": {
+    "en": "Month to date includes completed hours only.",
+    "sv": "Från månadens början omfattar endast avslutade timmar."
+  },
+  "s_76fd594f301a": {
+    "en": "Modelled appliances total",
+    "sv": "Modellerad totalförbrukning för apparater"
+  },
+  "s_ca4165c6e65e": {
+    "en": "Both lines use the same hourly kWh scale. Orange daily values are modelled; purple values use measured import and the hourly total electricity price after support. Missing hours or prices are marked with *. A dash means unavailable. Calculated costs are not a bill.",
+    "sv": "Båda linjerna använder samma timvisa kWh-skala. Orange dygnsvärden är modellerade; lila dygnsvärden bygger på uppmätt elimport och totalt elpris per timme efter elstöd. Saknade timmar eller priser markeras med *. Streck betyder att värdet saknas. Beräknade kostnader är inte en elfaktura."
+  },
+  "s_0b4560ada0a4": {
+    "en": "Hourly modelled appliance total and measured HomeWizard electricity import on a shared kWh axis, with colour-matched daily costs and electricity use.",
+    "sv": "Modellerad totalförbrukning för apparater och uppmätt elimport från HomeWizard på en gemensam timvis kWh-skala, med färgmatchade dygnskostnader och elförbrukning."
+  },
+  "s_82a827857d8b": {
+    "en": "Daily cost (SEK) and electricity use (kWh) — matching series colours",
+    "sv": "Elkostnad (kr) och elförbrukning (kWh) per dygn – i respektive series färg"
+  },
+  "s_56924db1de50": {
+    "en": "Modelled day",
+    "sv": "Modellerat dygn"
+  },
+  "s_000293cc7fe5": {
+    "en": "HomeWizard day",
+    "sv": "HomeWizard – dygn"
+  },
+  "s_420e5869f76f": {
+    "en": "Calculated cost",
+    "sv": "Beräknad kostnad"
+  },
+  "s_8081873afa62": {
+    "en": "Hourly consumption: modelled vs HomeWizard",
+    "sv": "Timförbrukning: modellerad mot HomeWizard"
   }
 }

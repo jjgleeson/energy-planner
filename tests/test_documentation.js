@@ -19,7 +19,7 @@ for(const lang of ['en','sv']){
   const chapter=m[1]||m[2];assert.ok(ids.includes(lang+'-'+chapter),'Missing application help anchor '+chapter);
  }
 }
-assert.match(doc,/version\.js\?v=1\.0\.0/);
+assert.match(doc,/version\.js\?v=1\.1\.0/);
 assert.match(doc,/does not switch appliances or reproduce an electricity invoice/);
 assert.match(doc,/återskapar inte din elfaktura/);
 assert.match(doc,/electricity <strong>price<\/strong>/);
@@ -50,7 +50,7 @@ const translations=JSON.parse(f('translations.json'));
 assert.equal(translations.s_8a28268a66ff.sv,'Apparatens modelluppgifter');
 assert.equal(translations.s_8a28268a66ff.en,'Appliance model details');
 for(const name of ['dashboard.php','daily-dashboard.html']){
- const page=f(name);assert.match(page,/context-help\.css\?v=1\.0\.0/);assert.match(page,/context-help\.js\?v=1\.0\.0/);
+ const page=f(name);assert.match(page,/context-help\.css\?v=1\.1\.0/);assert.match(page,/context-help\.js\?v=1\.1\.0/);
 }
 console.log('PASS '+topicIds.length+' bilingual contextual topics, worked examples, ? labels and assets');
 // Execute the actual contextual-help module with minimal DOM operations. Tests

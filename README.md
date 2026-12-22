@@ -14,7 +14,7 @@ Explore the application without installing anything or creating an account
 
 [Features](#features) · [Get started](#get-started) · [Installation](#installation) · [Documentation](#documentation) · [License](#license)
 
-**v1.0.0 · English & Svenska · Self-hosted · HomeWizard compatible**
+**v1.1.0 · English & Svenska · Self-hosted · HomeWizard compatible**
 
 </div>
 
@@ -111,7 +111,7 @@ Open **Documentation / Dokumentation** in the application and choose English or 
 
 This is an energy planning and analysis tool, not a billing system or electrical safety device. Modelled consumption and costs are estimates based on assumptions and configured inputs; measured data are shown separately. Electrical protection and fuse-sizing decisions require appropriate verification.
 
-Version 1.0.0 is the first stable self-hosting release. Registration, account deletion, demo sessions, recovery, storage limits and scheduled maintenance have been hardened; multi-household production hosting still requires capacity and operational testing.
+Version 1.1.0 adds monthly date ranges and an optional measured hourly HomeWizard overlay to Daily overview. Version 1.0.0 was the first stable self-hosting release. Registration, account deletion, demo sessions, recovery, storage limits and scheduled maintenance have been hardened; multi-household production hosting still requires capacity and operational testing.
 
 ## License
 

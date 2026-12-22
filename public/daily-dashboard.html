@@ -41,7 +41,7 @@ body{padding:0;background:transparent}.wrap{max-width:none;width:100%;min-width:
 #sourceLegend .source-toggle[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
 #sourceLegend .source-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .daily-readonly{gap:12px 18px}.daily-readonly>div{border-bottom:1px solid var(--line);padding:4px 0 8px}.update-footer{padding-top:10px;border-top:1px solid var(--line)}.controls>div label{min-height:1.4em}details>summary{cursor:pointer;font-weight:650;margin-bottom:8px}#dailyInputs:not([open])>summary{margin-bottom:10px}.controls:has(#dailyScheduleDate){grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}#dailyScheduleControl{min-width:0}
-.daily-range-controls{grid-template-columns:minmax(0,1fr) minmax(160px,250px)}.property-settings-link{margin-top:10px}#retryData[hidden]{display:none!important}.update-footer #retryData{width:auto}@media(max-width:650px){.daily-range-controls{grid-template-columns:1fr}}#standaloneDailySources[hidden]{display:none!important}</style><script src="version.js?v=1.0.0"></script><script src="translations.php?v=1.0.0"></script><script src="i18n.js?v=1.0.0"></script><link rel="stylesheet" href="section-folds.css?v=1.0.0"><link rel="stylesheet" href="context-help.css?v=1.0.0"></head><body class="daily-document"><main class="wrap">
+.daily-range-controls{grid-template-columns:minmax(0,1fr) minmax(160px,250px)}.property-settings-link{margin-top:10px}#retryData[hidden]{display:none!important}.update-footer #retryData{width:auto}@media(max-width:650px){.daily-range-controls{grid-template-columns:1fr}}#standaloneDailySources[hidden],#hwHourlyLegend[hidden],#sourceLegend[hidden],#applianceCostLegend[hidden],#tempLegend[hidden],#totalPriceLegend[hidden],#spotPriceLegend[hidden],#dailyModelLegend[hidden],#metrics[hidden],#dailyChartNormalTitle[hidden],#dailyChartComparisonTitle[hidden]{display:none!important}</style><script src="version.js?v=1.1.0"></script><script src="translations.php?v=1.1.0"></script><script src="i18n.js?v=1.1.0"></script><link rel="stylesheet" href="section-folds.css?v=1.1.0"><link rel="stylesheet" href="context-help.css?v=1.1.0"></head><body class="daily-document"><main class="wrap">
 <header class="page-header"><div><p class="sub">s_2fbf6daa4a25</p><p class="note model-notice">s_55dd04322cd5</p><p class="note" id="configInfo"></p></div></header>
 <section class="panel"><details id="dailyInputs"><summary>s_85909b4a2f15</summary><div class="controls daily-readonly">
 <div><label for="postcode">s_0a4387d25c62</label><input id="postcode" inputmode="numeric" maxlength="6" value="" placeholder="e.g. 136 49"></div><div><label for="coords">s_0cbbf50c085a</label><input id="coords" placeholder="e.g. 59.19, 18.13"></div>
@@ -50,11 +50,11 @@ body{padding:0;background:transparent}.wrap{max-width:none;width:100%;min-width:
 <div><label for="low">s_70f6d779fe1b</label><input id="low" type="number" min="0" step="0.1" value=""></div>
 <div><label for="energyTax">s_fed35a1c32ee</label><input id="energyTax" type="number" min="0" step="0.1" value=""></div>
 <div><label for="markup">s_16246691d707</label><input id="markup" type="number" step="0.1" value=""></div>
-</div><label class="check"><input id="tariffVat" type="checkbox" checked> s_93f06216bb22</label><div class="property-settings-link"><button type="button" class="theme-toggle" id="openProperties">s_5310c0040001</button></div></details><div class="controls daily-range-controls"><div><label for="range">s_6e795d4d3cc2</label><select id="range"><option value="future">s_845078472a59</option><option value="past">s_0603deca4fcb</option><option value="all" selected>s_bd20469e7681</option></select></div><div><label for="elSupport">s_81a18c57aed3</label><input autocomplete="off" id="elSupport" type="number" min="0" step="0.01" value="0"></div></div>
+</div><label class="check"><input id="tariffVat" type="checkbox" checked> s_93f06216bb22</label><div class="property-settings-link"><button type="button" class="theme-toggle" id="openProperties">s_5310c0040001</button></div></details><div class="controls daily-range-controls"><div><label for="range">s_6e795d4d3cc2</label><select id="range"><option value="future">s_845078472a59</option><option value="past">s_0603deca4fcb</option><option value="all" selected>s_bd20469e7681</option><option value="mtd">s_2b031cd54153</option><option value="previous_month">s_d053dab18ae8</option></select></div><div><label for="elSupport">s_81a18c57aed3</label><input autocomplete="off" id="elSupport" type="number" min="0" step="0.01" value="0"></div></div><label class="check"><input id="showHwHourly" type="checkbox"> s_51d31a2db07c</label><p class="note" id="hwHourlyStatus" aria-live="polite" hidden></p>
 
 <p class="note" id="supportInfo" aria-live="polite">s_65e9b24c3f31</p>
 <div class="update-footer"><div class="update-status"><div class="status" id="status" aria-live="polite">s_a68000000002</div><div class="status taxstatus" id="taxInfo"></div></div><button type="button" id="retryData" class="theme-toggle" hidden>s_a68000000001</button></div></section>
-<section class="panel" id="hourlyTemperaturePanel" data-fold-default="open"><h2 style="font-size:17px;margin:0 0 10px">s_f05d3a5d973c</h2><div class="heat-settings" style="display:block"><strong>s_a23efe9422a0</strong><p class="note">s_1c1d9c3742d7</p></div><div class="legend"><span><i class="sw temp"></i>s_fa2aaa4f9fbe</span><span><i class="sw price"></i>s_d8c3a3f14230</span><span><i class="sw spot"></i>s_4f75cd8af871</span><span><i class="sw heat" style="background:linear-gradient(to right,#cf8540 33%,#5598ce 33% 66%,#69ad91 66%)"></i>s_e017c4acffc1</span><span><i class="sw peak"></i>s_53a5e7b894b7</span><span><i class="sw daily-total">Σ</i>s_f6bcbf0d7612</span></div><div id="sourceLegend" class="legend" aria-label="s_f7a0cde83221"></div><div class="chartbox"><canvas id="chart" role="img" aria-label="s_6694a013a7e8"></canvas></div><div class="metrics" id="metrics"></div><div class="status" id="heatStatus">s_2ed679b9ab38</div></section><section class="panel"><details><summary style="font-size:17px;font-weight:650">s_7195f5ff2e18</summary><div class="tablewrap"><table><thead><tr><th>s_33b93476cf59</th><th>s_53857ecdd47c</th><th>s_707a49f7dba4</th><th>s_31484fba1580</th><th>s_0ffdfcc443fe</th><th>s_a1a8785e2398</th><th>s_b979051ea911</th><th>s_6e8875aa99fd</th><th>s_14647fe8b563</th><th>s_946fd49a382c</th></tr></thead><tbody id="rows"></tbody></table></div></details></section>
+<section class="panel" id="hourlyTemperaturePanel" data-fold-default="open"><h2 style="font-size:17px;margin:0 0 10px"><span id="dailyChartNormalTitle">s_f05d3a5d973c</span><span id="dailyChartComparisonTitle" hidden>s_8081873afa62</span></h2><div class="heat-settings" style="display:block"><strong>s_a23efe9422a0</strong><p class="note">s_1c1d9c3742d7</p></div><div class="legend"><span id="tempLegend"><i class="sw temp"></i>s_fa2aaa4f9fbe</span><span id="totalPriceLegend"><i class="sw price"></i>s_d8c3a3f14230</span><span id="spotPriceLegend"><i class="sw spot"></i>s_4f75cd8af871</span><span id="applianceCostLegend"><i class="sw heat" style="background:linear-gradient(to right,#cf8540 33%,#5598ce 33% 66%,#69ad91 66%)"></i>s_e017c4acffc1</span><span><i class="sw peak"></i>s_53a5e7b894b7</span><span id="dailyModelLegend"><i class="sw daily-total">Σ</i>s_f6bcbf0d7612</span></div><div id="hwHourlyLegend" class="legend" hidden><span><i class="sw" style="background:repeating-linear-gradient(to right,#d97706 0 6px,transparent 6px 10px)"></i>s_76fd594f301a (kWh)</span><span><i class="sw" style="background:#8b5cf6"></i>s_06039bace3ac</span><span><i class="sw daily-total">Σ</i>s_82a827857d8b</span></div><div id="sourceLegend" class="legend" aria-label="s_f7a0cde83221"></div><div class="chartbox"><canvas id="chart" role="img" aria-label="s_6694a013a7e8"></canvas></div><div class="metrics" id="metrics"></div><div class="status" id="heatStatus">s_2ed679b9ab38</div></section><section class="panel"><details id="hourlyTableDetail"><summary style="font-size:17px;font-weight:650">s_7195f5ff2e18</summary><div class="tablewrap"><table><thead><tr><th>s_33b93476cf59</th><th>s_53857ecdd47c</th><th>s_707a49f7dba4</th><th>s_31484fba1580</th><th>s_0ffdfcc443fe</th><th>s_a1a8785e2398</th><th>s_b979051ea911</th><th>s_6e8875aa99fd</th><th>s_14647fe8b563</th><th>s_946fd49a382c</th></tr></thead><tbody id="rows"></tbody></table></div></details></section>
 <p class="note" id="standaloneDailySources">s_949b2bad4e06 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> s_76311f7c095d <a href="https://elprisersverige.nu/" target="_blank" rel="noopener">Elpriser Sverige</a>, <a href="https://elmarknad.se" target="_blank" rel="noopener">Elmarknad.se</a> s_c85febc50805</p>
 </main><script>
 'use strict';
@@ -62,11 +62,27 @@ const bridge=window.parent!==window?window.parent.EnergyDaily:null;
 const $=id=>document.getElementById(id), tz='Europe/Stockholm';let current=[];let supportRequest=0;let settingsKey="", pendingRefresh=false, cachedPlace="", generation=0, fetching=false, lastAttempt=0, lastFetchKey="", lastFetchOK=false, isActive=false;let consumption={hours:[],active:[],missing:[]},warmupWeather=new Map();
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,d=1)=>v==null?'–':Number(v).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
-const dateParts=(date)=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(date);const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return {day:`${p.year}-${p.month}-${p.day}`,hour:+p.hour}};
+const stockholmFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+const dateParts=(date)=>{const parts=stockholmFormatter.formatToParts(date);const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return {day:`${p.year}-${p.month}-${p.day}`,hour:+p.hour}};
 const ymdOffset=(days)=>{const today=dateParts(new Date()).day;const [y,m,d]=today.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+days)).toISOString().slice(0,10)};
 // All dates are calendar dates in Stockholm; use UTC only for weekday
 // formatting of the already selected civil date. No weather or price filtering.
-function displayedDays(mode=$('range').value){return (mode==='future'?[0,1]:mode==='past'?[-7,-6,-5,-4,-3,-2,-1]:[-7,-6,-5,-4,-3,-2,-1,0,1]).map(ymdOffset);}
+function displayedDays(mode=$('range').value,now=new Date()){
+ const today=dateParts(now).day,[y,m,d]=today.split('-').map(Number);
+ if(mode==='mtd')return Array.from({length:d},(_,i)=>new Date(Date.UTC(y,m-1,i+1)).toISOString().slice(0,10));
+ if(mode==='previous_month'){const count=new Date(Date.UTC(y,m-1,0)).getUTCDate();return Array.from({length:count},(_,i)=>new Date(Date.UTC(y,m-2,i+1)).toISOString().slice(0,10));}
+ return (mode==='future'?[0,1]:mode==='past'?[-7,-6,-5,-4,-3,-2,-1]:[-7,-6,-5,-4,-3,-2,-1,0,1]).map(i=>new Date(Date.UTC(y,m-1,d+i)).toISOString().slice(0,10));
+}
+// Civil days have 23, 24 or 25 actual UTC hours. Keep repeated hours distinct.
+const calendarCache=new Map();
+function calendarHours(day){
+ if(calendarCache.has(day))return calendarCache.get(day);
+ const base=Date.parse(day+'T00:00:00Z')/1000,items=[];
+ for(let t=base-3*3600;t<base+25*3600;t+=3600){const p=dateParts(new Date(t*1000));if(p.day===day)items.push({t,hour:p.hour,wall:day+'T'+String(p.hour).padStart(2,'0')});}
+ if(calendarCache.size>100)calendarCache.clear();calendarCache.set(day,items);return items;
+}
+async function priceDays(days,zone,isCurrent=()=>true){const out=[];for(let i=0;i<days.length&&isCurrent();i+=6)out.push(...await Promise.all(days.slice(i,i+6).map(day=>getPrices(day,zone))));return out;}
+
 const fetchJSON=async(url)=>{if(!bridge?.externalData)throw Error('s_5e6970d616e4');return bridge.externalData(url);};
 async function locate(code){
  const cleaned=code.replace(/\s/g,'');
@@ -83,15 +99,21 @@ async function locate(code){
  if(cleaned==='13649')return {lat:59.19,lon:18.13,name:"s_fd620ac8a8df"};
  throw Error("s_b41eadeeed8e"+errors.join('; ')+"s_ab2b1731343a");
 }
-async function readWeather(url,result){const d=await fetchJSON(url);if(!Array.isArray(d.hourly?.time)||!Array.isArray(d.hourly?.temperature_2m))throw Error("s_772ae5d55f89");for(let i=0;i<d.hourly.time.length;i++){const v=d.hourly.temperature_2m[i];if(v!==null&&Number.isFinite(Number(v)))result.set(String(d.hourly.time[i]).slice(0,13),Number(v));}}
+async function readWeather(url,result){const d=await fetchJSON(url);if(!Array.isArray(d.hourly?.time)||!Array.isArray(d.hourly?.temperature_2m))throw Error("s_772ae5d55f89");for(let i=0;i<d.hourly.time.length;i++){const v=d.hourly.temperature_2m[i];if(v!==null&&Number.isFinite(Number(v))){const raw=d.hourly.time[i];if(typeof raw==='number'&&Number.isFinite(raw)){const p=dateParts(new Date(raw*1000));result.set(raw,Number(v));result.set(p.day+'T'+String(p.hour).padStart(2,'0'),Number(v));}else result.set(String(raw).slice(0,13),Number(v));}}}
 async function getWeather(lat,lon,days){
  const result=new Map(); const first=days[0],last=days[days.length-1],today=ymdOffset(0);
 
  const failures=[];
- if(first<today){const end=last<today?last:ymdOffset(-1);try{await readWeather(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${first}&end_date=${end}&hourly=temperature_2m&timezone=Europe%2FStockholm`,result)}catch(e){failures.push("s_9ccfe93c61ed "+e.message)}}
- if(last>=today){try{await readWeather(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m&timezone=Europe%2FStockholm&start_date=${today}&end_date=${last}`,result)}catch(e){failures.push("s_fb65068e4873 "+e.message)}}
+ if(first<today){const end=last<today?last:ymdOffset(-1);try{await readWeather(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${first}&end_date=${end}&hourly=temperature_2m&timezone=Europe%2FStockholm&timeformat=unixtime`,result)}catch(e){failures.push("s_9ccfe93c61ed "+e.message)}}
+ if(last>=today){try{await readWeather(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m&timezone=Europe%2FStockholm&timeformat=unixtime&start_date=${today}&end_date=${last}`,result)}catch(e){failures.push("s_fb65068e4873 "+e.message)}}
  if(!result.size)throw Error(failures.join('; ')||"s_685f8b565525");
  return {map:result,warnings:failures};
+}
+async function displayedWeather(lat,lon,days){
+ const first=await getWeather(lat,lon,days).catch(e=>({map:new Map(),warnings:[e.message]})),today=ymdOffset(0);
+ const gaps=days.filter(day=>day<today&&calendarHours(day).some(h=>!first.map.has(h.t)&&!first.map.has(h.wall)));
+ if(gaps.length){try{const fallback=new Map();await readWeather(`https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&start_date=${gaps[0]}&end_date=${gaps.at(-1)}&hourly=temperature_2m&timezone=Europe%2FStockholm&timeformat=unixtime`,fallback);for(const [k,v] of fallback)if(!first.map.has(k))first.map.set(k,v);}catch(e){first.warnings.push(e.message);}}
+ return first;
 }
 // Use the fourteen days before the first displayed date to initialise the model.
 function warmupDates(first){
@@ -99,12 +121,12 @@ function warmupDates(first){
  return Array.from({length:14},(_,i)=>new Date(t-(14-i)*86400000).toISOString().slice(0,10));
 }
 async function getWarmupWeather(lat,lon,first){
- const days=warmupDates(first),result=new Map(),keys=new Set(days.flatMap(day=>Array.from({length:24},(_,h)=>day+'T'+String(h).padStart(2,'0'))));
- const merge=map=>{for(const [key,value] of map)if(keys.has(key)&&Number.isFinite(value)&&!result.has(key))result.set(key,value);};
+ const days=warmupDates(first),result=new Map();result.utc=new Map();const keys=new Set(days.flatMap(day=>Array.from({length:24},(_,h)=>day+'T'+String(h).padStart(2,'0'))));
+ const merge=map=>{for(const [key,value] of map)if(typeof key==='number'&&Number.isFinite(value)&&!result.utc.has(key))result.utc.set(key,value);else if(keys.has(key)&&Number.isFinite(value)&&!result.has(key))result.set(key,value);};
  try{merge((await getWeather(lat,lon,days)).map);}catch{}
  if(result.size<keys.size){
   const fallback=new Map(),missingDays=days.filter(day=>Array.from({length:24},(_,h)=>day+'T'+String(h).padStart(2,'0')).some(key=>!result.has(key)));
-  try{await readWeather(`https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&start_date=${missingDays[0]}&end_date=${missingDays.at(-1)}&hourly=temperature_2m&timezone=Europe%2FStockholm`,fallback);merge(fallback);}catch{}
+  try{await readWeather(`https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&start_date=${missingDays[0]}&end_date=${missingDays.at(-1)}&hourly=temperature_2m&timezone=Europe%2FStockholm&timeformat=unixtime`,fallback);merge(fallback);}catch{}
  }
  return result;
 }
@@ -115,7 +137,14 @@ async function getPrices(day,zone){
   async()=>{const d=await fetchJSON(`https://www.elprisetjustnu.se/api/v1/prices/${year}/${month}-${date}_${zone}.json`);if(!Array.isArray(d)||!d.length)throw Error("s_30dafed048c2");return d}
  ];const errors=[];for(const fn of attempts){try{return {data:await fn(),error:null}}catch(e){errors.push(e.message)}}return {data:[],error:errors.join(' / ')}
 }
-function hourlyPrices(items){const bins=new Map();for(const p of items){const iso=p.time_start||p.timeStart||p.start;if(!iso)continue;const dt=new Date(iso);if(!Number.isFinite(dt.getTime()))continue;const part=dateParts(dt);const key=`${part.day}T${String(part.hour).padStart(2,'0')}`;const raw=p.SEK_per_kWh??(p.ore_per_kWh!=null?p.ore_per_kWh/100:null);if(raw==null||raw==='')continue;const value=Number(raw);if(!Number.isFinite(value))continue;if(!bins.has(key))bins.set(key,[]);bins.get(key).push(value*100)}return new Map([...bins].map(([key,arr])=>[key,arr.reduce((a,b)=>a+b,0)/arr.length]))}
+function hourlyPrices(items){
+ const local=new Map(),utc=new Map(),add=(bins,k,v)=>{if(!bins.has(k))bins.set(k,[]);bins.get(k).push(v)};
+ for(const p of items){const iso=p.time_start||p.timeStart||p.start;if(!iso)continue;const dt=new Date(iso);if(!Number.isFinite(dt.getTime()))continue;
+  const raw=p.SEK_per_kWh??(p.ore_per_kWh!=null?p.ore_per_kWh/100:null);if(raw==null||raw==='')continue;const v=Number(raw)*100;if(!Number.isFinite(v))continue;
+  const part=dateParts(dt),key=part.day+'T'+String(part.hour).padStart(2,'0');add(local,key,v);add(utc,Math.floor(dt.getTime()/3600000)*3600,v);
+ }
+ const avg=bins=>new Map([...bins].map(([key,arr])=>[key,arr.reduce((a,b)=>a+b,0)/arr.length]));const result=avg(local);result.utc=avg(utc);return result;
+}
 function isPeakHour(day,hour){return bridge.tariffFraction(day,hour)>0}
 // Optional municipality label only. It never affects electricity cost calculations.
 async function municipalityFor(postcode,place){
@@ -128,10 +157,11 @@ function makeData(weather,prices,days,high,low,markup,energyTax,includeVat,suppo
  const list=[],factor=includeVat?1.25:1;
  for(const day of days){
   const dayTax=energyTax;
-  for(let hour=0;hour<24;hour++){
-  const hh=String(hour).padStart(2,'0'),key=`${day}T${hh}`,
-   spot=prices.has(key)?prices.get(key):null,peak=isPeakHour(day,hour),fraction=bridge.tariffFraction(day,hour),netTariff=high==null||low==null?null:high*fraction+low*(1-fraction);
-  list.push({day,hour,key,peak,temp:weather.get(key)??null,
+  for(const {t,hour,wall} of calendarHours(day)){
+  if($('range')?.value==='mtd'&&t>=Math.floor(Date.now()/3600000)*3600)continue;
+  const key=wall+'@'+t,
+   spot=prices.utc?prices.utc.get(t)??null:prices.get(wall)??null,peak=isPeakHour(day,hour),fraction=bridge.tariffFraction(day,hour),netTariff=high==null||low==null?null:high*fraction+low*(1-fraction);
+  list.push({day,hour,key,t,wall,peak,temp:weather.get(t)??(calendarHours(day).filter(x=>x.hour===hour).length===1?weather.get(wall):null)??null,
    spot:spot==null?null:spot*factor,tariff:netTariff==null?null:netTariff*factor,markup:markup==null?null:markup*factor,
    tax:dayTax==null?null:dayTax*factor,support,baseSpot:spot,baseTax:dayTax,factor,highRate:high,lowRate:low,baseMarkup:markup,
    grossTotal:[spot,netTariff,markup,dayTax].some(v=>v==null)?null:(spot+netTariff+markup+dayTax)*factor,
@@ -155,25 +185,32 @@ function heatModel(visibleOnly=false){
  };
 }
 function table(data){
+ if(!$('hourlyTableDetail')?.open)return;
  const model=heatModel();
  let html='',prev='';
  for(const p of data){
   if(p.day!==prev){html+=`<tr class="day"><td colspan="10">${p.day}</td></tr>`;prev=p.day}
-  html+=`<tr class="${p.peak?'peak-hour':''}"><td>${String(p.hour).padStart(2,'0')}:00</td><td>${fmt(p.temp)}</td><td>${fmt(p.spot)}</td><td>${fmt(p.tariff)}</td><td>${fmt(p.markup)}</td><td>${fmt(p.tax)}</td><td>${fmt(p.support,2)}</td><td><strong>${fmt(p.total)}</strong></td><td>${fmt(model.energy(p),2)}</td><td>${fmt(model.cost(p),2)}</td></tr>`;
+  html+=`<tr class="${p.peak?'peak-hour':''}"><td>${String(p.hour).padStart(2,'0')}:00${p.t!=null&&typeof calendarHours==='function'&&calendarHours(p.day).filter(x=>x.hour===p.hour).length>1?' ('+new Date(p.t*1000).toISOString().slice(11,16)+' UTC)':''}</td><td>${fmt(p.temp)}</td><td>${fmt(p.spot)}</td><td>${fmt(p.tariff)}</td><td>${fmt(p.markup)}</td><td>${fmt(p.tax)}</td><td>${fmt(p.support,2)}</td><td><strong>${fmt(p.total)}</strong></td><td>${fmt(model.energy(p),2)}</td><td>${fmt(model.cost(p),2)}</td></tr>`;
  }$('rows').innerHTML=html;const labels=[...document.querySelectorAll('thead th')].map(e=>I18n.rawText(e));for(const tr of $('rows').querySelectorAll('tr:not(.day)'))[...tr.cells].forEach((td,i)=>td.dataset.label=labels[i]||'');
 }
 // Sum unrounded hourly costs by calendar date, without treating missing values as zero.
 function dailyHeatingTotals(data,vals){
  const groups=new Map();
  data.forEach((p,i)=>{let g=groups.get(p.day);if(!g){g={day:p.day,start:i,end:i,total:0,count:0,hours:new Set()};groups.set(p.day,g);}g.end=i;const v=vals[i];if(Number.isFinite(v)){g.total+=v;g.count++;g.hours.add(p.hour);}});
- return [...groups.values()].map(g=>({...g,complete:g.count===24&&g.hours.size===24&&g.end-g.start+1===24}));
+ return [...groups.values()].map(g=>({...g,complete:g.count===g.end-g.start+1&&g.count===(typeof calendarHours==='function'?calendarHours(g.day).length:24)}));
 }
 // UI-only state: keyed by the same source identity used for stable colours.
 const hiddenSources=new Set();
 const sourceKey=source=>source.key??JSON.stringify([source.name,source.ordinal]);
 function renderSourceLegend(data=current){
- const el=$('sourceLegend');if(!el||!el.replaceChildren)return;
- const series=consumption.series||[];el.hidden=!series.length;
+ const compare=!!$('showHwHourly')?.checked,summary=$('metrics'),costLegend=$('applianceCostLegend'),compareLegend=$('hwHourlyLegend');
+ if(costLegend)costLegend.hidden=compare;if(compareLegend)compareLegend.hidden=!compare;if(summary)summary.hidden=compare;
+ for(const id of ['tempLegend','totalPriceLegend','spotPriceLegend','dailyModelLegend']){const el=$(id);if(el)el.hidden=compare;}
+ const normalTitle=$('dailyChartNormalTitle'),comparisonTitle=$('dailyChartComparisonTitle');if(normalTitle)normalTitle.hidden=compare;if(comparisonTitle)comparisonTitle.hidden=!compare;
+ const el=$('sourceLegend');if(!el)return;
+ const series=consumption.series||[];el.hidden=compare||!series.length;
+ // Keep the existing source controls and selection state when comparison is enabled.
+ if(compare||!el.replaceChildren)return;
  const counts=new Map();for(const x of series)counts.set(x.name,(counts.get(x.name)||0)+1);
  const entries=series.map(source=>({key:sourceKey(source),color:source.color,label:source.name+(counts.get(source.name)>1?' #'+source.ordinal:'')}));
  // Keep existing buttons during chart redraws, including keyboard focus.
@@ -196,43 +233,93 @@ function plot(data,updateStatus=true){
  renderSourceLegend(data);
  const canvas=$('chart'),ratio=window.devicePixelRatio||1,w=Math.max(160,canvas.parentElement.clientWidth),h=w<650?350:430;
  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);canvas.style.height=h+'px';const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
- const n=data.length;if(!n)return;const compact=w<650,left=compact?33:51,priceGutter=compact?41:58,costGutter=compact?42:66,right=priceGutter+costGutter,top=32,bottom=52,cw=Math.max(1,w-left-right),ch=h-top-bottom;
- const dark=document.documentElement.dataset.theme==='dark',tempColor=dark?'#6dd2e4':'#087f89',priceColor=chartColor('#1263b5'),costColor=chartColor('#b45309');
- const model=heatModel(true),fullModel=heatModel(),vals=data.map(model.cost),valid=data.map(fullModel.cost).filter(Number.isFinite),daily=dailyHeatingTotals(data,vals),dayTotals=new Map(daily.map(g=>[g.day,g])),dailyEnergy=new Map(dailyHeatingTotals(data,data.map(model.energy)).map(g=>[g.day,g]));
- const fullStacks=data.map(p=>stackBounds(fullModel.parts(p).filter(x=>Number.isFinite(x.cost))));
- const stacks=data.map(p=>stackBounds(model.parts(p).filter(x=>Number.isFinite(x.cost))));
+ const n=data.length;if(!n)return;const hw=typeof measuredHours!=='undefined'&&!!$('showHwHourly')?.checked;
+ canvas.setAttribute?.('aria-label',I18n.resolve(hw?'s_0b4560ada0a4':'s_6694a013a7e8'));
+ const fullModel=heatModel(),model=hw?fullModel:heatModel(true);
+ const modelledValues=hw?data.map(fullModel.energy):[],hwValues=hw?data.map(p=>measuredHours.get(p.t)??null):[];
+ const hwMax=Math.max(1,...modelledValues.filter(Number.isFinite),...hwValues.filter(Number.isFinite));
+ const compact=w<650,left=compact?33:51,priceGutter=hw?0:(compact?41:58),costGutter=hw?0:(compact?42:66),hwGutter=hw?(compact?42:66):0,right=priceGutter+costGutter+hwGutter,top=32,bottom=52,cw=Math.max(1,w-left-right),ch=h-top-bottom;
+ const dark=document.documentElement.dataset.theme==='dark',tempColor=dark?'#6dd2e4':'#087f89',priceColor=chartColor('#1263b5'),costColor=chartColor('#b45309'),modelledColor='#d97706',hwColor='#8b5cf6';
+ const vals=data.map(model.cost),valid=data.map(fullModel.cost).filter(Number.isFinite),daily=dailyHeatingTotals(data,vals),dayTotals=new Map(daily.map(g=>[g.day,g])),dailyEnergy=new Map(dailyHeatingTotals(data,data.map(model.energy)).map(g=>[g.day,g]));
+ // Meter readings are whole-hour kWh. Price is the configured hourly total
+ // including VAT/tariffs/tax/markup as applicable and minus manual support.
+ // Missing price makes cost unknown without discarding valid measured energy.
+ const hwCosts=hw?data.map((p,i)=>Number.isFinite(hwValues[i])&&Number.isFinite(p.total)?hwValues[i]*p.total/100:null):[];
+ const hwDailyCost=new Map(hw?dailyHeatingTotals(data,hwCosts).map(g=>[g.day,g]):[]);
+ const hwDailyEnergy=new Map(hw?dailyHeatingTotals(data,hwValues).map(g=>[g.day,g]):[]);
+ const fullStacks=hw?[]:data.map(p=>stackBounds(fullModel.parts(p).filter(x=>Number.isFinite(x.cost))));
+ const stacks=hw?[]:data.map(p=>stackBounds(model.parts(p).filter(x=>Number.isFinite(x.cost))));
  const temps=data.map(p=>p.temp).filter(Number.isFinite),prices=data.flatMap(p=>[p.total,p.spot]).filter(Number.isFinite);
  const extent=(arr,minimumSpan)=>{if(!arr.length)return [0,minimumSpan];const min=Math.min(...arr),max=Math.max(...arr),pad=Math.max((max-min)*.12,minimumSpan*.12);return [Math.floor(min-pad),Math.ceil(max+pad)]};
  const [tmin,tmax]=extent(temps,10),[pmin,pmax]=extent(prices,40),clo=Math.min(0,...valid,...fullStacks.flatMap(s=>s.map(p=>p.b))),chi=Math.max(1,...valid,...fullStacks.flatMap(s=>s.map(p=>p.b)));
- const x=i=>left+cw*(i+.5)/n,yT=v=>top+ch*(tmax-v)/(tmax-tmin),yP=v=>top+ch*(pmax-v)/(pmax-pmin),yC=v=>top+ch*(chi-v)/(chi-clo);
+ const x=i=>left+cw*(i+.5)/n,yT=v=>top+ch*(tmax-v)/(tmax-tmin),yP=v=>top+ch*(pmax-v)/(pmax-pmin),yC=v=>top+ch*(chi-v)/(chi-clo),yHW=v=>top+ch*(1-v/hwMax);
  // Shade the exact same high tariff hours as the original price chart.
  ctx.fillStyle=chartColor('rgba(230,65,65,0.12)');for(let i=0;i<n;i++)if(data[i].peak)ctx.fillRect(left+cw*i/n,top,cw/n+.2,ch);
  ctx.font=(compact?'10':'12')+'px system-ui';ctx.lineWidth=1;
- for(let j=0;j<=5;j++){const f=j/5,yy=top+ch*f;ctx.strokeStyle=chartColor('#e4eaf1');ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(left+cw,yy);ctx.stroke();ctx.fillStyle=tempColor;ctx.textAlign='right';ctx.fillText(I18n.resolve(fmt(tmax-(tmax-tmin)*f,1)),left-5,yy+4);ctx.fillStyle=priceColor;ctx.textAlign='left';ctx.fillText(I18n.resolve(fmt(pmax-(pmax-pmin)*f,0)),left+cw+5,yy+4);ctx.fillStyle=costColor;ctx.fillText(I18n.resolve(fmt(chi-(chi-clo)*f,1)),left+cw+priceGutter+4,yy+4);}
- ctx.font='bold '+(compact?'10':'11')+'px system-ui';ctx.fillStyle=tempColor;ctx.textAlign='right';ctx.fillText(I18n.resolve('°C'),left-5,15);ctx.fillStyle=priceColor;ctx.textAlign='left';ctx.fillText(I18n.resolve('öre/kWh'),left+cw+4,15);ctx.fillStyle=costColor;ctx.fillText(I18n.resolve("s_e991463c1731"),left+cw+priceGutter+4,15);
+ for(let j=0;j<=5;j++){
+  const f=j/5,yy=top+ch*f;ctx.strokeStyle=chartColor('#e4eaf1');ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(left+cw,yy);ctx.stroke();
+  if(hw){ctx.textAlign='left';ctx.fillStyle=chartColor('#607084');ctx.fillText(fmt(hwMax*(1-f),1),left+cw+4,yy+4);}
+  else{ctx.fillStyle=tempColor;ctx.textAlign='right';ctx.fillText(I18n.resolve(fmt(tmax-(tmax-tmin)*f,1)),left-5,yy+4);ctx.fillStyle=priceColor;ctx.textAlign='left';ctx.fillText(I18n.resolve(fmt(pmax-(pmax-pmin)*f,0)),left+cw+5,yy+4);ctx.fillStyle=costColor;ctx.fillText(I18n.resolve(fmt(chi-(chi-clo)*f,1)),left+cw+priceGutter+4,yy+4);}
+ }
+ ctx.font='bold '+(compact?'10':'11')+'px system-ui';
+ if(hw){ctx.textAlign='left';ctx.fillStyle=chartColor('#607084');ctx.fillText('kWh',left+cw+4,15);}
+ else{ctx.fillStyle=tempColor;ctx.textAlign='right';ctx.fillText(I18n.resolve('°C'),left-5,15);ctx.fillStyle=priceColor;ctx.textAlign='left';ctx.fillText(I18n.resolve('öre/kWh'),left+cw+4,15);ctx.fillStyle=costColor;ctx.fillText(I18n.resolve("s_e991463c1731"),left+cw+priceGutter+4,15);}
  // Date dividers and daily cost / heating electricity annotations behind the data series.
- for(const g of daily){if(g.start){ctx.strokeStyle=chartColor('#a6b3c3');ctx.setLineDash([4,4]);ctx.beginPath();const xx=left+cw*g.start/n;ctx.moveTo(xx,top);ctx.lineTo(xx,top+ch);ctx.stroke();ctx.setLineDash([]);}ctx.fillStyle=chartColor('#33455b');ctx.textAlign='center';ctx.font='bold 11px system-ui';ctx.fillText(I18n.resolve(g.day.slice(5)),(x(g.start)+x(g.end))/2,h-9);}
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=dark?'#c2e6d3':'#426d59';ctx.globalAlpha=.78;
- for(const g of daily){
-  const width=cw*(g.end-g.start+1)/n,center=(x(g.start)+x(g.end))/2,energy=dailyEnergy.get(g.day);
-  const label=(g.count?fmt(g.total,0)+(g.complete?'':'*'):'–')+' kr';
-  const energyLabel=(energy?.count?fmt(energy.total,0)+(energy.complete?'':'*'):'–')+' kWh';
-  let size=Math.min(32,Math.max(9,width*.36));ctx.font=`bold ${size}px system-ui`;
+ const dateEvery=Math.max(1,Math.ceil(daily.length*48/cw));
+ for(const [di,g] of daily.entries()){if(g.start){ctx.strokeStyle=chartColor('#a6b3c3');ctx.setLineDash([4,4]);ctx.beginPath();const xx=left+cw*g.start/n;ctx.moveTo(xx,top);ctx.lineTo(xx,top+ch);ctx.stroke();ctx.setLineDash([]);}ctx.fillStyle=chartColor('#33455b');ctx.textAlign='center';ctx.font='bold 11px system-ui';if(di%dateEvery===0)ctx.fillText(I18n.resolve(g.day.slice(5)),(x(g.start)+x(g.end))/2,h-9);}
+ const dailyLabel=(group,unit,digits=0)=>(group?.count?fmt(group.total,digits)+(group.complete?'':'*'):'–')+' '+unit;
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=.78;
+ const drawPair=(costGroup,energyGroup,width,center,y,color,maxSize=32,anchor=null)=>{
+  const label=dailyLabel(costGroup,'kr'),energyLabel=dailyLabel(energyGroup,'kWh');ctx.fillStyle=color;
+  let size=Math.min(maxSize,Math.max(9,width*.36));ctx.font=`bold ${size}px system-ui`;
   const measured=ctx.measureText(label).width;if(measured>width-4){size=Math.max(7,size*(width-4)/measured);ctx.font=`bold ${size}px system-ui`;}
-  ctx.fillText(label,center,top+ch*.28,Math.max(1,width-4));
   let energySize=Math.max(7,size*.82);ctx.font=`bold ${energySize}px system-ui`;
   const energyMeasured=ctx.measureText(energyLabel).width;if(energyMeasured>width-4){energySize=Math.max(7,energySize*(width-4)/energyMeasured);ctx.font=`bold ${energySize}px system-ui`;}
-  ctx.fillText(energyLabel,center,top+ch*.28+(size+energySize)/2+4,Math.max(1,width-4));
+  // Place the complete pair inside the plot bounds, accounting for the fitted font sizes.
+  const pad=8,gap=4;
+  if(anchor==='top')y=top+pad+size/2;
+  else if(anchor==='bottom')y=top+ch-pad-energySize-size/2-gap;
+  ctx.font=`bold ${size}px system-ui`;
+  ctx.fillText(label,center,y,Math.max(1,width-4));
+  ctx.font=`bold ${energySize}px system-ui`;
+  ctx.fillText(energyLabel,center,y+(size+energySize)/2+gap,Math.max(1,width-4));
+ };
+ for(const g of daily){
+  const width=cw*(g.end-g.start+1)/n;if(width<(hw?32:48))continue;const center=(x(g.start)+x(g.end))/2,energy=dailyEnergy.get(g.day);
+  if(hw){
+   drawPair(g,energy,width,center,top,modelledColor,26,'top');
+   drawPair(hwDailyCost.get(g.day),hwDailyEnergy.get(g.day),width,center,top+ch,hwColor,26,'bottom');
+  }else drawPair(g,energy,width,center,top+ch*.28,dark?'#c2e6d3':'#426d59');
  }ctx.restore();
  ctx.save();ctx.beginPath();ctx.rect(left,top,cw,ch);ctx.clip();ctx.globalAlpha=.66;
- vals.forEach((v,i)=>{if(!Number.isFinite(v))return;const stack=stacks[i];if(!fullStacks[i].length){ctx.fillStyle=v>=0?costColor:chartColor('#287e87');ctx.fillRect(x(i)-cw/n*.43,Math.min(yC(v),yC(0)),Math.max(.5,cw/n*.86),Math.abs(yC(v)-yC(0)));return;}for(const part of stack){if(part.cost===0)continue;ctx.fillStyle=part.color;ctx.fillRect(x(i)-cw/n*.43,Math.min(yC(part.a),yC(part.b)),Math.max(.5,cw/n*.86),Math.abs(yC(part.a)-yC(part.b)));}});ctx.globalAlpha=1;
+ if(!hw)vals.forEach((v,i)=>{if(!Number.isFinite(v))return;const stack=stacks[i];if(!fullStacks[i].length){ctx.fillStyle=v>=0?costColor:chartColor('#287e87');ctx.fillRect(x(i)-cw/n*.43,Math.min(yC(v),yC(0)),Math.max(.5,cw/n*.86),Math.abs(yC(v)-yC(0)));return;}for(const part of stack){if(part.cost===0)continue;ctx.fillStyle=part.color;ctx.fillRect(x(i)-cw/n*.43,Math.min(yC(part.a),yC(part.b)),Math.max(.5,cw/n*.86),Math.abs(yC(part.a)-yC(part.b)));}});ctx.globalAlpha=1;
  const line=(field,color,y,broken=false)=>{ctx.beginPath();ctx.lineWidth=broken?1.6:2.5;ctx.strokeStyle=color;ctx.setLineDash(broken?[5,4]:[]);let started=false;data.forEach((p,i)=>{if(!Number.isFinite(p[field])){started=false;return;}if(!started){ctx.moveTo(x(i),y(p[field]));started=true;}else ctx.lineTo(x(i),y(p[field]));});ctx.stroke();ctx.setLineDash([]);};
- line('spot',chartColor('#8a94a6'),yP,true);line('total',priceColor,yP);line('temp',tempColor,yT);ctx.restore();
- const hourStep=n>72?24:Math.max(3,3*Math.ceil(24*n/Math.max(1,cw)/3));for(let i=0;i<n;i+=hourStep){ctx.fillStyle=chartColor('#607084');ctx.font=(compact?'10':'12')+'px system-ui';ctx.textAlign='center';ctx.fillText(I18n.resolve(String(data[i].hour).padStart(2,'0')),x(i),h-bottom+19);}
- const np=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));const nowIndex=data.findIndex(p=>p.key===`${np.year}-${np.month}-${np.day}T${np.hour}`);
+ if(!hw){line('spot',chartColor('#8a94a6'),yP,true);line('total',priceColor,yP);line('temp',tempColor,yT);}
+ if(hw){
+  const energyLine=(values,color,width,dashed=false)=>{
+   ctx.setLineDash(dashed?[5,4]:[]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();let started=false;
+   values.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return;}if(!started){ctx.moveTo(x(i),yHW(v));started=true;}else ctx.lineTo(x(i),yHW(v));});ctx.stroke();ctx.setLineDash([]);
+   values.forEach((v,i)=>{if(Number.isFinite(v)&&!Number.isFinite(values[i-1])&&!Number.isFinite(values[i+1])){ctx.fillStyle=color;ctx.fillRect(x(i)-1.5,yHW(v)-1.5,3,3);}});
+  };
+  energyLine(hwValues,hwColor,2.1);energyLine(modelledValues,modelledColor,1.8,true);
+ }
+ ctx.restore();
+ const hourStep=n>300?24*dateEvery:n>72?24:Math.max(3,3*Math.ceil(24*n/Math.max(1,cw)/3));for(let i=0;i<n;i+=hourStep){ctx.fillStyle=chartColor('#607084');ctx.font=(compact?'10':'12')+'px system-ui';ctx.textAlign='center';ctx.fillText(I18n.resolve(String(data[i].hour).padStart(2,'0')),x(i),h-bottom+19);}
+ const np=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));const nowIndex=data.findIndex(p=>p.t===Math.floor(Date.now()/3600000)*3600||p.key===`${np.year}-${np.month}-${np.day}T${np.hour}`);
  if(nowIndex>=0){const markerX=left+cw*(nowIndex+(Number(np.minute)*60+Number(np.second))/3600)/n;ctx.save();ctx.strokeStyle=chartColor('#dc2626');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(markerX,top);ctx.lineTo(markerX,top+ch);ctx.stroke();ctx.fillStyle=chartColor('#dc2626');ctx.font='bold 11px system-ui';const alignRight=markerX>left+cw-85;ctx.textAlign=alignRight?'right':'left';ctx.fillText(I18n.resolve("s_fe18013d93d2 "+np.hour+':'+np.minute),markerX+(alignRight?-4:4),top+12);ctx.restore();}
- canvas.onmousemove=e=>{const r=canvas.getBoundingClientRect(),px=(e.clientX-r.left)*w/Math.max(1,r.width);if(px<left||px>left+cw){canvas.title='';return;}const i=Math.max(0,Math.min(n-1,Math.floor((px-left)/cw*n))),p=data[i],g=dayTotals.get(p.day);canvas.title=`${p.key.replace('T',' ')}s_534b9e6d8871 ${fmt(p.temp)} s_ba1f302f7ad3 ${fmt(p.spot)} s_736d7148bd0a ${fmt(p.total)} s_90cad48e38d5 ${fmt(model.energy(p),2)} s_9d365678aa61 ${fmt(vals[i],2)} s_6e1081606461 ${p.peak?"s_7f9777254fc1":"s_b99644f16e44"}`;if(g)canvas.title+=g.count?` | ${g.complete?"s_efbcf6de9ba9":"s_a068d0cfd54f"}: ${fmt(g.total,2)} s_570344062803${g.count}s_97877dc6ab5f`:" s_be9d84bd8287";const parts=model.parts(p);if(parts.length)canvas.title+='\n'+parts.map(x=>`${x.name}${parts.filter(y=>y.name===x.name).length>1?' #'+x.ordinal:''}: ${fmt(x.energy,2)} kWh · ${fmt(x.cost,2)} kr`).join('\n');};
- if(updateStatus){$('heatStatus').textContent=valid.length?"s_0226d0e3356e": "s_81b717c00c09";
+ canvas.onmousemove=e=>{const r=canvas.getBoundingClientRect(),px=(e.clientX-r.left)*w/Math.max(1,r.width);if(px<left||px>left+cw){canvas.title='';return;}const i=Math.max(0,Math.min(n-1,Math.floor((px-left)/cw*n))),p=data[i],g=dayTotals.get(p.day);
+ if(hw){
+  const value=(v,unit)=>Number.isFinite(v)?fmt(v,2)+' '+unit:'–';
+  const stamp=(p.wall||p.key).replace('T',' ')+':00'+(p.t!=null?' ('+new Date(p.t*1000).toISOString().slice(11,16)+' UTC)':'');
+  const label=I18n.resolve('s_76fd594f301a'),costLabel=I18n.resolve('s_420e5869f76f');
+  canvas.title=stamp+'\n'+label+': '+value(modelledValues[i],'kWh')+' · '+costLabel+': '+value(vals[i],'kr')
+   +'\nHomeWizard: '+value(hwValues[i],'kWh')+' · '+costLabel+': '+value(hwCosts[i],'kr')
+   +'\n'+I18n.resolve('s_56924db1de50')+': '+dailyLabel(g,'kr',2)+' · '+dailyLabel(dailyEnergy.get(p.day),'kWh',2)
+   +'\n'+I18n.resolve('s_000293cc7fe5')+': '+dailyLabel(hwDailyCost.get(p.day),'kr',2)+' · '+dailyLabel(hwDailyEnergy.get(p.day),'kWh',2);
+  return;
+ }
+ canvas.title=`${(p.wall||p.key).replace('T',' ')+(p.t!=null?' ('+new Date(p.t*1000).toISOString().slice(11,16)+' UTC)':'')}s_534b9e6d8871 ${fmt(p.temp)} s_ba1f302f7ad3 ${fmt(p.spot)} s_736d7148bd0a ${fmt(p.total)} s_90cad48e38d5 ${fmt(model.energy(p),2)} s_9d365678aa61 ${fmt(vals[i],2)} s_6e1081606461 ${p.peak?"s_7f9777254fc1":"s_b99644f16e44"}`;if(g)canvas.title+=g.count?` | ${g.complete?"s_efbcf6de9ba9":"s_a068d0cfd54f"}: ${fmt(g.total,2)} s_570344062803${g.count}s_97877dc6ab5f`:" s_be9d84bd8287";const parts=model.parts(p);if(parts.length)canvas.title+='\n'+parts.map(x=>`${x.name}${parts.filter(y=>y.name===x.name).length>1?' #'+x.ordinal:''}: ${fmt(x.energy,2)} kWh · ${fmt(x.cost,2)} kr`).join('\n');};
+ if(updateStatus){$('heatStatus').textContent=hw&&modelledValues.some(Number.isFinite)?'s_ca4165c6e65e':valid.length?"s_0226d0e3356e": "s_81b717c00c09";
   const w=consumption.warmup;if(w)$('heatStatus').textContent+=" · s_54a000000001: "+w.knownHours+" / "+(w.knownHours+w.syntheticHours)+" s_54a000000002"+(w.syntheticHours?" · "+w.syntheticHours+" s_54a000000003":"")+".";
   if(consumption.missing.length)$('heatStatus').textContent+=" s_c080c98ff544 "+consumption.missing.join(', ')+'.';
  }
@@ -252,7 +339,7 @@ async function update(){
   $('taxInfo').textContent='';
   // Do not block weather/price retrieval or cost calculations on optional municipality metadata.
   municipalityFor(postcode,place).then(name=>{if(request===generation)$('taxInfo').textContent=name?"s_072679a093cd "+name:'';});
-  const [weatherResult,priceResults,warmupResult]=await Promise.all([getWeather(place.lat,place.lon,days).then(x=>({value:x})).catch(e=>({error:e.message})),Promise.all(days.map(day=>getPrices(day,$('zone').value))),getWarmupWeather(place.lat,place.lon,days[0])]);
+  const [weatherResult,priceResults,warmupResult]=await Promise.all([(typeof displayedWeather==='function'?displayedWeather(place.lat,place.lon,days):getWeather(place.lat,place.lon,days)).then(x=>({value:x})).catch(e=>({error:e.message})),(typeof priceDays==='function'?priceDays(days,zone,()=>request===generation):Promise.all(days.map(day=>getPrices(day,zone)))),getWarmupWeather(place.lat,place.lon,days[0])]);
   if(request!==generation)return;
   const weather=weatherResult.value?.map||new Map();
   const prices=hourlyPrices(priceResults.flatMap(x=>x.data));
@@ -265,8 +352,10 @@ async function update(){
   else {if(!current.some(x=>x.temp!==null))errors.push("s_d54638f03168");for(const w of weatherResult.value.warnings)errors.push(w)}
   const priceMissing=priceResults.map((p,i)=>p.error?days[i]:null).filter(Boolean);
   if(priceMissing.length)errors.push("s_94e613e05eaa "+priceMissing.join(', ')+" s_b38b78d6a191");
+  const incompleteHistory=$('range').value==='previous_month'&&current.some(p=>('spot' in p&&!Number.isFinite(p.spot))||!Number.isFinite(p.temp));
+  if(incompleteHistory&&!errors.length)errors.push('s_94e613e05eaa '+days[0]+' – '+days.at(-1)+' s_b38b78d6a191');
   lastFetchOK=!errors.length;button.hidden=lastFetchOK;if([high,low,markup,energyTax].some(v=>v==null))errors.unshift("s_c7100654d6d3");status.className=errors.length?'status error':'status';
-  status.textContent=`s_3a5ecca188c0 ${new Date().toLocaleTimeString('sv-SE')} · ${days[0]} – ${days[days.length-1]} · ${$('zone').value}. `+(errors.length?errors.join(' | '):"s_6c301a82db19");
+  status.textContent=`s_3a5ecca188c0 ${new Date().toLocaleTimeString('sv-SE')} · ${days[0]} – ${days[days.length-1]} · ${$('zone').value}. `+(errors.length?errors.join(' | '):"s_6c301a82db19") + ($('range').value==='mtd'?' s_8b0c02e03f3b':'');
  }catch(e){if(request===generation){button.hidden=false;status.className='status error';status.textContent="s_617062906764 "+e.message;}}
  finally{fetching=false;button.disabled=false;if(pendingRefresh){pendingRefresh=false;ensureFresh(true);}}
 }
@@ -283,16 +372,16 @@ async function updateSupportEstimate(zone,known){
  if(!['2026-10','2026-11','2026-12'].includes(month)){info.textContent="s_7f96c9216e84"+tail;return;}
  info.textContent="s_2c4e850c8710"+tail;
  const dates=Array.from({length:Number(today.slice(8))},(_,i)=>month+'-'+String(i+1).padStart(2,'0'));
- const all=new Map(known);const missing=dates.filter(d=>Array.from({length:24},(_,h)=>d+'T'+String(h).padStart(2,'0')).some(k=>!all.has(k)));
- for(let i=0;i<missing.length;i+=6){const results=await Promise.all(missing.slice(i,i+6).map(d=>getPrices(d,zone)));if(req!==supportRequest)return;for(const [k,v] of hourlyPrices(results.flatMap(r=>r.data)))all.set(k,v);}
- const vals=[...all].filter(([k,v])=>k.slice(0,7)===month&&k.slice(0,10)<=today&&Number.isFinite(v)).map(([,v])=>v);
+ const all=new Map(known.utc||[]);const expected=dates.flatMap(calendarHours);const missing=dates.filter(d=>calendarHours(d).some(k=>!all.has(k.t)));
+ for(let i=0;i<missing.length;i+=6){const results=await Promise.all(missing.slice(i,i+6).map(d=>getPrices(d,zone)));if(req!==supportRequest)return;for(const [k,v] of hourlyPrices(results.flatMap(r=>r.data)).utc)all.set(k,v);}
+ const vals=expected.map(h=>all.get(h.t)).filter(Number.isFinite);
  if(req!==supportRequest)return;
- if(vals.length!==dates.length*24){info.textContent="s_3c3c25b473c9"+tail;return;}
+ if(vals.length!==expected.length){info.textContent="s_3c3c25b473c9"+tail;return;}
  const avg=vals.reduce((a,b)=>a+b,0)/vals.length,estimate=Math.max(0,avg-150)*0.9;
  info.innerHTML="<strong>s_84d2d2b92e5e "+fmt(estimate,2)+' öre/kWh</strong> ('+zone+"s_37c32f12d1bb "+fmt(avg,2)+" s_aa45c721aee6"+tail;
 }
 
-let demoRange=false;try{demoRange=window.parent!==window&&window.parent.document.querySelector('meta[name=energy-demo]')?.content==='1';}catch{}const dailyRangeKey=demoRange?'energy-daily-demo-range':'energy-daily-range';let rangePreference='all';try{const p=(localStorage.getItem(dailyRangeKey)??(!demoRange?localStorage.getItem('heating-daily-range'):null));if(['past','future','all'].includes(p))rangePreference=p;}catch{};
+let demoRange=false;try{demoRange=window.parent!==window&&window.parent.document.querySelector('meta[name=energy-demo]')?.content==='1';}catch{}const dailyRangeKey=demoRange?'energy-daily-demo-range':'energy-daily-range';let rangePreference='all';try{const p=(localStorage.getItem(dailyRangeKey)??(!demoRange?localStorage.getItem('heating-daily-range'):null));if(['past','future','all','mtd','previous_month'].includes(p))rangePreference=p;}catch{};
 const settingIds=['postcode','coords','zone','range','high','low','markup','energyTax','tariffVat'];
 function readNum(id){const e=$(id);return e.value.trim()!==''&&Number.isFinite(e.valueAsNumber)&&(id==='markup'||e.valueAsNumber>=0)?e.valueAsNumber:null;}
 function readSettings(){const o={};for(const id of settingIds){const el=$(id);if(el.type==='checkbox')o[id]=el.checked;else if(el.type==='number'){const v=readNum(id);if(v!==null&&(v>=0||id==='markup'))o[id]=v;}else o[id]=el.value;}return o;}
@@ -300,8 +389,8 @@ function settingsFingerprint(o){return JSON.stringify(Object.fromEntries(Object.
 function store(){if(bridge){const v=readSettings();rangePreference=v.range;try{localStorage.setItem(dailyRangeKey,rangePreference);}catch{}settingsKey=settingsFingerprint(bridge.context().settings);}}
 function renderPropertyLabels(){for(const id of settingIds.filter(x=>x!=='range')){const node=$(id);let out=$('property-value-'+id);if(!out){out=document.createElement('span');out.id='property-value-'+id;out.className='property-readout';node.classList.add('property-data-control');node.tabIndex=-1;node.setAttribute('aria-hidden','true');if(id==='tariffVat'){const parent=node.parentElement;const wrapper=document.createElement('div');wrapper.className='property-vat-readout';const caption=document.createElement('span');caption.textContent="s_75e5a6df8561";wrapper.append(caption,node,out);parent.replaceWith(wrapper);}else{const caption=node.previousElementSibling;if(caption){caption.removeAttribute('for');caption.id='property-caption-'+id;out.setAttribute('aria-labelledby',caption.id);}node.after(out);}}let v=node.value;let empty=v.trim()==='';if(id==='tariffVat'){v=node.checked?"s_ba829a98b799":"s_bef1fd9e5cae";empty=false;}else if(node.type==='number'&&!empty){v=fmt(Number(v),1);}out.textContent=empty?(id==='coords'?"s_dc12bec5d71f":"s_dd1841d29502"):v;out.dataset.unset=String(empty);}}
 function restore(v){v={...v,range:rangePreference};for(const id of settingIds){const el=$(id);if(el.type==='checkbox')el.checked=v[id]??el.defaultChecked;else if(el.tagName==='SELECT')el.value=v[id]??Array.from(el.options).find(o=>o.defaultSelected)?.value??'';else el.value=v[id]??el.defaultValue;}delete v.range;settingsKey=settingsFingerprint(v);renderPropertyLabels();}
-function clearResults(){$('taxInfo').textContent='';$('supportInfo').textContent='';current=[];warmupWeather=new Map();consumption={hours:[],active:[],missing:[]};cachedPlace='';renderSourceLegend();$('rows').replaceChildren();$('metrics').replaceChildren();for(const id of ['chart']){const c=$(id);c.getContext('2d').clearRect(0,0,c.width,c.height);} $('heatStatus').textContent="s_f49f0dc6e0ed";}
-function redraw(){if(!current.length)return;consumption=bridge.estimate(current,warmupWeather);table(current);plot(current);metrics(current,cachedPlace);}
+function clearResults(){if(typeof resetHourly==='function'){resetHourly();if($('showHwHourly')?.checked)$('hwHourlyStatus').textContent='s_d21b3dcda24d';}$('taxInfo').textContent='';$('supportInfo').textContent='';current=[];warmupWeather=new Map();consumption={hours:[],active:[],missing:[]};cachedPlace='';renderSourceLegend();$('rows').replaceChildren();$('metrics').replaceChildren();for(const id of ['chart']){const c=$(id);c.getContext('2d').clearRect(0,0,c.width,c.height);} $('heatStatus').textContent="s_f49f0dc6e0ed";}
+function redraw(){if(!current.length)return;consumption=bridge.estimate(current,warmupWeather);table(current);plot(current);metrics(current,cachedPlace);if(typeof syncHourly==='function')syncHourly();}
 // The chart can rerender cached values without a network request. Refresh only
 // the active view and coalesce range/property changes while requests run.
 const DATA_MAX_AGE=30*60*1000, RETRY_AGE=10*60*1000;
@@ -310,10 +399,35 @@ function fetchKey(){return JSON.stringify([settingsKey,$('range').value,displaye
 function ensureFresh(force=false){
  if(!bridge||!isActive||document.hidden||!validContext())return;
  const key=fetchKey();
+ if(!force&&$('range').value==='previous_month'&&key===lastFetchKey&&lastFetchOK)return;
  if(!force&&key===lastFetchKey&&Date.now()-lastAttempt<(lastFetchOK?DATA_MAX_AGE:RETRY_AGE))return;
  if(fetching){if(key!==lastFetchKey||force){if(lastFetchKey)generation++;supportRequest++;pendingRefresh=true;}return;}
  if(key!==lastFetchKey&&current.length){clearResults();$('retryData').hidden=true;}
  update();
+}
+let measuredHours=new Map(),hwKey='',hwEpoch=0,hwFetched=0,hwPending=false,hwTimer=null,hwAttempts=0;
+function resetHourly(){hwEpoch++;clearTimeout(hwTimer);hwKey='';hwFetched=0;hwPending=false;hwAttempts=0;measuredHours=new Map();}
+function syncHourly(force=false){
+ const checkbox=$('showHwHourly'),status=$('hwHourlyStatus'),legend=$('hwHourlyLegend');
+ if(!checkbox||!status||!legend)return;legend.hidden=!checkbox.checked;status.hidden=!checkbox.checked;if(typeof renderSourceLegend==='function')renderSourceLegend();
+ if(!checkbox.checked){const wasOn=!!hwKey||measuredHours.size>0;resetHourly();if((wasOn||force)&&current.length)plot(current);return;}
+ if(!isActive||document.hidden||!current.length)return;
+ const property=bridge?.context().propertyId;if(!property){resetHourly();if(current.length)plot(current);status.textContent='s_969b3eba9015';return;}
+ const days=displayedDays(),key=JSON.stringify([property,days[0],days.at(-1)]);
+ if(key!==hwKey||force){resetHourly();hwKey=key;if(current.length)plot(current);}
+ if(hwPending||hwFetched&&($('range').value==='previous_month'||Date.now()-hwFetched<300000))return;
+ const token=hwEpoch;hwPending=true;status.textContent=hwAttempts?'s_9d29758b832e':'s_d21b3dcda24d';hwAttempts++;
+ bridge.hourlyHistory(property,days[0],days.at(-1)).then(result=>{
+  if(token!==hwEpoch||!checkbox.checked)return;hwPending=false;
+  if(result.state==='pending'){
+   if(hwAttempts<30){hwTimer=setTimeout(()=>syncHourly(),4000);return;}
+   status.textContent='s_084d41e6cf42';hwFetched=Date.now();return;
+  }
+  hwFetched=Date.now();hwAttempts=0;
+  if(result.state==='ready'){measuredHours=new Map((result.hours||[]).filter(r=>Number.isSafeInteger(r.t)&&Number.isFinite(r.kwh)&&r.kwh>=0).map(r=>[r.t,r.kwh]));const completed=current.filter(p=>p.t<Math.floor(Date.now()/3600000)*3600),count=completed.filter(p=>measuredHours.has(p.t)).length;status.textContent='s_3a4312729ca0: '+count+' / '+completed.length;}
+  else{measuredHours=new Map();status.textContent=result.state==='disconnected'?'s_969b3eba9015':'s_88215f06b70a';}
+  if(current.length)plot(current);
+ }).catch(()=>{if(token!==hwEpoch)return;hwPending=false;hwFetched=Date.now();status.textContent='s_88215f06b70a';});
 }
 let legendConfigName;
 window.dailySync=function(ctx){
@@ -329,11 +443,13 @@ window.dailySync=function(ctx){
 $('elSupport').value='0';
 $('elSupport').addEventListener('input',applySupport);
 $('range').addEventListener('change',()=>{generation++;supportRequest++;store();clearResults();lastFetchKey="";$('retryData').hidden=true;ensureFresh(true);});
+$('hourlyTableDetail').addEventListener('toggle',()=>{if(current.length)table(current)});
+$('showHwHourly').addEventListener('change',()=>syncHourly(true));
 $('retryData').addEventListener('click',()=>ensureFresh(true));
 $('openProperties').addEventListener('click',()=>bridge?.openProperties());
 window.addEventListener('resize',()=>{if(current.length)plot(current)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ensureFresh();});
-setInterval(()=>{if(isActive){if(current.length)plot(current);ensureFresh();}},60000);
+setInterval(()=>{if(isActive){if(current.length)plot(current);syncHourly();ensureFresh();}},60000);
 I18n.onChange(()=>{if(current.length)plot(current);});
 renderPropertyLabels();if(bridge){$('standaloneDailySources').hidden=true;for(const id of settingIds.filter(x=>x!=='range')){const node=$(id);if(node.tagName==='SELECT'||node.type==='checkbox')node.disabled=true;else node.readOnly=true;}window.dailySync(bridge.context());new ResizeObserver(()=>{try{window.frameElement.style.height=Math.ceil(document.querySelector('main').getBoundingClientRect().height+2)+'px';}catch{}}).observe(document.querySelector('main'));}else{$('openProperties').hidden=true;$('status').textContent="s_e46f59f77a04";}
-</script><script src="section-folds.js?v=1.0.0"></script><script src="context-help.js?v=1.0.0"></script></body></html>
+</script><script src="section-folds.js?v=1.1.0"></script><script src="context-help.js?v=1.1.0"></script></body></html>

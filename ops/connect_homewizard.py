@@ -37,7 +37,7 @@ def main():
     www=pwd.getpwnam('www-data');os.setgroups([www.pw_gid]);os.setgid(www.pw_gid);os.setuid(www.pw_uid)
     with sqlite3.connect(DB,timeout=10) as db:
         db.execute('BEGIN IMMEDIATE')
-        if db.execute('PRAGMA user_version').fetchone()[0]not in (9,10,11,12,13,14):sys.exit('Expected Energy Planner schema 9, 10, 11, 12, 13 or 14.')
+        if db.execute('PRAGMA user_version').fetchone()[0]not in (9,10,11,12,13,14,15):sys.exit('Expected Energy Planner schema 9, 10, 11, 12, 13, 14 or 15.')
         row=db.execute('SELECT c.property_id,p.name FROM hw_connections c JOIN properties p ON p.id=c.property_id WHERE c.meter_id=?',(meter,)).fetchone()
         if row:
             if a.property_id!=row[0] or since is None:

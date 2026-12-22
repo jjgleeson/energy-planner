@@ -25,7 +25,7 @@ Object.assign(context,{
  scheduleValid:()=>false,thermalValues:()=>({loss:10,mass:1}),backgroundMode:()=> 'fixed',diagnostics:new Map(),
  roomCatalogue:[{id:'room',name:'Kök'}],zoneGeometry:()=>({area:20,volume:50}),
  weather:{temps:Array(12).fill(10),diurnal:Array(12).fill(2),daily:1},tariff:{year:2026,start:'06',end:'22',weekdays:[],months:[]},
- window:{ENERGY_PLANNER_VERSION:'1.0.0'},
+ window:{ENERGY_PLANNER_VERSION:'1.1.0'},
 });
 vm.createContext(context);
 vm.runInContext(src.slice(src.indexOf('const E='),src.indexOf('const dialog='))+'\n;globalThis.testReport={mainsPhaseRows, mainsHTML, reportHTML, loadReportRegister};',context);

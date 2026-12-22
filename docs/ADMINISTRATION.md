@@ -1,6 +1,6 @@
 # Installation and administration
 
-This guide is for Energy Planner v1.0.0 (database schema 14). Direct upgrades from supported earlier versions, including v0.5.32, preserve the existing data and schema. Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
+This guide is for Energy Planner v1.1.0 (database schema 15). Direct upgrades from supported earlier versions, including v0.5.32, preserve the existing data and schema. Day-to-day operation and model configuration are covered by the bilingual in-app documentation. The repository's initial commit and [release notes](../RELEASE_NOTES.md) retain the earlier development history.
 
 ## Requirements and layout
 
@@ -242,3 +242,10 @@ A full restore also replaces associated logger configuration/history unless `--s
 ## Verification
 
 Run the installer dry run before every upgrade or fresh installation. Its preflight includes PHP lint, backend and demo/account fixtures, migration and Apache checks. Source regression tests are included under `tests/` and `logger/`. For a fully verified deployment run the browser fixture with Playwright and Chromium, actual PHP/HTTPS integration, local/remote meter tests as applicable and a backup/restore test on a separate server. Review the current code review findings before enabling a public multi-user service.
+
+
+## v1.1.0 hourly history and deployment
+
+The schema-15 upgrade creates the property-owned remote hourly counter summary and backfills still-retained raw observations transactionally. Raw remote measurements still expire after 30 days; summaries expire after 400 days. Earlier deleted data cannot be recovered. Revoking a connector removes it from the overlay; deleting its property/account cascades to its summaries. The local bridge maintains a private, meter-scoped derived SQLite cache at `/var/lib/energy-planner-hw/hourly.sqlite`, populated automatically from the current and previous month's available logger files at startup and updated hourly. Other days are backfilled on demand, and cached summaries are retained for 400 days. Raw logger files are not changed. The cache is derived: a restore can rebuild it from retained raw logger files. Connection history authorization applies to every returned interval.
+
+Deploy the Git-verified release from a clean checkout: `sudo ./install.sh --dry-run` then `sudo ./install.sh`. The installer performs its backup, staged file replacement and database migration, and reports the recovery directory. Verify the two periods, hourly overlay, no unknown-as-zero values, and the meter connection on the test host before pushing the commit and deploying exactly that commit on production. Use the existing recovery procedure if validation fails; do not copy schema-15 data into a schema-14 installation.

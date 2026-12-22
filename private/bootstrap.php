@@ -10,6 +10,7 @@ require_once __DIR__.'/homewizard.php';
 require_once __DIR__.'/demo.php';
 require_once __DIR__.'/measurements.php';
 require_once __DIR__.'/remote.php';
+require_once __DIR__.'/hourly-history.php';
 require_once __DIR__.'/categories.php';
 require_once __DIR__.'/appliances.php';
 // Scoped deployment lock. No global Apache/PHP stop is required.
@@ -91,7 +92,10 @@ function open_database(string $path): PDO {
         if((int)$db->query('PRAGMA user_version')->fetchColumn()!==13)return;
         $db->exec(file_get_contents(__DIR__.'/schema-v14.sql'));category_migrate_account_php($db);
     });}
-    if ((int)$db->query('PRAGMA user_version')->fetchColumn() !== 14) throw new RuntimeException('Unsupported database schema.');
+    if ((int)$db->query('PRAGMA user_version')->fetchColumn() === 14) {transaction($db,function()use($db){
+        if((int)$db->query('PRAGMA user_version')->fetchColumn()===14)$db->exec(file_get_contents(__DIR__.'/schema-v15.sql'));
+    });}
+    if ((int)$db->query('PRAGMA user_version')->fetchColumn() !== 15) throw new RuntimeException('Unsupported database schema.');
     return $db;
 }
 function start_session(): void {

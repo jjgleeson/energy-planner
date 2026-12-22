@@ -6,7 +6,7 @@ register_shutdown_function(function()use($dir){foreach(glob($dir.'/*') as $p)unl
 require dirname(__DIR__).'/private/bootstrap.php';
 function ck(bool $b,string $label): void {if(!$b)throw new RuntimeException($label);}
 function denied(callable $fn,int $code): void {try{$fn();}catch(RequestError $e){ck($e->status===$code,'Wrong rejection status '.$e->status);return;}throw new RuntimeException('Request was accepted');}
-$d=db();ck($d->query('PRAGMA user_version')->fetchColumn()==14,'fresh schema');
+$d=db();ck($d->query('PRAGMA user_version')->fetchColumn()==15,'fresh schema');
 query($d,"INSERT INTO users(id,email,password_hash) VALUES(1,'one@example.test','fixture'),(2,'two@example.test','fixture')");
 query($d,"INSERT INTO properties(id,user_id,name) VALUES(1,1,'One'),(2,2,'Two'),(3,1,'Another property')");
 $r=validate_room(['id'=>'room','name'=>'Kök','length'=>4,'width'=>3,'height'=>2.4,'notes'=>"Line 1\nLine 2"]);
@@ -138,4 +138,4 @@ query($d,"UPDATE configurations SET name='Recall B renamed' WHERE id=1002");
 ck(last_configuration($d,1)===1002,'rename preserves ID selection');
 query($d,'DELETE FROM configurations WHERE id=1002');
 ck(last_configuration($d,1)===null&&last_configuration($d,2)===1003,'delete clears only affected preference');
-echo "PASS: schema 13, notes, property isolation, stable planner metadata, unified register, revision conflict and one-time pairing.\n";
+echo "PASS: schema 15, notes, property isolation, stable planner metadata, unified register, revision conflict and one-time pairing.\n";

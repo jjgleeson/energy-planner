@@ -83,7 +83,7 @@ def backup(output,include_logger=True,web=None):
     if not all(p.is_dir() for p in (web,D.PRIVATE,D.DATA)) or not D.CONF.is_file() or not D.DB.is_file():raise RuntimeError('Incomplete installation.')
     with contextlib.closing(sqlite3.connect(D.DB.resolve().as_uri()+'?mode=ro',uri=True)) as db:
         schema=db.execute('PRAGMA user_version').fetchone()[0]
-    D.check_db(D.DB,(8,9,10,11,12,13,14) if web==D.WEB else (7,))
+    D.check_db(D.DB,(8,9,10,11,12,13,14,15) if web==D.WEB else (7,))
     if schema>=8 and not (D.BRIDGE_UNIT.is_file() and D.TMPFILES.is_file()):raise RuntimeError('Missing bridge deployment files.')
     logger=False; present=[D.exists(p) for p in D.logger_root_list()]
     if include_logger and any(present):
@@ -122,7 +122,7 @@ def verify(archive,stage):
         m=json.loads(z.read('manifest.json'))
         if m.get('format')!=FORMAT or m.get('web_root') not in (str(D.WEB),str(D.OLD_WEB)) or type(m.get('logger')) is not bool:raise RuntimeError('Unsupported backup format/layout.')
         web=Path(m['web_root']);schema=m.get('schema')
-        if schema not in ((8,9,10,11,12,13,14) if web==D.WEB else (7,)):raise RuntimeError('Schema/layout mismatch.')
+        if schema not in ((8,9,10,11,12,13,14,15) if web==D.WEB else (7,)):raise RuntimeError('Schema/layout mismatch.')
         permitted=roots(web,m['logger']); entries={}
         for e in m['entries']:
             n=e['path']
@@ -132,6 +132,7 @@ def verify(archive,stage):
             entries[n]=e
         required=[web,D.PRIVATE,D.DATA,D.CONF,D.DB,*(web/n for n in (REQUIRED if schema>=8 else LEGACY_REQUIRED)),D.PRIVATE/'bootstrap.php']
         if schema>=8:required +=[D.BRIDGE_UNIT,D.TMPFILES,D.PRIVATE/'homewizard.php',D.PRIVATE/'ops'/'hw_bridge.py']
+        if schema>=15:required +=[D.PRIVATE/'schema-v15.sql',D.PRIVATE/'hourly-history.php',D.PRIVATE/'ops'/'hw_hourly.py']
         if schema>=14:required +=[D.PRIVATE/'schema-v14.sql',D.PRIVATE/'ops'/'migrate_v14.py']
         if schema>=13:required +=[D.PRIVATE/'schema-v13.sql']
         if schema>=12:required +=[D.PRIVATE/'schema-v12.sql',D.PRIVATE/'appliances.php',D.PRIVATE/'ops'/'copy_property_appliances.py']
@@ -162,31 +163,31 @@ def verify(archive,stage):
         D.check_db(stage/'payload'/str(D.DB).lstrip('/'),(schema,))
         dash=stage/'payload'/str(web/'dashboard.php').lstrip('/')
         version_text=dash.read_text(errors='replace')
-        if any(v in version_text for v in ('Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             for path in (web/'profile.php', web/'context-help.js', web/'context-help.css', D.PRIVATE/'account-profile.php'):
                 if str(path).lstrip('/') not in entries:raise RuntimeError('Incomplete profile or contextual help archive.')
 
-        if any(v in version_text for v in ('Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             for name in ('section-folds.js','section-folds.css'):
                 if str(web/name).lstrip('/') not in entries:raise RuntimeError('Incomplete section disclosure archive.')
-        if any(v in version_text for v in ('Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             for name in ('landing-house.webp', 'landing-live-en.png', 'landing-live-sv.png', 'getting-started-en-2.png', 'getting-started-en-3.png', 'getting-started-en-4.png', 'getting-started-sv-2.png', 'getting-started-sv-3.png', 'getting-started-sv-4.png'):
                 if str(web/name).lstrip('/') not in entries:raise RuntimeError('Incomplete landing page image archive.')
-        if any(v in version_text for v in ('Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             for path in (web/'landing-preview.js', D.PRIVATE/'defaults.php', D.PRIVATE/'defaults.json'):
                 if str(path).lstrip('/') not in entries:raise RuntimeError('Incomplete defaults or landing image preview archive.')
         # Older v0.5.19 upgrades may have omitted these files; permit recovery
         # of those installations so they can be repaired by v0.5.20.
-        if any(v in version_text for v in ('Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             for name in ('configuration-review-engine.js','configuration-review.js'):
                 if str(web/name).lstrip('/') not in entries:raise RuntimeError('Incomplete Configuration review archive.')
-        if any(v in version_text for v in ('Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             for name in ('version.js','i18n.php','translations.php','translations.json'):
                 if str(web/name).lstrip('/') not in entries:raise RuntimeError('Incomplete release version/localization archive.')
-        if any(v in version_text for v in ('Energy Planner v0.2.2','Energy Planner v0.4.0','Energy Planner v0.5.0','Energy Planner v0.5.1','Energy Planner v0.5.2','Energy Planner v0.5.3','Energy Planner v0.5.4','Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.2.2','Energy Planner v0.4.0','Energy Planner v0.5.0','Energy Planner v0.5.1','Energy Planner v0.5.2','Energy Planner v0.5.3','Energy Planner v0.5.4','Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             if str(D.PRIVATE/'demo.php').lstrip('/') not in entries:raise RuntimeError('Incomplete demo-capable application archive.')
             if any((Path('/')/n).is_relative_to(D.DATA/'demo-sessions') for n in entries):raise RuntimeError('Temporary demo storage must not be archived.')
-        if any(v in version_text for v in ('Energy Planner v0.4.0','Energy Planner v0.5.0','Energy Planner v0.5.1','Energy Planner v0.5.2','Energy Planner v0.5.3','Energy Planner v0.5.4','Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0')):
+        if any(v in version_text for v in ('Energy Planner v0.4.0','Energy Planner v0.5.0','Energy Planner v0.5.1','Energy Planner v0.5.2','Energy Planner v0.5.3','Energy Planner v0.5.4','Energy Planner v0.5.5','Energy Planner v0.5.6','Energy Planner v0.5.7','Energy Planner v0.5.8','Energy Planner v0.5.9','Energy Planner v0.5.10','Energy Planner v0.5.11','Energy Planner v0.5.12','Energy Planner v0.5.13','Energy Planner v0.5.14','Energy Planner v0.5.15','Energy Planner v0.5.16','Energy Planner v0.5.17','Energy Planner v0.5.18','Energy Planner v0.5.19','Energy Planner v0.5.20','Energy Planner v0.5.21','Energy Planner v0.5.22','Energy Planner v0.5.23','Energy Planner v0.5.24','Energy Planner v0.5.25','Energy Planner v0.5.26','Energy Planner v0.5.27','Energy Planner v0.5.28','Energy Planner v0.5.29','Energy Planner v0.5.30','Energy Planner v0.5.31','Energy Planner v0.5.32','Energy Planner v1.0.0','Energy Planner v1.1.0')):
             for name in ('thermal-engine.js','analysis-engine.js','analysis-tools.js'):
                 if str(web/name).lstrip('/') not in entries:raise RuntimeError('Incomplete v0.4.0 analysis/thermal engine archive.')
     return m,entries

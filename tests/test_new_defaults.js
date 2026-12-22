@@ -22,7 +22,8 @@ for(const rate of [0,36,45.2])for(const mode of [true,false]){
 assert.equal('energyTax' in ctx.clean({taxIsManual:false}),false);
 const daily=read('public/daily-dashboard.html');
 const fn=daily.slice(daily.indexOf('function netCost'),daily.indexOf('function heatModel'));
-const c=vm.createContext({bridge:{tariffFraction:()=>0},isPeakHour:()=>false});
+const c=vm.createContext({bridge:{tariffFraction:()=>0},isPeakHour:()=>false,$:()=>({value:'all'}),tz:'Europe/Stockholm',Intl,Date});
+vm.runInContext(daily.slice(daily.indexOf('const stockholmFormatter='),daily.indexOf('const fetchJSON=async')),c);
 vm.runInContext(fn+';globalThis.make=makeData;',c);
 const days=['2026-12-31','2027-01-01'],prices=new Map(days.map(d=>[d+'T00',100])),weather=new Map();
 for(const rate of [0,36,44.5]){
